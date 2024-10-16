@@ -50,25 +50,25 @@ This function should only modify configuration layer settings."
      ivy
      better-defaults
      neotree
-     ;; emacs-lisp
-     ;; git
-     ;; helm
      lsp
      python
      markdown
-     ;; multiple-cursors
-     ;; org
+     git
+     tabs
      ;; (shell :variables
      ;;        shell-default-height 30
      ;;        shell-default-position 'bottom)
+     ;; java
+     ;; helm
+     ;; multiple-cursors
+     ;; org
      ;; spell-checking
      ;; syntax-checking
-     git
      ;; perforce
      ;; version-control
      ;; treemacs
-     tabs
      themes-megapack
+     cfg
      )
 
 
@@ -606,11 +606,7 @@ This function is called at the very end of Spacemacs startup, after layer
 configuration.
 Put your configuration code here, except for variables that should be set
 before packages are loaded."
-  (setq-default dotspacemacs-themes '(spacemacs-light leuven zenburn))
-  (set-display-table-slot standard-display-table
-                          'vertical-border
-                          (make-glyph-code ?│)))
-
+  )
 ;; Do not write anything past this comment. This is where Emacs will
 ;; auto-generate custom variable definitions.
 (defun dotspacemacs/emacs-custom-settings ()
@@ -623,9 +619,8 @@ This function is called at the very end of Spacemacs initialization."
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(custom-safe-themes t)
- '(display-line-numbers-type 'relative)
- useradfadf'(xterm-mouse-mode nil))
+ '(custom-safe-themes
+   '("9a87177c4ff7b2248553e65a4e4433af6710917a8797b626d878bc5458e42111" default)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
