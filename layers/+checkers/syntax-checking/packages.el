@@ -32,6 +32,7 @@
     popwin))
 
 (defun syntax-checking/init-flycheck ()
+  (require 'flycheck)
   (use-package flycheck
     :defer t
     :spacediminish (" ⓢ" " s")

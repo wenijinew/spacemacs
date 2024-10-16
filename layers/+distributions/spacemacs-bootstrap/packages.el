@@ -34,6 +34,7 @@
     (hydra :step bootstrap)
     (use-package :step bootstrap :location local)
     (which-key :step bootstrap)
+    (compact-29 :step bootstrap :location local)
     ;; pre packages, initialized after the bootstrap packages
     ;; these packages can use use-package
     (dotenv-mode :step pre)
@@ -599,6 +600,10 @@ Press \\[which-key-toggle-persistent] to hide."
 
   (which-key-mode)
   (spacemacs|diminish which-key-mode " Ⓚ" " K"))
+
+(defun spacemacs-bootstrap/init-compat-29()
+  (require 'compact-29)
+  (use-package compat-29))
 
 ;; pre packages
 

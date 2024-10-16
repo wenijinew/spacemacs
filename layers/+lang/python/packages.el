@@ -64,6 +64,7 @@
     (lsp-pyright :requires lsp-mode)))
 
 (defun python/init-anaconda-mode ()
+  (require 'anaconda-mode)
   (use-package anaconda-mode
     :if (eq python-backend 'anaconda)
     :defer t
@@ -93,6 +94,7 @@
                  '(anaconda-mode-find-definitions :async t))))
 
 (defun python/init-code-cells ()
+  (require 'code-cells)
   (use-package code-cells
     :if (not (configuration-layer/layer-used-p 'ipython-notebook))
     :defer t
@@ -119,12 +121,14 @@
       :modes pip-requirements-mode)))
 
 (defun python/init-company-anaconda ()
+  (require 'company-anaconda)
   (use-package company-anaconda
     :if (eq python-backend 'anaconda)
     :defer t))
 ;; see `spacemacs//python-setup-anaconda-company'
 
 (defun python/init-blacken ()
+  (require 'blacken)
   (use-package blacken
     :defer t
     :init
@@ -135,6 +139,7 @@
     :config (spacemacs|hide-lighter blacken-mode)))
 
 (defun python/init-cython-mode ()
+  (require 'cython-mode)
   (use-package cython-mode
     :defer t
     :config
@@ -168,12 +173,14 @@
   (add-hook 'python-mode-local-vars-hook #'spacemacs/ggtags-mode-enable))
 
 (defun python/init-helm-pydoc ()
+  (require 'helm-pydoc)
   (use-package helm-pydoc
     :defer t
     :init
     (spacemacs/set-leader-keys-for-major-mode 'python-mode "hd" 'helm-pydoc)))
 
 (defun python/init-importmagic ()
+  (require 'importmagic)
   (use-package importmagic
     :defer t
     :init
@@ -187,6 +194,7 @@
       "rf" 'importmagic-fix-symbol-at-point)))
 
 (defun python/init-live-py-mode ()
+  (require 'live-py-mode)
   (use-package live-py-mode
     :defer t
     :commands live-py-mode
@@ -195,6 +203,7 @@
       "l" 'live-py-mode)))
 
 (defun python/init-nose ()
+  (require 'nose)
   (use-package nose
     :commands (nosetests-one
                nosetests-pdb-one
@@ -216,6 +225,7 @@
 (defun python/pre-init-pipenv ()
   (add-to-list 'spacemacs--python-pipenv-modes 'python-mode))
 (defun python/init-pipenv ()
+  (require 'pipenv)
   (use-package pipenv
     :defer t
     :commands (pipenv-activate
@@ -237,6 +247,7 @@
 (defun python/pre-init-poetry ()
   (add-to-list 'spacemacs--python-poetry-modes 'python-mode))
 (defun python/init-poetry ()
+  (require 'poetry)
   (use-package poetry
     :defer t
     :commands (poetry-venv-toggle
@@ -250,10 +261,12 @@
 
 
 (defun python/init-pip-requirements ()
+  (require 'pip-requirements)
   (use-package pip-requirements
     :defer t))
 
 (defun python/init-pippel ()
+  (require 'pippel)
   (use-package pippel
     :defer t
     :init (spacemacs/set-leader-keys-for-major-mode 'python-mode
@@ -263,6 +276,7 @@
       :mode pippel-package-menu-mode)))
 
 (defun python/init-py-isort ()
+  (require 'py-isort)
   (use-package py-isort
     :defer t
     :init
@@ -271,6 +285,7 @@
       "rI" 'py-isort-buffer)))
 
 (defun python/init-sphinx-doc ()
+  (require 'sphinx-doc)
   (use-package sphinx-doc
     :defer t
     :init
@@ -282,6 +297,7 @@
     :config (spacemacs|hide-lighter sphinx-doc-mode)))
 
 (defun python/init-pydoc ()
+  (require 'pydoc)
   (use-package pydoc
     :defer t
     :init
@@ -292,6 +308,7 @@
 (defun python/pre-init-pyenv-mode ()
   (add-to-list 'spacemacs--python-pyenv-modes 'python-mode))
 (defun python/init-pyenv-mode ()
+  (require 'pyenv-mode)
   (use-package pyenv-mode
     :if (executable-find "pyenv")
     :commands (pyenv-mode-versions)
@@ -317,6 +334,7 @@
 (defun python/pre-init-pyvenv ()
   (add-to-list 'spacemacs--python-pyvenv-modes 'python-mode))
 (defun python/init-pyvenv ()
+  (require 'pyvenv)
   (use-package pyvenv
     :defer t
     :init
@@ -339,6 +357,7 @@
       (advice-add func :after 'spacemacs/python-setup-everything))))
 
 (defun python/init-pylookup ()
+  (require 'pylookup)
   (use-package pylookup
     :straight t
     :commands (pylookup-lookup pylookup-update pylookup-update-all)
@@ -355,6 +374,7 @@
     (setq pylookup-completing-read 'completing-read)))
 
 (defun python/init-pytest ()
+  (require 'pytest)
   (use-package pytest
     :commands (pytest-one
                pytest-pdb-one
@@ -368,6 +388,7 @@
     :config (add-to-list 'pytest-project-root-files "setup.cfg")))
 
 (defun python/init-python ()
+  (require 'python)
   (use-package python
     :defer t
     :mode (("SConstruct\\'" . python-mode) ("SConscript\\'" . python-mode))
@@ -487,6 +508,7 @@ fix this issue."
       "gi" 'cscope/run-pycscope)))
 
 (defun python/init-yapfify ()
+  (require 'yapfify)
   (use-package yapfify
     :defer t
     :init
@@ -497,6 +519,7 @@ fix this issue."
     :config (spacemacs|hide-lighter yapf-mode)))
 
 (defun python/init-lsp-pyright ()
+  (require 'lsp-pyright)
   (use-package lsp-pyright
     :if (eq python-lsp-server 'pyright)
     :ensure nil

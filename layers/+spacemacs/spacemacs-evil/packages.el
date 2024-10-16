@@ -305,6 +305,7 @@
       "cY" 'spacemacs/copy-and-comment-lines-inverse)))
 
 (defun spacemacs-evil/init-evil-matchit ()
+  (require 'evil-matchit)
   (use-package evil-matchit
     :defer t))
 

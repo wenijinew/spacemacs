@@ -139,6 +139,7 @@
     :spacediminish (" ⓘ" " i")))
 
 (defun spacemacs-editing-visual/init-rainbow-delimiters ()
+  (require 'rainbow-delimiters)
   (use-package rainbow-delimiters
     :defer t
     :init

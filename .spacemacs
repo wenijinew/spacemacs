@@ -41,7 +41,11 @@ This function should only modify configuration layer settings."
      ;; Uncomment some layer names and press `SPC f e R' (Vim style) or
      ;; `M-m f e R' (Emacs style) to install them.
      ;; ----------------------------------------------------------------
+     spacemacs-evil
+     spacemacs-misc
+     spacemacs-editing-visual
      auto-completion
+     syntax-checking
      compleseus
      ivy
      better-defaults
@@ -59,12 +63,12 @@ This function should only modify configuration layer settings."
      ;;        shell-default-position 'bottom)
      ;; spell-checking
      ;; syntax-checking
+     git
+     ;; perforce
      ;; version-control
      themes-megapack
      ;; treemacs
      tabs
-     spacemacs-misc
-     spacemacs-editing-visual
      )
 
 
@@ -82,11 +86,12 @@ This function should only modify configuration layer settings."
    dotspacemacs-frozen-packages '()
 
    ;; A list of packages that will not be installed and loaded.
+   ;; The latest hl-todo and code-cells depends on defvar-keymap in compat-29 which is not provided in Emacs-28.3
    dotspacemacs-excluded-packages '(term-cursor yasnippet-snippets
                                                 helm-c-yasnippet auto-yasnippet
                                                 evil-unimpaired wgrep orderless
                                                 embark-consult embark consult-yasnippet consult compleseus-spacemacs-help
-                                                smex)
+                                                smex hl-todo code-cells)
 
    ;; Defines the behaviour of Spacemacs when installing packages.
    ;; Possible values are `used-only', `used-but-keep-unused' and `all'.
@@ -600,6 +605,7 @@ configuration.
 Put your configuration code here, except for variables that should be set
 before packages are loaded."
   (setq-default dotspacemacs-themes '(spacemacs-light leuven zenburn))
+  ()
   )
 
 ;; Do not write anything past this comment. This is where Emacs will

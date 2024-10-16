@@ -31,9 +31,11 @@
     (lsp-treemacs :requires treemacs)
     (lsp-origami :requires lsp-mode)
     (lsp-sonarlint :toggle lsp-sonarlint)
-    popwin))
+    popwin
+    ))
 
 (defun lsp/init-lsp-sonarlint ()
+  (require 'lsp-sonarlint)
   (use-package lsp-sonarlint
     :init
     (setq
@@ -41,6 +43,9 @@
     :defer t))
 
 (defun lsp/init-lsp-mode ()
+  (require 'lsp-mode)
+  (require 'lsp-modeline)
+  (require 'lsp-headerline)
   (use-package lsp-mode
     :defer t
     :init
@@ -69,6 +74,7 @@
                                      (spacemacs//setup-lsp-jump-handler)))))
 
 (defun lsp/init-lsp-ui ()
+  (require 'lsp-ui)
   (use-package lsp-ui
     :defer t
     :config
@@ -84,20 +90,25 @@
      "l" #'lsp-ui-peek--select-next-file)))
 
 (defun lsp/init-helm-lsp ()
+  (require 'helm-lsp)
   (use-package helm-lsp :defer t))
 
 (defun lsp/init-lsp-ivy ()
+  (require 'lsp-ivy)
   (use-package lsp-ivy :defer t))
 
 (defun lsp/init-consult-lsp ()
+  (require 'consult-lsp)
   (use-package consult-lsp
     :defer t
     :after (lsp-mode)))
 
 (defun lsp/init-lsp-treemacs ()
+  (require 'lsp-treemacs)
   (use-package lsp-treemacs :defer t))
 
 (defun lsp/init-lsp-origami ()
+  (require 'lsp-origami)
   (use-package lsp-origami
     :defer t
     :init
