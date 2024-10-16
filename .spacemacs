@@ -45,6 +45,7 @@ This function should only modify configuration layer settings."
      compleseus
      ivy
      better-defaults
+     neotree
      ;; emacs-lisp
      ;; git
      ;; helm

@@ -28,6 +28,7 @@
 
 
 (defun neotree/init-neotree ()
+  (require 'neotree)
   (use-package neotree
     :defer t
     :commands neo-global--window-exists-p
