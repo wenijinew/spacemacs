@@ -9,7 +9,6 @@
 ;; Package-Requires: ((emacs "28.3"))
 
 ;;; Commentary:
-;; Put is in misc layer category. Later, create an dedicated layer. TODO
 
 ;;; Code:
 (defgroup cfg nil
