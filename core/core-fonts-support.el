@@ -65,8 +65,8 @@ The return value is nil if no font was found, truthy otherwise."
           ;; fallback font for unicode characters used in spacemacs
           (pcase system-type
             (`gnu/linux
-             (setq fallback-font-name "NanumGothic")
-             (setq fallback-font-name2 "NanumGothic"))
+             (setq fallback-font-name "Hack Nerd Font Mono")
+             (setq fallback-font-name2 "Hack Nerd Font"))
             (`android
              (setq fallback-font-name "NanumGothic")
              (setq fallback-font-name2 "NanumGothic"))
