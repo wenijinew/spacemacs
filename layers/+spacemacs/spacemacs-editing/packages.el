@@ -107,6 +107,7 @@
     (add-hook 'prog-mode-hook 'spacemacs//put-clean-aindent-last t)))
 
 (defun spacemacs-editing/init-dired-quick-sort ()
+  (require 'dired-quick-sort)
   (use-package dired-quick-sort
     :defer t
     :init

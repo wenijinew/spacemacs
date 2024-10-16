@@ -27,6 +27,7 @@
     unfill))
 
 (defun better-defaults/init-mwim ()
+  (require 'mwim)
   (use-package mwim
     :defer t
     :init

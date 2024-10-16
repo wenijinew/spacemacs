@@ -42,6 +42,7 @@
                  (rx "*Treemacs" (0+ any)))))
 
 (defun treemacs/init-treemacs ()
+  (require 'treemacs-tag-follow-mode)
   (use-package treemacs
     :commands (treemacs-select-window
                treemacs-select-scope-type
