@@ -50,7 +50,8 @@
 (defun spacemacs-bootstrap/init-pgm ()
   (require 'pgm)
   (pkg-mgmt)
-  (set-global-keys))
+  (set-global-keys)
+  (global-switch))
 
 (defun spacemacs-bootstrap/init-async ())
 

@@ -127,6 +127,7 @@
                         " -t")))))))
 
 (defun spacemacs-editing/init-drag-stuff ()
+  (require 'drag-stuff)
   (use-package drag-stuff
     :defer t
     :init
@@ -567,6 +568,7 @@ See variable `undo-tree-history-directory-alist'." dir))
     (undo-fu-ignore-keyboard-quit t)))
 
 (defun spacemacs-editing/init-undo-fu-session ()
+  (require 'undo-fu-session)
   (use-package undo-fu-session
     :defer t
     :custom

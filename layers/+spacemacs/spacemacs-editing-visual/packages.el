@@ -159,6 +159,7 @@
       (add-hook 'server-after-make-frame-hook 'spacemacs//maybe-enable-term-cursor))))
 
 (defun spacemacs-editing-visual/init-volatile-highlights ()
+  (require 'volatile-highlights)
   (use-package volatile-highlights
     :defer t
     :init

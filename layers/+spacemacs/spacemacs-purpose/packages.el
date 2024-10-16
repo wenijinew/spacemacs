@@ -105,6 +105,8 @@
   (use-package spacemacs-purpose-popwin :commands pupo-mode))
 
 (defun spacemacs-purpose/init-window-purpose ()
+  (require 'window-purpose)
+  (require 'window-purpose-x)
   (use-package window-purpose
     :defer (spacemacs/defer)
     :init

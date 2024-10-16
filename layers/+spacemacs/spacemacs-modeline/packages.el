@@ -23,7 +23,7 @@
 
 (setq spacemacs-modeline-packages
       '(
-        (doom-modeline :toggle (eq (spacemacs/get-mode-line-theme-name) 'doom))
+        (doom-modeline :toggle (eq (spacemacs/get-mode-line-theme-name) 'doom) :location local)
         fancy-battery
         spaceline
         (spaceline-all-the-icons :toggle (eq (spacemacs/get-mode-line-theme-name) 'all-the-icons))
@@ -36,6 +36,7 @@
   ;; not.
   (spacemacs|unless-dumping-and-eval-after-loaded-dump doom-modeline
     (use-package doom-modeline
+      :straight t
       :defer t
       :init (doom-modeline-mode))))
 

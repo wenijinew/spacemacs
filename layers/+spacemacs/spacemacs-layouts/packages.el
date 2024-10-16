@@ -34,6 +34,7 @@
 
 
 (defun spacemacs-layouts/init-eyebrowse ()
+  (require 'eyebrowse)
   (use-package eyebrowse
     :init
     (setq eyebrowse-wrap-around t)

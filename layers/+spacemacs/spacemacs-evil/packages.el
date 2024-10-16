@@ -48,6 +48,7 @@
         eldoc))
 
 (defun spacemacs-evil/init-evil-anzu ()
+  (require 'evil-anzu)
   (use-package evil-anzu
     :init
     (global-anzu-mode t)

@@ -2328,6 +2328,8 @@ to select one."
 
 (defun configuration-layer//activate-package (pkg)
   "Activate PKG."
+  (unless package--initialized
+    (package-initialize t))
   (unless (memq pkg package-activated-list)
     (package-activate pkg)))
 

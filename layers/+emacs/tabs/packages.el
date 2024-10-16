@@ -22,7 +22,7 @@
 
 
 (defconst tabs-packages
-  '(centaur-tabs))
+  '((centaur-tabs :location local)))
 
 (defun tabs/init-centaur-tabs ()
 
@@ -34,6 +34,7 @@
     (require 'all-the-icons))
 
   (use-package centaur-tabs
+    :straight t
     :demand
     :custom
     (centaur-tabs-set-icons tabs-icons)
@@ -41,7 +42,7 @@
     (centaur-tabs-set-bar 'left)
     (centaur-tabs-set-modified-marker t)
     (centaur-tabs-show-navigation-buttons t)
-    (centaur-tabs-close-button "✕")
+    (centaur-tabs-close-button "")
     (centaur-tabs-modified-marker "•")
     (centaur-tabs-cycle-scope 'tabs)
     :config

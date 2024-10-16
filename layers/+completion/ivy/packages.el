@@ -34,7 +34,7 @@
         imenu
         (ivy :location local)
         (ivy-yasnippet :location local)
-        (ivy-purpose :location local)
+        ivy-purpose
         (ivy-avy :location local)
         (ivy-hydra :location local)
         (ivy-rich :toggle (progn
@@ -208,6 +208,7 @@
                              #'projectile-invalidate-cache)
                             (ivy-resume)) "refresh list")
                      )))))
+
 
 (defun ivy/post-init-evil ()
   (spacemacs/set-leader-keys
