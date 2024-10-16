@@ -49,7 +49,8 @@
     (orgit :requires org)
     (orgit-forge :requires (org forge))
     smeargle
-    transient))
+    transient
+    (seq :location local)))
 
 
 (defun git/pre-init-golden-ratio ()
@@ -152,9 +153,14 @@
     (spacemacs/set-leader-keys
       "gfi" 'gitignore-templates-new-file)))
 
+(defun git/init-seq ()
+  (require 'seq)
+  (use-package seq))
+
 (defun git/init-magit ()
   (require 'magit)
   (require 'magit-extras)
+  (require 'seq)
   (use-package magit
     :defer (spacemacs/defer)
     :custom (magit-bury-buffer-function #'magit-restore-window-configuration)
