@@ -29,6 +29,7 @@
 
 
 (defun spacemacs-misc/init-dumb-jump ()
+  (require 'dumb-jump) 
   (use-package dumb-jump
     :defer t
     :init

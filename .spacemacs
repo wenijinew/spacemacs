@@ -50,6 +50,7 @@ This function should only modify configuration layer settings."
      ;; git
      ;; helm
      lsp
+     python
      markdown
      ;; multiple-cursors
      ;; org
@@ -62,6 +63,7 @@ This function should only modify configuration layer settings."
      themes-megapack
      ;; treemacs
      tabs
+     spacemacs-misc
      spacemacs-editing-visual
      )
 

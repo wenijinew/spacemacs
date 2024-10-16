@@ -81,6 +81,7 @@ It is not necessary to activate `smartparens-mode' independently as it
 is included in `smartparens-strict-mode'.
 
 If `global' is non-nil activate the respective global mode."
+  (require 'smartparens)
   (if dotspacemacs-smartparens-strict-mode
       (if global
           (smartparens-global-strict-mode 1)

@@ -85,6 +85,7 @@
                     (highlight-indentation-current-column-mode " ⓗc" " hc"))))
 
 (defun spacemacs-editing-visual/init-highlight-numbers ()
+  (require 'highlight-numbers)
   (use-package highlight-numbers
     :defer t
     :init

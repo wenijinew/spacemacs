@@ -47,7 +47,7 @@
     py-isort
     pydoc
     pyenv-mode
-    (pylookup :location (recipe :fetcher local))
+    (pylookup :location local)
     (pytest :toggle (memq 'pytest (flatten-list (list python-test-runner))))
     (python :location built-in)
     pyvenv
@@ -340,6 +340,7 @@
 
 (defun python/init-pylookup ()
   (use-package pylookup
+    :straight t
     :commands (pylookup-lookup pylookup-update pylookup-update-all)
     :init
     (spacemacs/set-leader-keys-for-major-mode 'python-mode
