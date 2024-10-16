@@ -79,6 +79,7 @@
       "K" #'previous-line)))
 
 (defun syntax-checking/init-flycheck-pos-tip ()
+  (require 'flycheck-pos-tip)
   (use-package flycheck-pos-tip
     :if syntax-checking-enable-tooltips
     :after (flycheck)

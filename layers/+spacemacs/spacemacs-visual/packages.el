@@ -73,6 +73,7 @@
     :spacediminish ((fci-mode " ⓕ" " f"))
     :init
     (setq fci-rule-width 1)
+    (setq fci-rule-color 'nil)
     ;; manually register the minor mode since it does not define any
     ;; lighter
     (add-to-list 'minor-mode-alist '(fci-mode ""))

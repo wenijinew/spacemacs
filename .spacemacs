@@ -86,12 +86,14 @@ This function should only modify configuration layer settings."
    dotspacemacs-frozen-packages '()
 
    ;; A list of packages that will not be installed and loaded.
-   ;; The latest hl-todo and code-cells depends on defvar-keymap in compat-29 which is not provided in Emacs-28.3
+   ;; the latest hl-todo and code-cells depends on defvar-keymap in compat-29 which is not provided in Emacs-28.3
+   ;; code-review has the error: Debugger entered--Lisp error: (error "Given parent class emacsql-sqlite-connection is no...")
+   ;; forge has the error: Debugger entered--Lisp error: (error "Need command, got :info*")
    dotspacemacs-excluded-packages '(term-cursor yasnippet-snippets
                                                 helm-c-yasnippet auto-yasnippet
                                                 evil-unimpaired wgrep orderless
                                                 embark-consult embark consult-yasnippet consult compleseus-spacemacs-help
-                                                smex hl-todo code-cells)
+                                                smex hl-todo code-cells code-review forge)
 
    ;; Defines the behaviour of Spacemacs when installing packages.
    ;; Possible values are `used-only', `used-but-keep-unused' and `all'.
