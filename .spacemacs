@@ -457,7 +457,7 @@ It should only modify the values of Spacemacs settings."
    ;; If non-nil and `dotspacemacs-activate-smartparens-mode' is also non-nil,
    ;; `smartparens-strict-mode' will be enabled in programming modes.
    ;; (default nil)
-   dotspacemacs-smartparens-strict-mode t
+   dotspacemacs-smartparens-strict-mode nil
 
    ;; If non-nil smartparens-mode will be enabled in programming modes.
    ;; (default t)
@@ -622,8 +622,7 @@ This function is called at the very end of Spacemacs initialization."
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(custom-safe-themes
-   '("d8a85962c6567daa8f7ed8cd32eb3dfc31f344dba28902062832cc0620b6f77e" "16816690619ace9489554c6b8c2f22708ad5a3063cbc5d1e755619c117c05391" "9a87177c4ff7b2248553e65a4e4433af6710917a8797b626d878bc5458e42111" default)))
+ '(custom-safe-themes t))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
