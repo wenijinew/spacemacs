@@ -160,6 +160,7 @@
 (defun git/init-magit ()
   (require 'magit)
   (require 'magit-extras)
+  (require 'magit-ediff)
   (require 'seq)
   (use-package magit
     :defer (spacemacs/defer)
