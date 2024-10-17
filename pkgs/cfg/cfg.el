@@ -144,11 +144,8 @@
         mode-line-end-spaces nil)
   (load custom-file)
   (setq indent-tabs-mode nil)
+  (set-face-attribute 'vertical-border nil :background "default" :foreground "#4e4e7d")
   (set-display-table-slot standard-display-table
                           'vertical-border
-                          (make-glyph-code ?│))
+                          (make-glyph-code ?▏))
   (message (format "(cfg): cfg executed ^-_-^!")))
-
-
-(provide 'cfg)
-;;; cfg.el ends here

@@ -335,6 +335,7 @@
     :config (global-evil-vimish-fold-mode)))
 
 (defun spacemacs-editing/init-evil-easymotion ()
+  (require 'evil-easymotion)
   (use-package evil-easymotion
     :defer t
     :init
