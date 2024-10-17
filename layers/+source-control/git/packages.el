@@ -159,6 +159,7 @@
 
 (defun git/init-magit ()
   (require 'magit)
+  (require 'transient)
   (require 'magit-apply)
   (require 'magit-autorevert)
   (require 'magit-base)

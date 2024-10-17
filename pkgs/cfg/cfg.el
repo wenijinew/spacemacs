@@ -17,6 +17,33 @@
 
 (defvar emx/REDWOOD_REPO_ROOT (getenv "REDWOOD_REPO_ROOT"))
 
+(defun cfg/global-switch()
+  "Set global switch."
+  ;; https://github.com/jorgenschaefer/elpy/issues/1729
+  (set-language-environment "UTF-8")
+  (turn-on-auto-revert-mode)
+  (line-number-mode 1)
+  (server-start)
+  (setq-default frame-restore-state-alist '((fullscreen . maximized)))
+  (winner-mode)
+  ;; (global-tab-line-mode t)
+  (set-face-attribute 'default (selected-frame) :height 200)
+  ;; how to make this work? why .bash_aliases doesn't work
+  (add-to-list 'auto-mode-alist '("\\(?:.\\(?:\\(?:zsh\\|bash\\|csh\\|vim\\)\\(?:rc\\)?\\)\\|modules\\)\\(?:\\.[^/]+\\)?\\'" . shell-script-mode))
+  (setq tab-bar-separator "  "
+        tab-line-separator "  "
+        tab-bar-button-margin '(5 . 2)
+        tags-file-name "~/.emacs.d/TAGS"
+        custom-file (concat emx/REDWOOD_REPO_ROOT "/dotod/src/.emacs.d/custom.el")
+        mode-line-end-spaces nil)
+  (load custom-file)
+  (setq indent-tabs-mode nil)
+  (set-face-attribute 'vertical-border nil :background "default" :foreground "#4e4e7d")
+  (set-display-table-slot standard-display-table
+                          'vertical-border
+                          (make-glyph-code ?│))
+  (message (format "(cfg): cfg executed ^-_-^!")))
+
 (defun cfg/global-keys()
   "To set global keys. TODO: create prefix command for each group"
   (global-set-key (kbd "C-c a") 'lsp-execute-code-action)
@@ -97,12 +124,12 @@
   (define-key anzu-keys (kbd "h") 'anzu-isearch-query-replace-regexp)
   (global-set-key (kbd "M-s r") 'anzu-keys)
 
-  ;; scroll
-  (define-prefix-command 'scroll-keys)
-  (define-key scroll-keys (kbd "d") 'scroll-other-window-down)
-  (define-key scroll-keys (kbd "u") 'scroll-other-window)
-  (global-set-key (kbd "M-s s") 'scroll-keys)
-
+  ;; cfg
+  (define-prefix-command 'cfg)
+  (define-key cfg (kbd "d") 'scroll-other-window-down)
+  (define-key cfg (kbd "u") 'scroll-other-window)
+  (define-key cfg (kbd "g") 'cfg/global-switch)
+  (global-set-key (kbd "M-s s") 'cfg)
 
   (global-set-key (kbd "M-r") 'repeat)
   (global-set-key (kbd "M-n") 'tab-bar-new-tab)
@@ -122,33 +149,6 @@
   (global-set-key (kbd "C-c m a") 'mc/mark-all-like-this)
   (global-set-key (kbd "C-c m r") 'mc/mark-all-in-region-regexp)
   )
-
-(defun cfg/global-switch()
-  "Set global switch."
-  ;; https://github.com/jorgenschaefer/elpy/issues/1729
-  (set-language-environment "UTF-8")
-  (turn-on-auto-revert-mode)
-  (line-number-mode 1)
-  (server-start)
-  (setq-default frame-restore-state-alist '((fullscreen . maximized)))
-  (winner-mode)
-  ;; (global-tab-line-mode t)
-  (set-face-attribute 'default (selected-frame) :height 200)
-  ;; how to make this work? why .bash_aliases doesn't work
-  (add-to-list 'auto-mode-alist '("\\(?:.\\(?:\\(?:zsh\\|bash\\|csh\\|vim\\)\\(?:rc\\)?\\)\\|modules\\)\\(?:\\.[^/]+\\)?\\'" . shell-script-mode))
-  (setq tab-bar-separator "  "
-        tab-line-separator "  "
-        tab-bar-button-margin '(5 . 2)
-        tags-file-name "~/.emacs.d/TAGS"
-        custom-file (concat emx/REDWOOD_REPO_ROOT "/dotod/src/.emacs.d/custom.el")
-        mode-line-end-spaces nil)
-  (load custom-file)
-  (setq indent-tabs-mode nil)
-  (set-face-attribute 'vertical-border nil :background "default" :foreground "#4e4e7d")
-  (set-display-table-slot standard-display-table
-                          'vertical-border
-                          (make-glyph-code ?│))
-  (message (format "(cfg): cfg executed ^-_-^!")))
 
 (provide 'cfg)
 ;;; cfg.el ends here

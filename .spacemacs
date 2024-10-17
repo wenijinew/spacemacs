@@ -94,7 +94,7 @@ This function should only modify configuration layer settings."
                                                 evil-unimpaired wgrep orderless
                                                 embark-consult embark consult-yasnippet consult compleseus-spacemacs-help
                                                 smex hl-todo code-cells code-review forge
-                                                cfg)
+                                                )
 
    ;; Defines the behaviour of Spacemacs when installing packages.
    ;; Possible values are `used-only', `used-but-keep-unused' and `all'.
