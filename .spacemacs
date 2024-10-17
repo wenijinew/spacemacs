@@ -623,7 +623,7 @@ This function is called at the very end of Spacemacs initialization."
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(custom-safe-themes
-   '("9a87177c4ff7b2248553e65a4e4433af6710917a8797b626d878bc5458e42111" default)))
+   '("d8a85962c6567daa8f7ed8cd32eb3dfc31f344dba28902062832cc0620b6f77e" "16816690619ace9489554c6b8c2f22708ad5a3063cbc5d1e755619c117c05391" "9a87177c4ff7b2248553e65a4e4433af6710917a8797b626d878bc5458e42111" default)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
