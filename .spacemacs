@@ -42,19 +42,20 @@ This function should only modify configuration layer settings."
      ;; `M-m f e R' (Emacs style) to install them.
      ;; ----------------------------------------------------------------
      themes-megapack
-     ;; helm
      auto-completion
      syntax-checking
-     ;; spell-checking
      compleseus
      ivy
      better-defaults
+     ibuffer
+     semantic
      neotree
      git
      tabs
      lsp
      python
      markdown
+     yaml
      ;; (shell :variables
      ;;        shell-default-height 30
      ;;        shell-default-position 'bottom)
@@ -89,7 +90,7 @@ This function should only modify configuration layer settings."
                                                 helm-c-yasnippet auto-yasnippet
                                                 evil-unimpaired wgrep orderless
                                                 embark-consult embark consult-yasnippet consult compleseus-spacemacs-help
-                                                smex hl-todo code-cells code-review forge
+                                                smex hl-todo code-cells code-review forge flyspell
                                                 )
 
    ;; Defines the behaviour of Spacemacs when installing packages.

@@ -34,6 +34,7 @@
 
 (defun yaml/init-yaml-mode ()
   "Initialize YAML mode"
+  (require 'yaml-mode)
   (use-package yaml-mode
     :mode (("\\.\\(yml\\|yaml\\)\\'" . yaml-mode)
            ("Procfile\\'" . yaml-mode))

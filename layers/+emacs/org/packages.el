@@ -813,6 +813,7 @@ Headline^^            Visit entry^^               Filter^^                    Da
       "iL" 'org-cliplink)))
 
 (defun org/init-org-rich-yank ()
+  (require 'org-rich-yank)
   (use-package org-rich-yank
     :ensure t
     :demand t
