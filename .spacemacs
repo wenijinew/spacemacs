@@ -85,7 +85,6 @@ This function should only modify configuration layer settings."
    ;; the latest hl-todo and code-cells depends on defvar-keymap in compat-29 which is not provided in Emacs-28.3
    ;; code-review has the error: Debugger entered--Lisp error: (error "Given parent class emacsql-sqlite-connection is no...")
    ;; forge has the error: Debugger entered--Lisp error: (error "Need command, got :info*")
-   ;; I don't like highlight-numbers
    dotspacemacs-excluded-packages '(term-cursor yasnippet-snippets
                                                 helm-c-yasnippet auto-yasnippet
                                                 evil-unimpaired wgrep orderless
