@@ -14,6 +14,7 @@
 
 (defconst cfg-packages
   '(
+    compat-30
     (cfg :location local)
     ))
 
@@ -23,3 +24,6 @@
   (cfg/global-keys)
   (cfg/global-switch)
   (cfg/set-hooks))
+
+(defun cfg/init-compat-30 ()
+  (require 'compat-30))

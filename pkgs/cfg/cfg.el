@@ -27,9 +27,9 @@
 
 (defun prog-env-hook()
   "Programming environment features."
-  (linum-mode)
-  (display-line-numbers-mode)
-  (auto-fill-mode)
+  (linum-mode t)
+  (display-line-numbers-mode t)
+  (auto-fill-mode t)
   (global-display-fill-column-indicator-mode 1)
   (highlight-indentation-mode t)
   (setq show-trailing-whitespace t))

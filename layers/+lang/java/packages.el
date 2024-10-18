@@ -68,6 +68,7 @@
     (put 'java-backend 'safe-local-variable 'symbolp)))
 
 (defun java/init-maven-test-mode ()
+  (require 'maven-test-mode)
   (use-package maven-test-mode
     :defer t
     :init
@@ -88,6 +89,7 @@
       "mtt"    'maven-test-method)))
 
 (defun java/init-meghanada ()
+  (require 'meghanada)
   (use-package meghanada
     :defer t
     :init
@@ -140,6 +142,7 @@
 
 (defun java/init-lsp-java ()
   (use-package lsp-java
+    :straight t
     :defer t
     :if (eq java-backend 'lsp)
     :config
@@ -192,6 +195,7 @@
       "tb" 'lsp-jt-browser)))
 
 (defun java/init-mvn ()
+  (require 'mvn)
   (use-package mvn
     :defer t
     :init

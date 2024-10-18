@@ -54,6 +54,7 @@ This function should only modify configuration layer settings."
      tabs
      lsp
      python
+     java
      markdown
      yaml
      ;; (shell :variables
