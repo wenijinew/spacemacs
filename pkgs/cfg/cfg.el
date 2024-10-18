@@ -17,6 +17,72 @@
 
 (defvar emx/REDWOOD_REPO_ROOT (getenv "REDWOOD_REPO_ROOT"))
 
+;;///////////////////////////////////////////////////////////////////////////////
+;; Hooks for programming language modes and other modes
+;;///////////////////////////////////////////////////////////////////////////////
+(defvar prog-modes "shell-script java python plantuml elisp/l")
+(defvar non-prog-modes "org term eshell treemacs neotree vertico-mode Fundamental")
+(defvar JAVA-FILL-COLUMN 120)
+(defvar PYTHON-FILL-COLUMN 79)
+
+(defun prog-env-hook()
+  "Programming environment features."
+  (linum-mode)
+  (display-line-numbers-mode)
+  (auto-fill-mode)
+  (global-display-fill-column-indicator-mode 1)
+  (highlight-indentation-mode t)
+  (setq show-trailing-whitespace t))
+(defun non-prog-env-hook()
+  "Non-programming environment features."
+  (linum-mode -1)
+  (display-line-numbers-mode -1)
+  (setq show-trailing-whitespace nil))
+
+(defun append-suffix (suffix phrases)
+  "Append SUFFIX to each of PHRASES."
+  (mapcar #'(lambda (phrase) (concat phrase suffix)) phrases))
+
+(defun symbols-from-strings (strings)
+  "Given a list of STRINGS, get their symbol values."
+  (mapcar #'intern strings))
+
+(defun multiple-mode-add-hook (modes hook)
+  "Given a list of x-mode-hook symbols in MODES, add the HOOK to them."
+  (mapc (lambda (mode) (add-hook mode hook)) modes))
+
+(defun setup-env (mode-names hook)
+  "Setup environment by adding HOOK to MODE-NAMES."
+  (let ((modes (symbols-from-strings
+                (append-suffix "-mode-hook" (split-string mode-names)))))
+    (multiple-mode-add-hook modes hook)))
+
+(defun non-common-hooks()
+  "Modes-customization.
+Display 'fill column' indicator and dynamically change 'fill-column' value with
+different modes."
+  (add-hook 'java-mode-hook
+            (lambda()
+              (progn
+                (setq fill-column JAVA-FILL-COLUMN)
+                (setq indent-tabs-mode nil)
+                )
+              ))
+  (add-hook 'python-mode (lambda () (setq fill-column PYTHON-FILL-COLUMN)))
+  (add-hook 'org-mode (lambda () (setq fill-column -1)))
+  (add-hook 'emacs-lisp-mode-hook (lambda() (setq fill-column -1)))
+  (add-hook 'plantuml-mode-hook (lambda() (setq fill-column 120)))
+  (add-hook 'rust-mode-hook (lambda() (prettify-symbols-mode)))
+)
+
+(defun cfg/set-hooks ()
+  "Set hooks for kinds of modes."
+  (setup-env prog-modes 'prog-env-hook)
+  (setup-env non-prog-modes 'non-prog-env-hook)
+  (non-common-hooks)
+  )
+
+
 (defun cfg/global-switch()
   "Set global switch."
   ;; https://github.com/jorgenschaefer/elpy/issues/1729

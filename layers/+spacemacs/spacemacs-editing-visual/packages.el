@@ -59,6 +59,7 @@
     :spacediminish ("⑧" "8")))
 
 (defun spacemacs-editing-visual/init-hide-comnt ()
+  (require 'hide-comnt)
   (use-package hide-comnt
     :commands hide/show-comments-toggle
     :init
@@ -70,7 +71,9 @@
     (spacemacs/set-leader-keys "ch" 'hide/show-comments-toggle)))
 
 (defun spacemacs-editing-visual/init-highlight-indentation ()
+  (require 'highlight-indentation)
   (use-package highlight-indentation
+    :straight t
     :defer t
     :init
     (spacemacs|add-toggle highlight-indentation
@@ -97,6 +100,7 @@
     (add-hook 'asm-mode-hook (lambda () (highlight-numbers-mode -1)))))
 
 (defun spacemacs-editing-visual/init-highlight-parentheses ()
+  (require 'highlight-parentheses)
   (use-package highlight-parentheses
     :defer t
     :custom

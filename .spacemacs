@@ -41,13 +41,11 @@ This function should only modify configuration layer settings."
      ;; Uncomment some layer names and press `SPC f e R' (Vim style) or
      ;; `M-m f e R' (Emacs style) to install them.
      ;; ----------------------------------------------------------------
-     spacemacs-evil
-     spacemacs-misc
-     spacemacs-editing-visual
      themes-megapack
      ;; helm
      auto-completion
      syntax-checking
+     ;; spell-checking
      compleseus
      ivy
      better-defaults
@@ -63,8 +61,6 @@ This function should only modify configuration layer settings."
      ;; java
      ;; multiple-cursors
      ;; org
-     ;; spell-checking
-     ;; syntax-checking
      ;; perforce
      ;; version-control
      ;; treemacs
@@ -89,6 +85,7 @@ This function should only modify configuration layer settings."
    ;; the latest hl-todo and code-cells depends on defvar-keymap in compat-29 which is not provided in Emacs-28.3
    ;; code-review has the error: Debugger entered--Lisp error: (error "Given parent class emacsql-sqlite-connection is no...")
    ;; forge has the error: Debugger entered--Lisp error: (error "Need command, got :info*")
+   ;; I don't like highlight-numbers
    dotspacemacs-excluded-packages '(term-cursor yasnippet-snippets
                                                 helm-c-yasnippet auto-yasnippet
                                                 evil-unimpaired wgrep orderless
@@ -253,7 +250,7 @@ It should only modify the values of Spacemacs settings."
    ;; List of themes, the first of the list is loaded when spacemacs starts.
    ;; Press `SPC T n' to cycle to the next theme in the list (works great
    ;; with 2 themes variants, one dark and one light)
-   dotspacemacs-themes '(viiv-xcode-dark spacemacs-dark spacemacs-light)
+   dotspacemacs-themes '(spacemacs-dark spacemacs-light)
 
    ;; Set the theme for the Spaceline. Supported themes are `spacemacs',
    ;; `all-the-icons', `custom', `doom', `vim-powerline' and `vanilla'. The

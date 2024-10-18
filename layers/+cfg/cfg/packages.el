@@ -21,7 +21,5 @@
 (defun cfg/init-cfg ()
   (require 'cfg)
   (cfg/global-keys)
-  (cfg/global-switch))
-
-
-
+  (cfg/global-switch)
+  (cfg/set-hooks))
