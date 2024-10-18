@@ -23,7 +23,7 @@
 
 (setq spacemacs-modeline-packages
       '(
-        (doom-modeline :toggle (eq (spacemacs/get-mode-line-theme-name) 'doom) :location local)
+        (doom-modeline :toggle (eq (spacemacs/get-mode-line-theme-name) 'doom))
         fancy-battery
         spaceline
         (spaceline-all-the-icons :toggle (eq (spacemacs/get-mode-line-theme-name) 'all-the-icons))
@@ -34,9 +34,10 @@
   ;; doom modeline depends on `display-graphic-p' so we delay its initialization
   ;; as when dumping we don't know yet wether we are using a graphical emacs or
   ;; not.
+  (require 'nerd-icons)
+  (require 'doom-modeline)
   (spacemacs|unless-dumping-and-eval-after-loaded-dump doom-modeline
     (use-package doom-modeline
-      :straight t
       :defer t
       :init (doom-modeline-mode))))
 
