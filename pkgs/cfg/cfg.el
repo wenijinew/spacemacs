@@ -48,17 +48,11 @@
   "To set global keys. TODO: create prefix command for each group"
   (global-set-key (kbd "C-c a") 'lsp-execute-code-action)
 
-  ;; use C-c b as prefix for buffer
-  (global-set-key (kbd "C-c b r") 'revert-buffer)
-  (global-set-key (kbd "C-c b b") 'beginning-of-buffer)
-  (global-set-key (kbd "C-c b e") 'end-of-buffer)
-
   ;; use C-c m as prefix for magit
   (global-set-key (kbd "C-c m b") 'magit-blame)
   (global-set-key (kbd "C-c m q") 'magit-blame-quit)
 
   ;;; C-c C-b bind to beautify-json
-  (global-set-key (kbd "C-c c") 'customize)
   (global-set-key (kbd "C-c C") 'compile)
   (global-set-key (kbd "C-c d") 'kill-line)
   (global-set-key (kbd "C-c g") 'grep-find)
@@ -126,10 +120,14 @@
 
   ;; cfg
   (define-prefix-command 'cfg)
+  (define-key cfg (kbd "C-c c") 'customize)
+  (define-key cfg (kbd "b") 'beginning-of-buffer)
+  (define-key cfg (kbd "e") 'end-of-buffer)
   (define-key cfg (kbd "d") 'scroll-other-window-down)
-  (define-key cfg (kbd "u") 'scroll-other-window)
   (define-key cfg (kbd "g") 'cfg/global-switch)
-  (global-set-key (kbd "M-s s") 'cfg)
+  (define-key cfg (kbd "r") 'revert-buffer)
+  (define-key cfg (kbd "u") 'scroll-other-window)
+  (define-key cfg (kbd "C-c c") 'cfg)
 
   (global-set-key (kbd "M-r") 'repeat)
   (global-set-key (kbd "M-n") 'tab-bar-new-tab)

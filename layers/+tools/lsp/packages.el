@@ -74,8 +74,9 @@
                                      (spacemacs//setup-lsp-jump-handler)))))
 
 (defun lsp/init-lsp-ui ()
-  (require 'lsp-ui)
+  (require 'lsp-ui-imenu)
   (use-package lsp-ui
+    :straight t
     :defer t
     :config
     (if lsp-remap-xref-keybindings

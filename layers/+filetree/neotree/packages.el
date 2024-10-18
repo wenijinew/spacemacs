@@ -44,7 +44,8 @@
           neo-show-hidden-files t
           neo-auto-indent-point t
           neo-modern-sidebar t
-          neo-vc-integration nil)
+          neo-vc-integration t
+          neo-theme 'arrow)
 
     (when (eq 'darwin system-type)
       (setq neo-default-system-application "open"))
