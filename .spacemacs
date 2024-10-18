@@ -599,7 +599,6 @@ This function is called only while dumping Spacemacs configuration. You can
 dump."
   )
 
-
 (defun dotspacemacs/user-config ()
   "Configuration for user code:
 This function is called at the very end of Spacemacs startup, after layer
@@ -607,6 +606,9 @@ configuration.
 Put your configuration code here, except for variables that should be set
 before packages are loaded."
   (setq doom-modeline-unicode-fallback t)
+  (setq doom-modeline-check-icon 'nil)
+  (setq doom-modeline-modal-icon 'nil)
+  (setq doom-modeline-modal-modern-icon 'nil)
   )
 ;; Do not write anything past this comment. This is where Emacs will
 ;; auto-generate custom variable definitions.
