@@ -58,6 +58,7 @@
 
 ;; Initialization of packages
 (defun spacemacs-editing/init-aggressive-indent ()
+  (require 'aggressive-indent)
   (use-package aggressive-indent
     :defer t
     :init
@@ -74,6 +75,7 @@
     (spacemacs|diminish aggressive-indent-mode " Ⓘ" " I")))
 
 (defun spacemacs-editing/init-avy ()
+  (require 'avy)
   (use-package avy
     :defer t
     :commands (spacemacs/avy-open-url spacemacs/avy-goto-url avy-pop-mark avy-with)
@@ -101,6 +103,7 @@
         (browse-url-at-point)))))
 
 (defun spacemacs-editing/init-clean-aindent-mode ()
+  (require 'clean-aindent-mode)
   (use-package clean-aindent-mode
     :config
     (clean-aindent-mode)
@@ -159,6 +162,7 @@
       "xJ" 'spacemacs/drag-stuff-transient-state/drag-stuff-down)))
 
 (defun spacemacs-editing/init-editorconfig ()
+  (require 'editorconfig)
   (use-package editorconfig
     :init
     (spacemacs|diminish editorconfig-mode)
@@ -166,6 +170,7 @@
     (editorconfig-mode t)))
 
 (defun spacemacs-editing/init-eval-sexp-fu ()
+  (require 'eval-sexp-fu)
   (use-package eval-sexp-fu
     :commands eval-sexp-fu-flash-mode))
 
@@ -174,6 +179,7 @@
 ;;   (require 'eval-sexp-fu)))
 
 (defun spacemacs-editing/init-expand-region ()
+  (require 'expand-region)
   (use-package expand-region
     :defer t
     :init (spacemacs/set-leader-keys "v" 'er/expand-region)
@@ -207,6 +213,7 @@
             expand-region-reset-fast-key "r"))))
 
 (defun spacemacs-editing/init-hexl ()
+  (require 'hexl)
   (use-package hexl
     :defer t
     :init
@@ -229,6 +236,7 @@
       "0" 'hexl-beginning-of-line)))
 
 (defun spacemacs-editing/init-hungry-delete ()
+  (require 'hungry-delete)
   (use-package hungry-delete
     :defer t
     :init
@@ -243,6 +251,7 @@
     (define-key hungry-delete-mode-map (kbd "S-DEL") 'delete-backward-char)))
 
 (defun spacemacs-editing/init-link-hint ()
+  (require 'link-hint)
   (use-package link-hint
     :defer t
     :init
@@ -255,6 +264,7 @@
       "xY" 'link-hint-copy-link)))
 
 (defun spacemacs-editing/init-lorem-ipsum ()
+  (require 'lorem-ipsum)
   (use-package lorem-ipsum
     :commands (lorem-ipsum-insert-list
                lorem-ipsum-insert-paragraphs
@@ -267,6 +277,7 @@
       "ils" 'lorem-ipsum-insert-sentences)))
 
 (defun spacemacs-editing/init-origami ()
+  (require 'origami)
   (use-package origami
     :defer t
     :init
@@ -322,11 +333,13 @@
 ;; evil config
 
 (defun spacemacs-editing/init-vimish-fold ()
+  (require 'vimish-fold)
   (use-package vimish-fold
     :ensure
     :after evil))
 
 (defun spacemacs-editing/init-evil-vimish-fold ()
+  (require 'evil-vimish-fold)
   (use-package evil-vimish-fold
     :ensure
     :after vimish-fold
@@ -372,6 +385,7 @@
                         :bind ((evil-ex-search-highlight-all nil)))))
 
 (defun spacemacs-editing/init-password-generator ()
+  (require 'password-generator)
   (use-package password-generator
     :defer t
     :init
@@ -405,6 +419,7 @@
     "xrpx" 'rxt-pcre-to-rx))
 
 (defun spacemacs-editing/init-smartparens ()
+  (require 'smartparens)
   (use-package smartparens
     :defer t
     :commands (sp-point-in-string-or-comment sp-forward-symbol sp-split-sexp sp-newline sp-up-sexp)
@@ -461,6 +476,7 @@
                   'spacemacs/smart-closing-parenthesis))))
 
 (defun spacemacs-editing/init-spacemacs-whitespace-cleanup ()
+  (require 'spacemacs-whitespace-cleanup)
   (use-package spacemacs-whitespace-cleanup
     :commands (spacemacs-whitespace-cleanup-mode
                global-spacemacs-whitespace-cleanup-mode)
@@ -487,6 +503,7 @@
                         " Ⓦ" " W")))
 
 (defun spacemacs-editing/init-string-inflection ()
+  (require 'string-inflection)
   (use-package string-inflection
     :init
     (spacemacs|define-transient-state string-inflection
@@ -506,6 +523,7 @@
       "xiU" 'string-inflection-upcase)))
 
 (defun spacemacs-editing/init-string-edit-at-point ()
+  (require 'string-edit-at-point)
   (use-package string-edit-at-point
     :defer t
     :init
@@ -518,6 +536,7 @@
       "k" 'string-edit-at-point-abort)))
 
 (defun spacemacs-editing/init-multi-line ()
+  (require 'multi-line)
   (use-package multi-line
     :defer t
     :init
@@ -530,6 +549,7 @@
       "xn" 'spacemacs/multi-line-transient-state/body)))
 
 (defun spacemacs-editing/init-undo-tree ()
+  (require 'undo-tree)
   (use-package undo-tree
     :defer t
     :init
@@ -563,6 +583,7 @@ See variable `undo-tree-history-directory-alist'." dir))
       (kbd "l") 'undo-tree-visualize-switch-branch-right)))
 
 (defun spacemacs-editing/init-undo-fu ()
+  (require 'undo-fu)
   (use-package undo-fu
     :defer t
     :custom
@@ -588,6 +609,7 @@ See variable `undo-fu-session-directory'." dir))
     (undo-fu-session-global-mode)))
 
 (defun spacemacs-editing/init-vundo ()
+  (require 'vundo)
   (use-package vundo
     :defer t
     :init
@@ -598,6 +620,7 @@ See variable `undo-fu-session-directory'." dir))
     (add-to-list 'spacemacs-evil-collection-allowed-list 'vundo)))
 
 (defun spacemacs-editing/init-uuidgen ()
+  (require 'uuidgen)
   (use-package uuidgen
     :autoload (uuidgen-1 uuidgen-4)
     :init
@@ -610,10 +633,12 @@ See variable `undo-fu-session-directory'." dir))
 (defun spacemacs-editing/init-ws-butler ()
   ;; not deferred on purpose, init-spacemacs-whitespace-cleanup need
   ;; it to be loaded.
+  (require 'ws-butler)
   (use-package ws-butler
     :config (spacemacs|hide-lighter ws-butler-mode)))
 
 (defun spacemacs-editing/init-evil-swap-keys ()
+  (require 'evil-swap-keys)
   (use-package evil-swap-keys
     :defer t
     :init
@@ -653,6 +678,7 @@ See variable `undo-fu-session-directory'." dir))
     (add-hook 'prog-mode-hook #'evil-swap-keys-swap-number-row)))
 
 (defun spacemacs-editing/init-persistent-scratch ()
+  (require 'persistent-scratch)
   (use-package persistent-scratch
     :defer t
     :init
@@ -663,6 +689,7 @@ See variable `undo-fu-session-directory'." dir))
     (persistent-scratch-autosave-mode t)))
 
 (defun spacemacs-editing/init-unkillable-scratch ()
+  (require 'unkillable-scratch)
   (use-package unkillable-scratch
     :defer t
     :init
