@@ -120,14 +120,13 @@
 
   ;; cfg
   (define-prefix-command 'cfg)
-  (define-key cfg (kbd "C-c c") 'customize)
+  (define-key cfg (kbd "c") 'customize)
   (define-key cfg (kbd "b") 'beginning-of-buffer)
   (define-key cfg (kbd "e") 'end-of-buffer)
   (define-key cfg (kbd "d") 'scroll-other-window-down)
-  (define-key cfg (kbd "g") 'cfg/global-switch)
   (define-key cfg (kbd "r") 'revert-buffer)
   (define-key cfg (kbd "u") 'scroll-other-window)
-  (define-key cfg (kbd "C-c c") 'cfg)
+  (global-set-key (kbd "C-c c") 'cfg)
 
   (global-set-key (kbd "M-r") 'repeat)
   (global-set-key (kbd "M-n") 'tab-bar-new-tab)

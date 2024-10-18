@@ -31,7 +31,7 @@ This function should only modify configuration layer settings."
    dotspacemacs-configuration-layer-path '()
 
    ;; To prevent package from being installed or uninstalled
-   pacemacs-sync-packages 'nil
+   spacemacs-sync-packages 'nil
 
    ;; List of configuration layers to load.
    dotspacemacs-configuration-layers
@@ -44,22 +44,23 @@ This function should only modify configuration layer settings."
      spacemacs-evil
      spacemacs-misc
      spacemacs-editing-visual
+     themes-megapack
+     ;; helm
      auto-completion
      syntax-checking
      compleseus
      ivy
      better-defaults
      neotree
+     git
+     tabs
      lsp
      python
      markdown
-     git
-     tabs
      ;; (shell :variables
      ;;        shell-default-height 30
      ;;        shell-default-position 'bottom)
      ;; java
-     ;; helm
      ;; multiple-cursors
      ;; org
      ;; spell-checking
@@ -67,7 +68,6 @@ This function should only modify configuration layer settings."
      ;; perforce
      ;; version-control
      ;; treemacs
-     themes-megapack
      cfg
      )
 

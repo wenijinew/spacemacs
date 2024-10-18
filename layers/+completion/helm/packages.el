@@ -47,7 +47,9 @@
 
 ;; Initialization of packages
 (defun helm/init-ace-jump-helm-line ()
+  (require 'ace-jump-helm-line)
   (use-package ace-jump-helm-line
+    :straight t
     :defer (spacemacs/defer)
     :init
     (with-eval-after-load 'helm
@@ -71,7 +73,11 @@
   (spacemacs/set-leader-keys "fb" 'helm-filtered-bookmarks))
 
 (defun helm/init-helm ()
+  (require 'helm)
+  (require 'helm-misc)
   (use-package helm
+    :straight t
+    :straight t
     :defer (spacemacs/defer)
     :init
     (spacemacs|diminish helm-ff-cache-mode)
@@ -217,12 +223,16 @@
         (kbd "RET") 'spacemacs/helm-find-files-windows))))
 
 (defun helm/init-helm-comint ()
+  (require 'helm-comint)
   (use-package helm-comint
+    :straight t
     :defer (spacemacs/defer)
     :after helm))
 
 (defun helm/init-helm-ag ()
+  (require 'helm-ag)
   (use-package helm-ag
+    :straight t
     :defer (spacemacs/defer)
     :init
     (setq helm-ag-use-grep-ignore-list t)
@@ -311,7 +321,9 @@
       (kbd "q") 'quit-window)))
 
 (defun helm/init-helm-descbinds ()
+  (require 'helm-descbinds)
   (use-package helm-descbinds
+    :straight t
     :defer (spacemacs/defer)
     :init
     (setq helm-descbinds-window-style 'split
@@ -320,7 +332,9 @@
     (spacemacs/set-leader-keys "?" 'helm-descbinds)))
 
 (defun helm/init-helm-ls-git ()
+  (require 'helm-ls-git)
   (use-package helm-ls-git
+    :straight t
     :defer t
     :init
     (spacemacs/set-leader-keys "gff" 'helm-ls-git)
@@ -343,7 +357,9 @@
       (setq helm-ls-git-status-command 'magit-status-setup-buffer))))
 
 (defun helm/init-helm-make ()
+  (require 'helm-make)
   (use-package helm-make
+    :straight t
     :defer t
     :init
     (spacemacs/set-leader-keys
@@ -351,7 +367,9 @@
       "cm" 'helm-make)))
 
 (defun helm/init-helm-mode-manager ()
+  (require 'helm-mode-manager)
   (use-package helm-mode-manager
+    :straight t
     :defer t
     :init
     (spacemacs/set-leader-keys
@@ -360,12 +378,16 @@
       "h C-m" 'helm-enable-minor-mode)))
 
 (defun helm/init-helm-org ()
+  (require 'helm-org)
   (use-package helm-org
+    :straight t
     :commands (helm-org-in-buffer-headings)
     :defer (spacemacs/defer)))
 
 (defun helm/pre-init-helm-projectile ()
   ;; overwrite projectile settings
+  (require 'projectile)
+  (require 'add-hook projectile)
   (spacemacs|use-package-add-hook projectile
     :post-init
     (progn
@@ -381,7 +403,9 @@
         "sgp" 'helm-projectile-grep))))
 
 (defun helm/init-helm-projectile ()
+  (require 'helm-projectile)
   (use-package helm-projectile
+    :straight t
     :commands (helm-projectile-switch-to-buffer
                helm-projectile-find-dir
                helm-projectile-dired-find-dir
@@ -401,7 +425,9 @@
                 (kbd "RET") 'spacemacs/helm-find-files-windows))))
 
 (defun helm/init-helm-spacemacs-help ()
+  (require 'helm-spacemacs-help)
   (use-package helm-spacemacs-help
+    :straight t
     :commands (helm-spacemacs-help-dotspacemacs
                helm-spacemacs-help
                helm-spacemacs-help-faq
@@ -419,12 +445,16 @@
             "h t"   'helm-spacemacs-help-toggles)))
 
 (defun helm/init-helm-spacemacs-faq ()
+  (require 'helm-spacemacs-faq)
   (use-package helm-spacemacs-faq
+    :straight t
     :commands helm-spacemacs-help-faq
     :init (spacemacs/set-leader-keys "h f" 'helm-spacemacs-help-faq)))
 
 (defun helm/init-helm-swoop ()
+  (require 'helm-swoop)
   (use-package helm-swoop
+    :straight t
     :defer (spacemacs/defer)
     :init
     (setq helm-swoop-split-with-multiple-windows t
@@ -466,14 +496,18 @@
     (evil-add-command-properties 'helm-swoop :jump t)))
 
 (defun helm/init-helm-themes ()
+  (require 'helm-themes)
   (use-package helm-themes
+    :straight t
     :defer t
     :init
     (spacemacs/set-leader-keys
       "Ts" 'spacemacs/helm-themes)))
 
 (defun helm/init-helm-xref ()
+  (require 'helm-xref)
   (use-package helm-xref
+    :straight t
     :commands (helm-xref-show-xrefs-27 helm-xref-show-xrefs)
     :init
     ;; This is required to make `xref-find-references' not give a prompt.
