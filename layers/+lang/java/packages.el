@@ -192,7 +192,11 @@
       "gks" 'spacemacs/lsp-java-sub-type
 
       ;; test
-      "tb" 'lsp-jt-browser)))
+      "tb" 'lsp-jt-browser)
+    ;; hook to format code before saving
+    :hook ((java-mode . (lambda ()
+                          (add-hook 'before-save-hook
+                                    'lsp-format-buffer nil t))))))
 
 (defun java/init-mvn ()
   (require 'mvn)
