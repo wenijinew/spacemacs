@@ -57,6 +57,7 @@
 
 (defun spacemacs-navigation/init-ace-window ()
   (use-package ace-window
+    :straight t
     :defer t
     :init
     (spacemacs/set-leader-keys

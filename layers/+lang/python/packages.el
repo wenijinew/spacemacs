@@ -180,6 +180,7 @@
     (spacemacs/set-leader-keys-for-major-mode 'python-mode "hd" 'helm-pydoc)))
 
 (defun python/init-importmagic ()
+  (require 'epc)
   (require 'importmagic)
   (use-package importmagic
     :defer t
