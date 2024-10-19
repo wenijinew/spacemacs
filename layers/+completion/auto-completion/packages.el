@@ -111,7 +111,7 @@
     (add-hook 'company-completion-finished-hook 'company-maybe-turn-on-fci)
     (add-hook 'company-completion-cancelled-hook 'company-maybe-turn-on-fci)
     :config
-    (spacemacs|diminish company-mode " ⓐ" " a")
+    (spacemacs|diminish company-mode " " " a")
 
     (spacemacs|add-company-backends :modes text-mode)
     ;; key bindings

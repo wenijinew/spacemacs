@@ -23,7 +23,12 @@
 
 (defconst java-packages
   '(
+    dap-mode
+    cfrs
+    pfuture
+    treemacs
     company
+    (company-lsp :location local)
     dap-mode
     flycheck
     ggtags
@@ -35,6 +40,24 @@
     (lsp-java :requires lsp-mode)
     org
     smartparens))
+
+
+
+(defun java/dap-mode ()
+  (require 'dap-mode))
+
+(defun java/init-cfrs ()
+  (require 'cfrs))
+
+(defun java/init-pfuture ()
+  (require 'pfuture))
+
+(defun java/init-treemacs ()
+  (require 'treemacs))
+
+(defun java/init-company-lsp ()
+  (use-package company-lsp
+    :straight t))
 
 (defun java/post-init-company ()
   (add-hook 'java-mode-local-vars-hook #'spacemacs//java-setup-company))
@@ -64,6 +87,7 @@
   (use-package java-mode
     :defer t
     :init
+    ;; (add-hook 'java-mode-hook #'lsp-java-boot-lens-mode)
     (add-hook 'java-mode-local-vars-hook #'spacemacs//java-setup-backend)
     (put 'java-backend 'safe-local-variable 'symbolp)))
 
@@ -146,6 +170,7 @@
     :defer t
     :if (eq java-backend 'lsp)
     :config
+    (setq lsp-java-java-path (concat (getenv "JAVA_HOME") "/bin/java"))
     ;; key bindings
     (dolist (prefix '(("mc" . "compile/create")
                       ("mgk" . "type hierarchy")
