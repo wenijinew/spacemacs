@@ -194,9 +194,25 @@ different modes."
   (define-key cfg (kbd "u") 'scroll-other-window)
   (global-set-key (kbd "C-c c") 'cfg)
 
-  (global-set-key (kbd "M-r") 'repeat)
+  ;; xref
+  (add-hook 'xref--xref-buffer-mode-hook
+            (lambda ()
+              (local-set-key (kbd ",") 'xref-next-line)
+              (local-set-key (kbd ".") 'xref-prev-line)))
+
+
+  ;; references - xref, lsp ref, definitions, implementation etc
+  (define-prefix-command 'ref)
+  (define-key ref (kbd "d") 'lsp-find-definition)
+  (define-key ref (kbd "D") 'lsp-find-declaration)
+  (define-key ref (kbd "i") 'lsp-find-implementation)
+  (define-key ref (kbd "r") 'xref-find-references)
+  (define-key ref (kbd "R") 'lsp-find-references)
+  (define-key ref (kbd "s") 'lsp-describe-session)
+  (define-key ref (kbd "t") 'lsp-find-type-definition)
+  (global-set-key (kbd "M-r") 'ref)
+
   (global-set-key (kbd "M-n") 'tab-bar-new-tab)
-  (global-set-key (kbd "M-m") 'tab-bar-switch-to-prev-tab)
   (global-set-key (kbd "M-o") 'lsp-ui-imenu)
   (global-set-key (kbd "M-<up>") 'tab-previous)
   (global-set-key (kbd "M-<down>") 'tab-next)
