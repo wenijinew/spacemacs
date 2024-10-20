@@ -609,6 +609,7 @@ before packages are loaded."
   (setq doom-modeline-check-icon 'nil)
   (setq doom-modeline-modal-icon 'nil)
   (setq doom-modeline-modal-modern-icon 'nil)
+  (setq lsp-java-boot-enabled 'nil)
   )
 ;; Do not write anything past this comment. This is where Emacs will
 ;; auto-generate custom variable definitions.
