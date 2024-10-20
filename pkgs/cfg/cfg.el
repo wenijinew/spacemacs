@@ -21,7 +21,7 @@
 ;; Hooks for programming language modes and other modes
 ;;///////////////////////////////////////////////////////////////////////////////
 (defvar prog-modes "shell-script java python plantuml elisp/l")
-(defvar non-prog-modes "org term eshell treemacs neotree vertico-mode Fundamental")
+(defvar non-prog-modes "org term eshell treemacs neotree vertico-mode Fundamental text")
 (defvar JAVA-FILL-COLUMN 120)
 (defvar PYTHON-FILL-COLUMN 79)
 

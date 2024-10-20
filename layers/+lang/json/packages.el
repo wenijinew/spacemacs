@@ -43,6 +43,7 @@
   (spacemacs/enable-flycheck 'json-mode))
 
 (defun json/init-json-mode ()
+  (require 'json-mode)
   (use-package json-mode
     :defer t
     :init
@@ -53,6 +54,7 @@
     (add-hook 'json-mode-hook #'spacemacs//json-setup-backend)))
 
 (defun json/init-json-navigator ()
+  (require 'json-navigator)
   (use-package json-navigator
     :defer t
     :init (spacemacs/set-leader-keys-for-major-mode 'json-mode
@@ -61,6 +63,7 @@
               :mode json-navigator-mode)))
 
 (defun json/init-json-reformat ()
+  (require 'json-reformat)
   (use-package json-reformat
     :defer t
     :init
@@ -68,6 +71,7 @@
       "==" 'spacemacs/json-reformat-dwim)))
 
 (defun json/init-json-snatcher ()
+  (require 'json-snatcher)
   (use-package json-snatcher
     :defer t
     :config

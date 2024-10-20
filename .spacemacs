@@ -57,6 +57,7 @@ This function should only modify configuration layer settings."
      java
      markdown
      yaml
+     json
      ;; (shell :variables
      ;;        shell-default-height 30
      ;;        shell-default-position 'bottom)
@@ -87,11 +88,12 @@ This function should only modify configuration layer settings."
    ;; the latest hl-todo and code-cells depends on defvar-keymap in compat-29 which is not provided in Emacs-28.3
    ;; code-review has the error: Debugger entered--Lisp error: (error "Given parent class emacsql-sqlite-connection is no...")
    ;; forge has the error: Debugger entered--Lisp error: (error "Need command, got :info*")
+   ;; importmagic and epc are very old packages without new update
    dotspacemacs-excluded-packages '(term-cursor yasnippet-snippets
                                                 helm-c-yasnippet auto-yasnippet
                                                 evil-unimpaired wgrep orderless
                                                 embark-consult embark consult-yasnippet consult compleseus-spacemacs-help
-                                                smex hl-todo code-cells code-review forge flyspell
+                                                smex hl-todo code-cells code-review forge flyspell importmagic
                                                 )
 
    ;; Defines the behaviour of Spacemacs when installing packages.

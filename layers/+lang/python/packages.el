@@ -36,6 +36,7 @@
     helm-cscope
     (helm-pydoc :requires helm)
     importmagic
+    epc
     live-py-mode
     (nose :location (recipe :fetcher github :repo "syl20bnr/nose.el")
           :toggle (memq 'nose (flatten-list (list python-test-runner))))
@@ -179,6 +180,9 @@
     :defer t
     :init
     (spacemacs/set-leader-keys-for-major-mode 'python-mode "hd" 'helm-pydoc)))
+
+(defun python/init-epc ()
+  (require 'epc))
 
 (defun python/init-importmagic ()
   (require 'epc)
