@@ -41,6 +41,7 @@
         disable-mouse))
 
 (defun spacemacs-navigation/init-ace-link ()
+  (require 'ace-link)
   (use-package ace-link
     :commands spacemacs/ace-buffer-links
     :init
@@ -56,6 +57,7 @@
       (define-key eww-mode-map "o" 'ace-link-eww))))
 
 (defun spacemacs-navigation/init-ace-window ()
+  (require 'ace-window)
   (use-package ace-window
     :straight t
     :defer t
@@ -71,6 +73,7 @@
     (setq aw-keys '(?a ?s ?d ?f ?g ?h ?j ?k ?l))))
 
 (defun spacemacs-navigation/init-auto-highlight-symbol ()
+  (require 'auto-highlight-symbol)
   (use-package auto-highlight-symbol
     :defer t
     :commands (ahs-highlight-p)
@@ -136,6 +139,7 @@
     (defvar-local spacemacs--ahs-searching-forward t)))
 
 (defun spacemacs-navigation/init-centered-cursor-mode ()
+  (require 'centered-cursor-mode)
   (use-package centered-cursor-mode
     :commands (centered-cursor-mode
                global-centered-cursor-mode)
@@ -161,12 +165,14 @@
     (spacemacs|diminish centered-cursor-mode " ⊝" " -")))
 
 (defun spacemacs-navigation/init-compile ()
+  (require 'compile)
   (use-package compile
     :defer t
     :config
     (define-key compilation-mode-map "h" nil)))
 
 (defun spacemacs-navigation/init-doc-view ()
+  (require 'doc-view)
   (use-package doc-view
     :defer t
     :config
@@ -199,6 +205,7 @@
         (apply f args)))))
 
 (defun spacemacs-navigation/init-view ()
+  (require 'view)
   (use-package view
     :defer t
     :init
@@ -209,6 +216,7 @@
       "q" #'View-quit)))
 
 (defun spacemacs-navigation/init-golden-ratio ()
+  (require 'golden-ratio)
   (use-package golden-ratio
     :defer t
     :init
@@ -311,12 +319,14 @@
     (spacemacs|diminish golden-ratio-mode " ⓖ" " g")))
 
 (defun spacemacs-navigation/init-grep ()
+  (require 'grep)
   (use-package grep
     :defer t
     :config
     (define-key grep-mode-map "h" nil)))
 
 (defun spacemacs-navigation/init-info+ ()
+  (require 'info+)
   (use-package info+
     :defer t
     :init
@@ -325,6 +335,7 @@
     (with-eval-after-load "info" (require 'info+))))
 
 (defun spacemacs-navigation/init-open-junk-file ()
+  (require 'open-junk-file)
   (use-package open-junk-file
     :defer t
     :commands (open-junk-file)
@@ -338,6 +349,7 @@
     (remove-hook 'find-file-hook 'find-file-hook--open-junk-file)))
 
 (defun spacemacs-navigation/init-paradox ()
+  (require 'paradox)
   (use-package paradox
     :commands paradox-list-packages
     :init
@@ -355,6 +367,7 @@
       "o" 'paradox-menu-visit-homepage)))
 
 (defun spacemacs-navigation/init-restart-emacs ()
+  (require 'restart-emacs)
   (use-package restart-emacs
     :defer (spacemacs/defer)
     :init
@@ -383,6 +396,7 @@
     :evil-leader "tv"))
 
 (defun spacemacs-navigation/init-symbol-overlay ()
+  (require 'symbol-overlay)
   (use-package symbol-overlay
     :init
     (setq spacemacs--symbol-overlay-transient-state-doc "
@@ -423,6 +437,7 @@
       ("q" nil :exit t))))
 
 (defun spacemacs-navigation/init-winum ()
+  (require 'winum)
   (use-package winum
     :config
     (setq winum-auto-assign-0-to-minibuffer nil
@@ -454,6 +469,7 @@
     (winum-mode)))
 
 (defun spacemacs-navigation/init-disable-mouse ()
+  (require 'disable-mouse)
   (use-package disable-mouse
     :defer t
     :init

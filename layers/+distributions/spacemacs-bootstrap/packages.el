@@ -61,6 +61,7 @@
     (add-hook 'after-load-functions 'spacemacs/diminish-hook)))
 
 (defun spacemacs-bootstrap/init-dotenv-mode ()
+  (require 'dotenv-mode)
   (use-package dotenv-mode
     :defer t))
 
@@ -600,20 +601,20 @@ Press \\[which-key-toggle-persistent] to hide."
   (spacemacs|diminish which-key-mode " Ⓚ" " K"))
 
 (defun spacemacs-bootstrap/init-compat-29()
-  (require 'compact-29)
+  (require 'compat-29)
   (use-package compat-29))
 
 ;; pre packages
 
 (defun spacemacs-bootstrap/init-evil-evilified-state ()
   (require 'evil-evilified-state)
-  ;; (use-package evil-evilified-state :defer t :straight t)
-  ;; (define-key evil-evilified-state-map (kbd dotspacemacs-leader-key) spacemacs-default-map)
+  (define-key evil-evilified-state-map (kbd dotspacemacs-leader-key) spacemacs-default-map)
   )
 
 ;; we own pcre2el here, so that it's always available to ivy and helm
 ;; (necessary when using spacemacs-base distribution)
 (defun spacemacs-bootstrap/init-pcre2el ()
+  (require 'pcre2el)
   (use-package pcre2el :defer t))
 
 (defun spacemacs-bootstrap/init-holy-mode ()
