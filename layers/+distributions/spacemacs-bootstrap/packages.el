@@ -31,6 +31,7 @@
     ;; (bind-key :step bootstrap)
     (diminish :step bootstrap)
     (evil :step bootstrap)
+    (goto-chg :step bootstrap)
     (hydra :step bootstrap)
     (use-package :step bootstrap :location local)
     (which-key :step bootstrap)
@@ -85,6 +86,7 @@
   ;; work properly sometimes.
   ;; `evil-collection' wants this value
   (setq evil-want-keybinding nil)
+  (require 'goto-chg)
   (require 'evil)
   (evil-mode 1)
 

@@ -89,11 +89,12 @@ This function should only modify configuration layer settings."
    ;; code-review has the error: Debugger entered--Lisp error: (error "Given parent class emacsql-sqlite-connection is no...")
    ;; forge has the error: Debugger entered--Lisp error: (error "Need command, got :info*")
    ;; importmagic and epc are very old packages without new update
+   ;; indent-guide was too old and has not been updated for 7+ years. it's appearance is nor morden and looks ugly.
    dotspacemacs-excluded-packages '(term-cursor yasnippet-snippets
                                                 helm-c-yasnippet auto-yasnippet
                                                 evil-unimpaired wgrep orderless
                                                 embark-consult embark consult-yasnippet consult compleseus-spacemacs-help
-                                                smex hl-todo code-cells code-review forge flyspell importmagic
+                                                smex hl-todo code-cells code-review forge flyspell importmagic indent-guide
                                                 )
 
    ;; Defines the behaviour of Spacemacs when installing packages.
@@ -253,7 +254,7 @@ It should only modify the values of Spacemacs settings."
    ;; List of themes, the first of the list is loaded when spacemacs starts.
    ;; Press `SPC T n' to cycle to the next theme in the list (works great
    ;; with 2 themes variants, one dark and one light)
-   dotspacemacs-themes '(viiv-github-dimmed)
+   dotspacemacs-themes '(viiv-github-dimmed viiv-github)
 
    ;; Set the theme for the Spaceline. Supported themes are `spacemacs',
    ;; `all-the-icons', `custom', `doom', `vim-powerline' and `vanilla'. The

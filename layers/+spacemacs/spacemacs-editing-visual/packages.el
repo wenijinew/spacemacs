@@ -127,6 +127,7 @@
     :config (spacemacs|hide-lighter highlight-parentheses-mode)))
 
 (defun spacemacs-editing-visual/init-indent-guide ()
+  (require 'indent-guide)
   (use-package indent-guide
     :defer t
     :custom
