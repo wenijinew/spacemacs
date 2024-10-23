@@ -1,0 +1,8 @@
+;; show all nerd icons
+(setq count 0)
+(message nerd-icons-font-family)
+(dolist (icon nerd-icons/mdicon-alist)
+  (setq count (1+ count))
+  (setq icon-name (elt icon 0))
+  (setq icon-symbol (nerd-icons-mdicon icon-name))
+  (message (format "%d %s: %s" count icon-name icon-symbol)))

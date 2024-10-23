@@ -284,8 +284,8 @@
 (defun doom-modeline-buffer-file-state-icon (icon unicode text face)
   "Displays an ICON of buffer state with FACE.
 UNICODE and TEXT are the alternatives if it is not applicable.
-Uses `nerd-icons-mdicon' to fetch the icon."
-  (doom-modeline-icon 'mdicon icon unicode text :face face))
+Uses `nerd-icons-codicon' to fetch the icon."
+  (doom-modeline-icon 'codicon icon unicode text :face face))
 
 (defvar-local doom-modeline--buffer-file-state-icon nil)
 (defun doom-modeline-update-buffer-file-state-icon (&rest _)
@@ -297,23 +297,23 @@ Uses `nerd-icons-mdicon' to fetch the icon."
              (cond ((not (or (and (buffer-file-name) (file-remote-p buffer-file-name))
                              (verify-visited-file-modtime (current-buffer))))
                     (doom-modeline-buffer-file-state-icon
-                     "nf-md-reload_alert" "⟳" "%1*"
+                     "nf-cod-refresh" "" "%1*"
                      'doom-modeline-warning))
                    (buffer-read-only
                     (doom-modeline-buffer-file-state-icon
-                     "nf-md-lock" "🔒" "%1*"
+                     "nf-cod-lock" "" "%1*"
                      'doom-modeline-warning))
                    ((and buffer-file-name (buffer-modified-p)
                          doom-modeline-buffer-modification-icon)
                     (doom-modeline-buffer-file-state-icon
-                     "nf-md-content_save_edit" "💾" "%1*"
+                     "nf-cod-save" "" "%1*"
                      'doom-modeline-warning))
                    ((and buffer-file-name
                          ;; Avoid freezing while connection is lost
                          (not (file-remote-p buffer-file-name))
                          (not (file-exists-p buffer-file-name)))
                     (doom-modeline-buffer-file-state-icon
-                     "nf-md-cancel" "🚫" "!"
+                     "nf-cod-circle_slash" "" "!"
                      'doom-modeline-urgent))
                    (t ""))
              (when (or (buffer-narrowed-p)
@@ -321,7 +321,7 @@ Uses `nerd-icons-mdicon' to fetch the icon."
                             (fancy-narrow-active-p))
                        (bound-and-true-p dired-narrow-mode))
                (doom-modeline-buffer-file-state-icon
-                "nf-md-unfold_less_horizontal" "↕" "><"
+                "nf-cod-unfold" "" "><"
                 'doom-modeline-warning)))))))
 
 (defvar-local doom-modeline--buffer-file-name nil)
@@ -807,7 +807,7 @@ level."
                               ('finished    (if (> count 0)
                                                 (let ((face (if (> .error 0) 'doom-modeline-urgent 'doom-modeline-warning)))
                                                   (concat
-                                                   (doom-modeline-check-icon "nf-md-alert_circle_outline" "⚠" "!" face)
+                                                   (doom-modeline-check-icon "nf-md-alert_circle_outline" "" "!" face)
                                                    vsep
                                                    (doom-modeline-check-text (number-to-string count) face)))
                                               (doom-modeline-check-icon "nf-md-check_circle_outline" "✔" "*" 'doom-modeline-info)))

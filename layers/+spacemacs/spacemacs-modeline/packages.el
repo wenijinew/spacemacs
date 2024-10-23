@@ -34,7 +34,6 @@
   ;; doom modeline depends on `display-graphic-p' so we delay its initialization
   ;; as when dumping we don't know yet wether we are using a graphical emacs or
   ;; not.
-  (require 'nerd-icons)
   (require 'doom-modeline)
   (spacemacs|unless-dumping-and-eval-after-loaded-dump doom-modeline
     (use-package doom-modeline
