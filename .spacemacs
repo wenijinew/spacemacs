@@ -44,6 +44,7 @@ This function should only modify configuration layer settings."
      themes-megapack
      auto-completion
      syntax-checking
+     spell-checking
      compleseus
      ivy
      better-defaults
@@ -90,11 +91,13 @@ This function should only modify configuration layer settings."
    ;; forge has the error: Debugger entered--Lisp error: (error "Need command, got :info*")
    ;; importmagic and epc are very old packages without new update
    ;; indent-guide was too old and has not been updated for 7+ years. it's appearance is nor morden and looks ugly.
+   ;; highlight-indent-guides doesn't work in expected way, the package was not maintained in rencent 4 years
    dotspacemacs-excluded-packages '(term-cursor yasnippet-snippets
                                                 helm-c-yasnippet auto-yasnippet
                                                 evil-unimpaired wgrep orderless
                                                 embark-consult embark consult-yasnippet consult compleseus-spacemacs-help
                                                 smex hl-todo code-cells code-review forge flyspell importmagic indent-guide
+                                                highlight-indent-guides
                                                 )
 
    ;; Defines the behaviour of Spacemacs when installing packages.
@@ -254,7 +257,28 @@ It should only modify the values of Spacemacs settings."
    ;; List of themes, the first of the list is loaded when spacemacs starts.
    ;; Press `SPC T n' to cycle to the next theme in the list (works great
    ;; with 2 themes variants, one dark and one light)
-   dotspacemacs-themes '(viiv-github-dimmed viiv-github)
+   dotspacemacs-themes '(viiv-atom-dark
+                         viiv-black
+                         viiv-blue
+                         viiv-cyan
+                         viiv-dark-blue
+                         viiv-dark
+                         viiv-elite-dark-blue
+                         viiv-ericsson-dark
+                         viiv-github-dimmed
+                         viiv-github
+                         viiv-green
+                         viiv-ms-office-dark
+                         viiv-night-owl
+                         viiv-nord-dark
+                         viiv-random
+                         viiv-red
+                         viiv-tokyo-dark-night
+                         viiv-tokyo-night
+                         viiv-twitter-dimmed
+                         viiv-violet
+                         viiv-xcode-dark
+                         viiv-yellow)
 
    ;; Set the theme for the Spaceline. Supported themes are `spacemacs',
    ;; `all-the-icons', `custom', `doom', `vim-powerline' and `vanilla'. The
@@ -349,7 +373,7 @@ It should only modify the values of Spacemacs settings."
 
    ;; Which-key delay in seconds. The which-key buffer is the popup listing
    ;; the commands bound to the current keystroke sequence. (default 0.4)
-   dotspacemacs-which-key-delay 0.6
+   dotspacemacs-which-key-delay 0.5
 
    ;; Which-key frame position. Possible values are `right', `bottom' and
    ;; `right-then-bottom'. right-then-bottom tries to display the frame to the
