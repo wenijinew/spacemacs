@@ -202,6 +202,7 @@
     (spacemacs|hide-lighter volatile-highlights-mode)))
 
 (defun spacemacs-editing-visual/init-writeroom-mode ()
+  (require 'writeroom-mode)
   (use-package writeroom-mode
     :defer t
     :custom (writeroom-mode-line-toggle-position 'mode-line-format)

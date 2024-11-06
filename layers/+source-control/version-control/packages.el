@@ -111,6 +111,7 @@
         "p" 'vc-annotate-revision-previous-to-line))))
 
 (defun version-control/init-diff-mode ()
+  (require 'diff-mode)
   (use-package diff-mode
     :defer t
     :config
@@ -144,6 +145,7 @@
       ("<escape>" nil nil :exit t))))
 
 (defun version-control/init-diff-hl ()
+  (require 'diff-hl)
   (use-package diff-hl
     :defer t
     :init
@@ -163,6 +165,7 @@
   (define-key evil-normal-state-map (kbd "] h") 'spacemacs/vcs-next-hunk))
 
 (defun version-control/init-git-gutter ()
+  (require 'git-gutter)
   (use-package git-gutter
     :defer t
     :init
@@ -186,6 +189,7 @@
       (add-to-list 'git-gutter:disabled-modes 'pdf-view-mode))))
 
 (defun version-control/init-git-gutter-fringe ()
+  (require 'git-gutter-fringe)
   (use-package git-gutter-fringe
     :defer t
     :init
@@ -249,6 +253,7 @@
       ("?" spacemacs//smerge-ts-toggle-hint))))
 
 (defun version-control/init-browse-at-remote ()
+  (require 'browse-at-remote)
   (use-package browse-at-remote
     :defer t
     :init (spacemacs/set-leader-keys "go" 'browse-at-remote)))

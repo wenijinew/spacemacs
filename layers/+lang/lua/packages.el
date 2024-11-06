@@ -34,6 +34,7 @@
   (spacemacs/enable-flycheck 'lua-mode))
 
 (defun lua/init-lua-mode ()
+  (require 'lua-mode)
   (use-package lua-mode
     :defer t
     :mode ("\\.lua\\'" . lua-mode)
@@ -65,6 +66,7 @@
   (add-hook 'lua-mode-local-vars-hook #'spacemacs//lua-setup-company))
 
 (defun lua/init-company-lua ()
+  (require 'company-lua)
   (use-package company-lua
     :if (eq lua-backend 'lua-mode)
     :defer t))

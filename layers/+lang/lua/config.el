@@ -30,6 +30,6 @@
 Possible values are `lua-mode' and `lsp'.
 If `nil' then `lua-mode' is the default backend unless `lsp' layer is used.")
 
-(defvar lua-lsp-server 'emmy
+(defvar lua-lsp-server 'lua-language-server
   "Language server to use for lsp backend.
 Possible values are `emmy', `lua-language-server', or `lua-lsp'.")

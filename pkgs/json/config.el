@@ -33,3 +33,6 @@
   "The backend to use for IDE features.
 Possible values are `lsp' and `company-json'.
 If `nil' then 'company-json` is the default backend unless `lsp' layer is used")
+
+(defvar json-pretty-print-buffer-on-save t
+  "Automatically format json buffer content on save.")

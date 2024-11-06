@@ -104,6 +104,7 @@ different modes."
         mode-line-end-spaces nil)
   (load custom-file)
   (setq indent-tabs-mode nil)
+  (setq-default line-spacing 0.3) ;; doesn't support terminal text mode
   (set-face-attribute 'vertical-border nil :background "default" :foreground "#4e4e7d")
   (set-display-table-slot standard-display-table
                           'vertical-border
@@ -189,6 +190,7 @@ different modes."
   (define-key cfg (kbd "c") 'customize)
   (define-key cfg (kbd "b") 'beginning-of-buffer)
   (define-key cfg (kbd "e") 'end-of-buffer)
+  (define-key cfg (kbd "f") 'python-fill-paragraph)
   (define-key cfg (kbd "d") 'scroll-other-window-down)
   (define-key cfg (kbd "r") 'revert-buffer)
   (define-key cfg (kbd "u") 'scroll-other-window)

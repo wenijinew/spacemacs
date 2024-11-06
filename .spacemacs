@@ -52,13 +52,16 @@ This function should only modify configuration layer settings."
      semantic
      neotree
      git
+     version-control
      tabs
      lsp
      python
      java
      markdown
      yaml
+     lua
      json
+     plantuml
      ;; (shell :variables
      ;;        shell-default-height 30
      ;;        shell-default-position 'bottom)

@@ -39,6 +39,7 @@
 (defun json/post-init-add-node-modules-path ()
   (add-hook 'json-mode-hook #'add-node-modules-path))
 
+
 (defun json/post-init-flycheck ()
   (spacemacs/enable-flycheck 'json-mode))
 
@@ -51,7 +52,8 @@
       (spacemacs/declare-prefix-for-mode 'json-mode "mT" "toggle")
       (spacemacs/declare-prefix-for-mode 'json-mode "mh" "help")
       (spacemacs/declare-prefix-for-mode 'json-mode "m=" "format"))
-    (add-hook 'json-mode-hook #'spacemacs//json-setup-backend)))
+    (add-hook 'json-mode-hook #'spacemacs//json-setup-backend)
+    (add-hook 'before-save-hook #'spacemacs//json-pretty-print-buffer)))
 
 (defun json/init-json-navigator ()
   (require 'json-navigator)

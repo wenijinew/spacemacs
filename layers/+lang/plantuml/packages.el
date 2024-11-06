@@ -37,6 +37,7 @@
     :post-config (add-to-list 'org-babel-load-languages '(plantuml . t))))
 
 (defun plantuml/init-plantuml-mode ()
+  (require 'plantuml-mode)
   (use-package plantuml-mode
     :defer t
     :mode ("\\.\\(pum\\|puml\\)\\'" . plantuml-mode)

@@ -63,3 +63,9 @@ If ARG is a numerical prefix argument then specify the indentation level."
   "Tell prettier the content is to be parsed as JSON regardless of any file
 extensions."
   (setq-local prettier-js-args '("--parser=json")))
+
+(defun spacemacs//json-pretty-print-buffer ()
+  "Format the buffer content when the major mode is json-mode"
+  (when (and json-pretty-print-buffer-on-save
+             (derived-mode-p 'json-mode))
+    (json-pretty-print-buffer)))
