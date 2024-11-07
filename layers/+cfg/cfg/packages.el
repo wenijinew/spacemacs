@@ -23,7 +23,8 @@
   (require 'cfg)
   (cfg/global-keys)
   (cfg/global-switch)
-  (cfg/set-hooks))
+  (cfg/set-hooks)
+  (cfg/set-layout))
 
 (defun cfg/init-compat-30 ()
   (require 'compat-30))

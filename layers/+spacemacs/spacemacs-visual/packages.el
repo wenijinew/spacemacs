@@ -68,6 +68,7 @@
     (spacemacs|diminish display-fill-column-indicator-mode " ⓕ" " f")))
 
 (defun spacemacs-visual/init-fill-column-indicator ()
+  (require 'fill-column-indicator)
   (use-package fill-column-indicator
     :defer t
     :spacediminish ((fci-mode " ⓕ" " f"))

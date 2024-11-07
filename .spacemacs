@@ -41,36 +41,29 @@ This function should only modify configuration layer settings."
      ;; Uncomment some layer names and press `SPC f e R' (Vim style) or
      ;; `M-m f e R' (Emacs style) to install them.
      ;; ----------------------------------------------------------------
-     themes-megapack
      auto-completion
-     syntax-checking
-     spell-checking
-     compleseus
-     ivy
      better-defaults
-     ibuffer
-     semantic
-     neotree
+     compleseus
      git
-     version-control
-     tabs
-     lsp
-     python
+     ibuffer
+     ivy
      java
-     markdown
-     yaml
-     lua
      json
+     lsp
+     lua
+     markdown
+     neotree
      plantuml
-     ;; (shell :variables
-     ;;        shell-default-height 30
-     ;;        shell-default-position 'bottom)
-     ;; java
-     ;; multiple-cursors
-     ;; org
-     ;; perforce
-     ;; version-control
-     ;; treemacs
+     python
+     semantic
+     spell-checking
+     spacemacs-visual
+     syntax-checking
+     tabs
+     version-control
+     yaml
+     themes-megapack
+     ;; cfg must be at the end to setup the final customized configuration
      cfg
      )
 
@@ -99,7 +92,7 @@ This function should only modify configuration layer settings."
                                                 helm-c-yasnippet auto-yasnippet
                                                 evil-unimpaired wgrep orderless
                                                 embark-consult embark consult-yasnippet consult compleseus-spacemacs-help
-                                                smex hl-todo code-cells code-review forge flyspell importmagic indent-guide
+                                                smex code-cells code-review forge flyspell importmagic indent-guide
                                                 highlight-indent-guides
                                                 )
 

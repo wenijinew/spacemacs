@@ -22,7 +22,7 @@
 
 
 (defconst tabs-packages
-  '((centaur-tabs :location local)))
+  '((centaur-tabs)))
 
 (defun tabs/init-centaur-tabs ()
 
