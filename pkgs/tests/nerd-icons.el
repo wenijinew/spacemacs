@@ -6,3 +6,5 @@
   (setq icon-name (elt icon 0))
   (setq icon-symbol (nerd-icons-mdicon icon-name))
   (message (format "%d %s: %s" count icon-name icon-symbol)))
+
+(insert (nerd-icons-mdicon "nf-md-advertisements"))
