@@ -92,8 +92,10 @@ different modes."
   (server-start)
   (setq-default frame-restore-state-alist '((fullscreen . maximized)))
   (winner-mode)
-  ;; (global-tab-line-mode t)
-  (set-face-attribute 'default (selected-frame) :height 200)
+  (global-tab-line-mode t)
+  ;; (set-face-attribute 'default (selected-frame) :height 200 :family "FiraCode Nerd Font Mono") ;; doesn't work
+  (add-to-list 'default-frame-alist
+               '(font . "FiraCode Nerd Font Mono-10"))
   ;; how to make this work? why .bash_aliases doesn't work
   (add-to-list 'auto-mode-alist '("\\(?:.\\(?:\\(?:zsh\\|bash\\|csh\\|vim\\)\\(?:rc\\)?\\)\\|modules\\)\\(?:\\.[^/]+\\)?\\'" . shell-script-mode))
   (setq tab-bar-separator "  "
@@ -109,6 +111,7 @@ different modes."
   (set-display-table-slot standard-display-table
                           'vertical-border
                           (make-glyph-code ?│))
+  (setq display-fill-column-indicator-character '│)
   (message (format "(cfg): cfg executed ^-_-^!")))
 
 (defun cfg/global-keys()
@@ -239,6 +242,12 @@ different modes."
                  (side            . bottom)
                  (reusable-frames . visible)
                  (window-height   . 0.33)))
+  )
+
+(defun test-nerd-icons ()
+  ;; test nerd-icon
+  (nerd-icons-mdicon "nf-md-information_outline")
+  (nerd-icons-octicon "nf-oct-alert")
   )
 
 (provide 'cfg)
