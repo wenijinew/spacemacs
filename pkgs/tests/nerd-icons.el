@@ -8,3 +8,5 @@
   (message (format "%d %s: %s" count icon-name icon-symbol)))
 
 (insert (nerd-icons-mdicon "nf-md-advertisements"))
+(insert (nerd-icons-codicon "nf-cod-save"))
+(message (format "Show unicode char %s and %s" "\u2502" "\u9474"))

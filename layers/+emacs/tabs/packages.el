@@ -22,7 +22,7 @@
 
 
 (defconst tabs-packages
-  '((centaur-tabs)))
+  '(centaur-tabs))
 
 (defun tabs/init-centaur-tabs ()
 
@@ -32,7 +32,7 @@
     ;; but all-the-icons is inited in spacemacs-visual with `:defer t`,
     ;; so the feature wouldn't be loaded...
     (require 'all-the-icons))
-
+  (require 'nerd-icons)
   (use-package centaur-tabs
     :straight t
     :demand
@@ -69,4 +69,5 @@
           ("g C-S-t" . centaur-tabs-move-current-tab-to-left))
     ("C-c t s" . centaur-tabs-counsel-switch-group)
     ("C-c t p" . centaur-tabs-group-by-projectile-project)
-    ("C-c t g" . centaur-tabs-group-buffer-groups)))
+    ("C-c t g" . centaur-tabs-group-buffer-groups))
+  (message (format "Yes, centaur-tabs package init finished")))

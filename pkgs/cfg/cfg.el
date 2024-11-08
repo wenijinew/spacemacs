@@ -20,8 +20,8 @@
 ;;///////////////////////////////////////////////////////////////////////////////
 ;; Hooks for programming language modes and other modes
 ;;///////////////////////////////////////////////////////////////////////////////
-(defvar prog-modes "shell-script java python plantuml elisp/l")
-(defvar non-prog-modes "org term eshell treemacs neotree vertico-mode Fundamental text")
+(defvar prog-modes "shell-script yaml json java python markdown plantuml elisp/l")
+(defvar non-prog-modes "org term eshell treemacs neotree vertico-mod fundamental text")
 (defvar JAVA-FILL-COLUMN 120)
 (defvar PYTHON-FILL-COLUMN 79)
 
@@ -29,14 +29,17 @@
   "Programming environment features."
   (linum-mode t)
   (display-line-numbers-mode t)
+  (setq display-line-numbers t)
+  (setq display-line-numbers-type 'relative)
   (auto-fill-mode t)
-  (global-display-fill-column-indicator-mode 1)
+  (display-fill-column-indicator-mode t)
   (highlight-indentation-mode t)
   (setq show-trailing-whitespace t))
 (defun non-prog-env-hook()
   "Non-programming environment features."
-  (linum-mode -1)
-  (display-line-numbers-mode -1)
+  (linum-mode nil)
+  (display-line-numbers-mode nil)
+  (display-fill-column-indicator-mode nil)
   (setq show-trailing-whitespace nil))
 
 (defun append-suffix (suffix phrases)
@@ -111,7 +114,6 @@ different modes."
   (set-display-table-slot standard-display-table
                           'vertical-border
                           (make-glyph-code ?│))
-  (setq display-fill-column-indicator-character '│)
   (message (format "(cfg): cfg executed ^-_-^!")))
 
 (defun cfg/global-keys()
@@ -164,7 +166,7 @@ different modes."
   (global-set-key (kbd "C-c s k l") 'smerge-keep-lower)
   (global-set-key (kbd "C-c s k a") 'smerge-keep-all)
 
-  (global-set-key (kbd "C-c t") 'treemacs)
+  ;;(global-set-key (kbd "C-c t") 'treemacs)
   (global-set-key (kbd "C-c u") 'untabify)
   (global-set-key (kbd "C-c k") 'kill-whole-line)
   (global-set-key (kbd "C-c v") 'vc-annotate)

@@ -65,13 +65,13 @@
     ;; manually register the minor mode since it does not define any
     ;; lighter
     (add-to-list 'minor-mode-alist '(display-fill-column-indicator-mode ""))
-    (spacemacs|diminish display-fill-column-indicator-mode " ⓕ" " f")))
+    (spacemacs|diminish display-fill-column-indicator-mode "\u2502" "|")))
 
 (defun spacemacs-visual/init-fill-column-indicator ()
   (require 'fill-column-indicator)
   (use-package fill-column-indicator
     :defer t
-    :spacediminish ((fci-mode " ⓕ" " f"))
+    :spacediminish ((fci-mode "\u9474" "|"))
     :init
     (setq fci-rule-width 1)
     (setq fci-rule-color 'nil)
