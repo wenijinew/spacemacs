@@ -42,7 +42,7 @@
   (spell-checking/add-flyspell-hook 'org-mode-hook))
 
 (defun spacemacs-org/init-default-org-config ()
-  (use-package org
+  (use-package org-mode
     :straight t
     :commands (org-clock-out org-occur-in-agenda-files org-agenda-files)
     :defer t
