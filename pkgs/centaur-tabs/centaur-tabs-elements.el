@@ -274,8 +274,11 @@ If icon gray out option enabled, gray out icon if not SELECTED."
                                (face-attribute face :underline)))
                (overline (and (eq (if (display-graphic-p) centaur-tabs-set-bar) 'over)
                               (face-attribute face :overline))))
+          (message (format "%s to char: %s" icon (string-to-char icon)))
           (if-let* (((stringp icon))
-                    (icon-char (string-to-char icon))
+                    (icon-char (if (string-to-char icon)
+                                   (string-to-char icon)
+                                 nil))
                     ((char-displayable-p icon-char)))
               (propertize icon 'face `( :inherit ,(get-text-property 0 'face icon)
                                         :foreground ,inactive

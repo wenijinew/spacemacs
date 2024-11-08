@@ -392,11 +392,14 @@ That is, remove it from the tab sets store."
   "Return the list of tab values in TABSET."
   (mapcar 'centaur-tabs-tab-value (centaur-tabs-tabs tabset)))
 
+
 (defun centaur-tabs-get-cache (cache key)
   "Return the cached value of KEY in CACHE."
   (when-let* ((cache (format "%s" cache))
-              (cached-hash (gethash cache centaur-tabs-display-hash))
-              ((hash-table-p cached-hash)))
+              (cached-hash (if (hash-table-p centaur-tabs-display-hash)
+                               (gethash cache centaur-tabs-display-hash)
+                             nil))
+              (hash-table-p cached-hash))
     (gethash key cached-hash nil)))
 
 (defun centaur-tabs-put-cache (cache key value)

@@ -79,7 +79,7 @@
   "Return non-nil if Centaur-Tabs mode is on."
   (eq (default-value centaur-tabs-display-line-format)
       centaur-tabs-header-line-format))
-
+(message (format "centaur-tabs-display-line-format: %s" (default-value centaur-tabs-display-line-format)))
 ;;
 ;;; Centaur-Tabs-Local mode
 
