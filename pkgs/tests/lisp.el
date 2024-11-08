@@ -1,0 +1,6 @@
+(require 'centaur-tabs)
+(centaur-tabs-line)
+(centaur-tabs-hide-tab-cached (current-buffer))
+(mapc (lambda (package)
+        (message "Package: %s" package))
+      package-activated-list)
