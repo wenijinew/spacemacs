@@ -64,6 +64,7 @@ This function should only modify configuration layer settings."
      version-control
      yaml
      themes-megapack
+     ai
      ;; cfg must be at the end to setup the final customized configuration
      cfg
      )
@@ -89,12 +90,14 @@ This function should only modify configuration layer settings."
    ;; importmagic and epc are very old packages without new update
    ;; indent-guide was too old and has not been updated for 7+ years. it's appearance is nor morden and looks ugly.
    ;; highlight-indent-guides doesn't work in expected way, the package was not maintained in rencent 4 years
+   ;; lsp-treemacs has the error "Debugger entered--Lisp error: (error "Invalid image type ‘gif’")" in version Emacs 29.4
+   ;; Building org-mode: error: Bytecode stack overflow - Emacs 29.4
    dotspacemacs-excluded-packages '(term-cursor yasnippet-snippets
                                                 helm-c-yasnippet auto-yasnippet
                                                 evil-unimpaired wgrep orderless
                                                 embark-consult embark consult-yasnippet consult compleseus-spacemacs-help
                                                 smex code-cells code-review forge flyspell importmagic indent-guide
-                                                highlight-indent-guides
+                                                highlight-indent-guides lsp-treemacs hl-todo org-mode winum highlight-indentation
                                                 )
 
    ;; Defines the behaviour of Spacemacs when installing packages.

@@ -86,7 +86,8 @@
   ;; work properly sometimes.
   ;; `evil-collection' wants this value
   (setq evil-want-keybinding nil)
-  (require 'goto-chg)
+  (require 'evil)
+  ;;(require 'goto-chg)
   (require 'evil)
   (evil-mode 1)
 

@@ -75,6 +75,7 @@
 (defun helm/init-helm ()
   (require 'helm)
   (require 'helm-misc)
+  (require 'winum)
   (use-package helm
     :straight t
     :straight t
@@ -225,7 +226,7 @@
 (defun helm/init-helm-comint ()
   (require 'helm-comint)
   (use-package helm-comint
-    :straight t
+    :straight (:host github :repo "emacs-helm/helm-comint")
     :defer (spacemacs/defer)
     :after helm))
 
@@ -380,14 +381,13 @@
 (defun helm/init-helm-org ()
   (require 'helm-org)
   (use-package helm-org
-    :straight t
+    :straight (:host github :repo "emacs-helm/helm-org")
     :commands (helm-org-in-buffer-headings)
     :defer (spacemacs/defer)))
 
 (defun helm/pre-init-helm-projectile ()
   ;; overwrite projectile settings
   (require 'projectile)
-  (require 'add-hook projectile)
   (spacemacs|use-package-add-hook projectile
     :post-init
     (progn
@@ -425,9 +425,7 @@
                 (kbd "RET") 'spacemacs/helm-find-files-windows))))
 
 (defun helm/init-helm-spacemacs-help ()
-  (require 'helm-spacemacs-help)
   (use-package helm-spacemacs-help
-    :straight t
     :commands (helm-spacemacs-help-dotspacemacs
                helm-spacemacs-help
                helm-spacemacs-help-faq
@@ -445,9 +443,7 @@
             "h t"   'helm-spacemacs-help-toggles)))
 
 (defun helm/init-helm-spacemacs-faq ()
-  (require 'helm-spacemacs-faq)
   (use-package helm-spacemacs-faq
-    :straight t
     :commands helm-spacemacs-help-faq
     :init (spacemacs/set-leader-keys "h f" 'helm-spacemacs-help-faq)))
 

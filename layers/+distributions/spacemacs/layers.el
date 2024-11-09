@@ -27,6 +27,7 @@
 ;; This is a special case only for distribution layers.
 (configuration-layer/declare-layers
  '(
+   cfg
    helm
    treemacs
    spacemacs-base
@@ -39,7 +40,6 @@
    spacemacs-misc
    spacemacs-modeline
    spacemacs-navigation
-   spacemacs-org
    spacemacs-project
    spacemacs-purpose
    spacemacs-visual

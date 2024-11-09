@@ -46,7 +46,7 @@
         ;; darkokai-theme
         ;; darktooth-theme
         ;; django-theme
-        (doom-themes :location local)
+        doom-themes
         ;; dracula-theme
         ;; ef-themes
         ;; espresso-theme
@@ -129,12 +129,12 @@
         ))
 
 ;; define programmatically the init functions
-(dolist (pkg themes-megapack-packages)
-  (eval `(defun ,(intern (format "themes-megapack/init-%S" (if (listp pkg) (car pkg) pkg))) nil)))
+;;(dolist (pkg themes-megapack-packages)
+;;  (eval `(defun ,(intern (format "themes-megapack/init-%S" (if (listp pkg) (car pkg) pkg))) nil)))
 
-(defun themes-megapack/init-darkokai-theme ()
-  (setq darkokai-mode-line-padding 1))
+;;(defun themes-megapack/init-darkokai-theme ()
+;;  (setq darkokai-mode-line-padding 1))
 
 (defun themes-megapack/init-doom-themes ()
   (use-package doom-themes
-    :straight t))
+    :straight (:host github :repo "doomemacs/themes")))

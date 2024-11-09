@@ -442,6 +442,9 @@ cache folder.")
            configuration-layer--elpa-root-directory))
     (setq package-archives (configuration-layer//resolve-package-archives
                             configuration-layer-elpa-archives))
+    (dolist (sub-dir (directory-files package-user-dir))
+        (add-to-list 'load-path (concat package-user-dir sub-dir)))
+    ;; (error (format "package-user-dir: %s, %s" package-user-dir load-path))
     ;; optimization, no need to activate all the packages so early
     (setq package-enable-at-startup nil)
     (package-initialize 'noactivate)))
@@ -1529,6 +1532,13 @@ If `SKIP-LAYER-DEPS' is non nil then skip loading of layer dependenciesl"
   "Declare used layers from LAYERS-SPECS list."
   (setq configuration-layer--used-layers nil)
   (let ((configuration-layer--declared-layers-usedp t))
+    ;; distribution and bootstrap layers are always first
+    (let ((distribution (if configuration-layer-force-distribution
+                            configuration-layer-force-distribution
+                          dotspacemacs-distribution)))
+      (unless (eq 'spacemacs-bootstrap distribution)
+        (configuration-layer/declare-layer distribution)))
+    (configuration-layer/declare-layer 'spacemacs-bootstrap))
     (unless configuration-layer-exclude-all-layers
       (dolist (layer-specs (remove nil layers-specs))
         (let* ((layer-name (if (listp layer-specs)
@@ -1548,14 +1558,7 @@ If `SKIP-LAYER-DEPS' is non nil then skip loading of layer dependenciesl"
     (let ((ulayers (mapcar (lambda (x) (if (listp x) (car x) x)) layers-specs)))
       (dolist (layer-name configuration-layer--layers-dependencies)
         (unless (member layer-name ulayers)
-          (configuration-layer/declare-layer layer-name))))
-    ;; distribution and bootstrap layers are always first
-    (let ((distribution (if configuration-layer-force-distribution
-                            configuration-layer-force-distribution
-                          dotspacemacs-distribution)))
-      (unless (eq 'spacemacs-bootstrap distribution)
-        (configuration-layer/declare-layer distribution)))
-    (configuration-layer/declare-layer 'spacemacs-bootstrap)))
+          (configuration-layer/declare-layer layer-name)))))
 
 (defun configuration-layer/declare-shadow-relation (layer-name &rest onames)
   "Declare 'can-shadow' relationship between LAYER_NAME and OTHER-NAMES layers.

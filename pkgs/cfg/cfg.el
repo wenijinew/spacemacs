@@ -33,7 +33,7 @@
   (setq display-line-numbers-type 'relative)
   (auto-fill-mode t)
   (display-fill-column-indicator-mode t)
-  (highlight-indentation-mode t)
+  ;; (highlight-indentation-mode t)
   (setq show-trailing-whitespace t))
 (defun non-prog-env-hook()
   "Non-programming environment features."
@@ -129,7 +129,7 @@ different modes."
   (global-set-key (kbd "C-c d") 'kill-line)
   (global-set-key (kbd "C-c g") 'grep-find)
   (global-set-key (kbd "C-c h") 'windmove-left)
-  (global-set-key (kbd "C-c H") 'highlight-indentation-mode)
+  ;; (global-set-key (kbd "C-c H") 'highlight-indentation-mode)
   (global-set-key (kbd "C-c j") 'windmove-right)
   (global-set-key (kbd "C-c r") 'tab-bar-close-tab)
   (global-set-key (kbd "C-c n") 'neotree-toggle)
