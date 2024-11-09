@@ -1,0 +1,25 @@
+(defconst ai-packages
+  '(ai
+    ))
+
+(defun ai/init-ai()
+  (require 'compat-28)
+  (use-package codeium
+    :straight (:host github :repo "Exafunction/codeium.el")
+    :init
+    (setq-default codeium-enterprise t)
+    (setq-default codeium-portal-url
+                  "https://codingbuddy.onprem.gic.ericsson.se")
+    (setq-default codeium-api-url
+                  "https://codingbuddy.onprem.gic.ericsson.se/_route/api_server")
+    :config
+    (setq use-dialog-box nil) ;; do not use popup boxes
+    (setq codeium/metadata/api_key "e97af9f9-2495-4097-8815-1f563f80e173")
+    ;; get codeium status in the modeline
+    (setq codeium-mode-line-enable
+          (lambda (api) (not (memq api '(CancelRequest Heartbeat AcceptCompletion)))))
+    ;; use M-x codeium-diagnose to see apis/fields that would be sent to the local language server
+    (setq codeium-api-enabled
+          (lambda (api)
+            (memq api '(GetCompletions Heartbeat CancelRequest GetAuthToken RegisterUser auth-redirect AcceptCompletion))))
+  ))
