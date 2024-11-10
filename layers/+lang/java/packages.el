@@ -87,7 +87,7 @@
   (use-package java-mode
     :defer t
     :init
-    ;; (add-hook 'java-mode-hook #'lsp-java-boot-lens-mode)
+    ;; (add-hook 'java-mode-hook #'lsp-java-boot-lens-mode) ;; I don't work on spring-boot
     (add-hook 'java-mode-local-vars-hook #'spacemacs//java-setup-backend)
     (put 'java-backend 'safe-local-variable 'symbolp)))
 

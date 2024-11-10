@@ -28,6 +28,11 @@
     (setq codeium-mode-line-enable
           (lambda (api) (not (memq api '(CancelRequest Heartbeat AcceptCompletion)))))
     (add-to-list 'mode-line-format '(:eval (car-safe codeium-mode-line)) t)
+    ;; for java-mode
+    (add-hook 'java-mode-hook
+        (lambda ()
+            (setq-local completion-at-point-functions
+                (list (cape-super-capf #'codeium-completion-at-point #'lsp-completion-at-point)))))
     ;; use M-x codeium-diagnose to see apis/fields that would be sent to the local language server
     (setq codeium-api-enabled
           (lambda (api)
