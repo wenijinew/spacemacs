@@ -23,7 +23,7 @@
 
 (defconst git-packages
   '(
-    code-review
+    (code-review :location (recipe :fetcher github :repo "doomelpa/code-review"))
     emojify
     evil-collection
     evil-surround
@@ -49,8 +49,7 @@
     (orgit :requires org)
     (orgit-forge :requires (org forge))
     smeargle
-    transient
-    (seq :location local)))
+    transient))
 
 
 (defun git/pre-init-golden-ratio ()
@@ -75,7 +74,6 @@
   (add-hook 'git-commit-mode-hook 'fci-mode))
 
 (defun git/init-helm-git-grep ()
-  (require 'helm-git-grep)
   (use-package helm-git-grep
     :defer t
     :init (spacemacs/set-leader-keys
@@ -83,12 +81,10 @@
             "g*" 'helm-git-grep-at-point)))
 
 (defun git/init-code-review ()
-  (require 'code-review)
   (use-package code-review
     :defer t))
 
 (defun git/init-git-link ()
-  (require 'git-link)
   (use-package git-link
     :defer t
     :init
@@ -105,14 +101,12 @@
     (setq git-link-open-in-browser t)))
 
 (defun git/init-git-messenger ()
-  (require 'git-messenger)
   (use-package git-messenger
     :defer t
     :init (spacemacs/set-leader-keys "gM" 'git-messenger:popup-message)
     :config (define-key git-messenger-map [escape] 'git-messenger:popup-close)))
 
 (defun git/init-git-timemachine ()
-  (require 'git-timemachine)
   (use-package git-timemachine
     :defer t
     :commands spacemacs/time-machine-transient-state/body
@@ -140,7 +134,6 @@
       ("q" nil :exit t))))
 
 (defun git/init-git-modes ()
-  (require 'git-modes)
   (use-package git-modes
     :defer t))
 
@@ -152,62 +145,10 @@
       "i" 'gitignore-templates-insert)
     (spacemacs/set-leader-keys
       "gfi" 'gitignore-templates-new-file)))
-
-(defun git/init-seq ()
-  (require 'seq)
-  (use-package seq))
-
 (defun git/init-magit ()
-  (require 'magit)
-  (require 'transient)
-  (require 'magit-apply)
-  (require 'magit-autorevert)
-  (require 'magit-base)
-  (require 'magit-bisect)
-  (require 'magit-blame)
-  (require 'magit-bookmark)
-  (require 'magit-branch)
-  (require 'magit-bundle)
-  (require 'magit-clone)
-  (require 'magit-commit)
-  (require 'magit-core)
-  (require 'magit-diff)
-  (require 'magit-ediff)
-  (require 'magit-extras)
-  (require 'magit-fetch)
-  (require 'magit-files)
-  (require 'magit-git)
-  (require 'magit-gitignore)
-  (require 'magit-log)
-  (require 'magit-margin)
-  (require 'magit-merge)
-  (require 'magit-mode)
-  (require 'magit-notes)
-  (require 'magit-patch)
-  (require 'magit-process)
-  (require 'magit-pull)
-  (require 'magit-push)
-  (require 'magit-reflog)
-  (require 'magit-refs)
-  (require 'magit-remote)
-  (require 'magit-repos)
-  (require 'magit-reset)
-  (require 'magit-sequence)
-  (require 'magit-sparse-checkout)
-  (require 'magit-stash)
-  (require 'magit-status)
-  (require 'magit-submodule)
-  (require 'magit-subtree)
-  (require 'magit-tag)
-  (require 'magit-transient)
-  (require 'magit-wip)
-  (require 'magit-worktree)
-  (require 'seq)
   (use-package magit
-    :defer (spacemacs/defer)
     :custom (magit-bury-buffer-function #'magit-restore-window-configuration)
     :init
-    (setq package-install-upgrade-built-in t)
     (push "magit: .*" spacemacs-useless-buffers-regexp)
     (push "magit-.*: .*"  spacemacs-useless-buffers-regexp)
     (spacemacs|require-when-dumping 'magit)
@@ -296,41 +237,6 @@
       (which-key-add-keymap-based-replacements magit-status-mode-map
         "gf"  "jump-to-unpulled"
         "gp"  "jump-to-unpushed"))
-    ;; pretty magit
-    (require 'dash)
-    (defmacro pretty-magit (WORD ICON PROPS &optional NO-PROMPT?)
-      "Replace sanitized WORD with ICON, PROPS and by default add to prompts."
-      `(prog1
-           (add-to-list 'pretty-magit-alist
-                        (list (rx bow (group ,WORD (eval (if ,NO-PROMPT? "" ":"))))
-                              ,ICON ',PROPS))
-         (unless ,NO-PROMPT?
-           (add-to-list 'pretty-magit-prompt (concat ,WORD ": ")))))
-    (setq pretty-magit-alist nil)
-    (setq pretty-magit-prompt nil)
-    (pretty-magit "Feature" "" ())
-    (pretty-magit "Add" "" ())
-    (pretty-magit "Fix" "" ())
-    (pretty-magit "Clean" "" ())
-    (pretty-magit "Docs" "" ())
-    (pretty-magit "master" "" ())
-    (pretty-magit "origin" "" ())
-    (defun add-magit-faces ()
-      "Add face properties and compose symbols for buffer from pretty-magit."
-      (interactive)
-      (with-silent-modifications
-        (--each pretty-magit-alist
-          (-let (((rgx icon props) it))
-            (save-excursion
-              (goto-char (point-min))
-              (while (search-forward-regexp rgx nil t)
-                (compose-region
-                 (match-beginning 1) (match-end 1) icon)
-                (when props
-                  (add-face-text-property
-                   (match-beginning 1) (match-end 1) props))))))))
-    (advice-add 'magit-status :after 'add-magit-faces)
-    (advice-add 'magit-refresh-buffer :after 'add-magit-faces)
     ;; full screen magit-status
     (when git-magit-status-fullscreen
       (setq magit-display-buffer-function
@@ -352,17 +258,14 @@
 (defun git/post-init-emojify ()
   (spacemacs|use-package-add-hook code-review
     :post-config
-    (require 'emojify)
     (use-package emojify
       :hook (code-review-mode-hook . emojify-mode))))
 
 (defun git/init-magit-delta ()
-  (require 'magit-delta)
   (use-package magit-delta
     :hook (magit-mode . magit-delta-mode)))
 
 (defun git/init-magit-gitflow ()
-  (require 'magit-gitflow)
   (use-package magit-gitflow
     :hook (magit-mode . magit-gitflow-mode)
     :init (setq magit-gitflow-popup-key "%")
@@ -371,12 +274,10 @@
     (define-key magit-mode-map "%" 'magit-gitflow-popup)))
 
 (defun git/init-magit-section ()
-  (require 'magit-section)
   (use-package magit-section
     :defer t))
 
 (defun git/init-magit-svn ()
-  (require 'magit-svn)
   (use-package magit-svn
     :hook (magit-mode . magit-svn-mode)
     :config
@@ -388,18 +289,15 @@
     (add-to-list 'spacemacs-evil-collection-allowed-list 'magit-todos)))
 
 (defun git/init-magit-todos ()
-  (require 'magit-todos)
   (use-package magit-todos
     :hook (magit-mode . magit-todos-mode)
     :config (spacemacs|diminish magit-todos-mode "TODOS")))
 
 (defun git/init-orgit ()
-  (require 'orgit)
   (use-package orgit
     :defer t))
 
 (defun git/init-orgit-forge ()
-  (require 'orgit-forge)
   (use-package orgit-forge
     :after forge
     :defer t))
@@ -412,7 +310,6 @@
               :after #'spacemacs/org-reveal-advice))
 
 (defun git/init-smeargle ()
-  (require 'smeargle)
   (use-package smeargle
     :defer t
     :init
@@ -443,12 +340,10 @@
                                                         dotspacemacs-directory)))
 
 (defun git/init-transient ()
-  (require 'transient)
   (use-package transient
     :defer t))
 
 (defun git/init-forge ()
-  (require 'forge)
   (use-package forge
     :after magit
     :init

@@ -430,6 +430,7 @@ cache folder.")
 
 (defun configuration-layer/initialize ()
   "Initialize `package.el'."
+  (spacemacs-buffer/insert-page-break)
   (unless dotspacemacs-use-spacelpa
     (configuration-layer//stable-elpa-disable-repository))
   (setq configuration-layer--refresh-package-timeout dotspacemacs-elpa-timeout)
@@ -442,6 +443,7 @@ cache folder.")
            configuration-layer--elpa-root-directory))
     (setq package-archives (configuration-layer//resolve-package-archives
                             configuration-layer-elpa-archives))
+    (spacemacs-buffer/message "To add sub-dirs of :%s to 'load-path' ..." package-user-dir)
     (dolist (sub-dir (directory-files package-user-dir))
         (add-to-list 'load-path (concat package-user-dir sub-dir)))
     ;; (error (format "package-user-dir: %s, %s" package-user-dir load-path))
@@ -615,6 +617,8 @@ refreshed during the current session."
        "Running from a dumped file. Skipping the loading process!"))
      (t
       ;; standard loading
+      (spacemacs-buffer/insert-page-break)
+      (configuration-layer/message ">> Standard Loading: ")
       (configuration-layer//load)
       (when (spacemacs/emacs-with-pdumper-set-p)
         (configuration-layer/message
@@ -639,6 +643,8 @@ To prevent package from being installed or uninstalled set the variable
   ;; usage and ownership
   (configuration-layer/discover-layers 'refresh-index)
   (configuration-layer//declare-used-layers dotspacemacs-configuration-layers)
+  (spacemacs-buffer/message ">>  dotspacemacs-configuration-layers: %s" dotspacemacs-configuration-layers)
+  (spacemacs-buffer/message ">>  configuration-layer--used-layers: %s" configuration-layer--used-layers)
   (configuration-layer//declare-used-packages configuration-layer--used-layers)
   ;; then load the functions and finally configure the layers
   (configuration-layer//load-layers-files configuration-layer--used-layers
@@ -1156,7 +1162,7 @@ no-op."
 USEDP non-nil means that PKG is a used layer."
   (let ((layer-name (oref layer :name)))
     (when usedp
-    (spacemacs-buffer/message (format "added %S to configuration-layer--used-layers" layer-name)))
+    (spacemacs-buffer/message "    added %S to configuration-layer--used-layers" layer-name))
     (puthash layer-name layer configuration-layer--indexed-layers)
     (when usedp
       (add-to-list 'configuration-layer--used-layers layer-name))))
@@ -1229,6 +1235,7 @@ If SKIP-LAYER-DEPS is non-nil then skip declaration of layer dependencies."
     (layer-names &optional usedp)
   "Read the package lists of layers with name LAYER-NAMES and create packages.
 USEDP if non-nil indicates that made packages are used packages."
+  (spacemacs-buffer/message ">> Make packages from layers: %s" layer-names)
   (dolist (layer-name layer-names)
     (let* ((layer (configuration-layer/get-layer layer-name))
            (shadowed-by (cfgl-layer-get-shadowing-layers layer)))
@@ -1446,9 +1453,11 @@ discovery."
                                x))
                             exists))))
     ;; depth-first search of subdirectories
+    (spacemacs-buffer/insert-page-break)
     (while search-paths
       (let ((current-path (car search-paths)))
         (setq search-paths (cdr search-paths))
+        (spacemacs-buffer/message "-> Discovered categories: %S" current-path)
         (dolist (sub (directory-files current-path t nil 'nosort))
           ;; ignore ".", ".." and non-directories
           (unless (or (string-equal ".." (substring sub -2))
@@ -1459,8 +1468,6 @@ discovery."
                ((eq 'category type)
                 (let ((category (configuration-layer//get-category-from-path
                                  sub)))
-                  (spacemacs-buffer/message "-> Discovered category: %S"
-                                            category)
                   (add-to-list 'configuration-layer-categories category)
                   (setq search-paths (cons sub search-paths))))
                ((eq 'layer type)
@@ -1482,7 +1489,7 @@ discovery."
                          layer-name-str sub (oref indexed-layer :dir))
                         (oset indexed-layer :dir sub))
                     (spacemacs-buffer/message
-                     "-> Discovered configuration layer: %s" layer-name-str)
+                     "    ->> Discovered configuration layer: %s" layer-name-str)
                     (let ((configuration-layer--load-packages-files nil))
                       (configuration-layer//add-layer
                        (configuration-layer/make-layer
@@ -1517,6 +1524,7 @@ If `SKIP-LAYER-DEPS' is non nil then skip loading of layer dependenciesl"
                      (not (oref layer :deps-loaded))
                      (or usedp configuration-layer--load-packages-files))
             (oset layer :deps-loaded t)
+            (spacemacs-buffer/message "Load layer: %s" layer)
             (configuration-layer//load-layer-files layer-name '("layers"))))
       (configuration-layer//warning "Unknown declared layer %s." layer-name))))
 
@@ -1532,13 +1540,6 @@ If `SKIP-LAYER-DEPS' is non nil then skip loading of layer dependenciesl"
   "Declare used layers from LAYERS-SPECS list."
   (setq configuration-layer--used-layers nil)
   (let ((configuration-layer--declared-layers-usedp t))
-    ;; distribution and bootstrap layers are always first
-    (let ((distribution (if configuration-layer-force-distribution
-                            configuration-layer-force-distribution
-                          dotspacemacs-distribution)))
-      (unless (eq 'spacemacs-bootstrap distribution)
-        (configuration-layer/declare-layer distribution)))
-    (configuration-layer/declare-layer 'spacemacs-bootstrap))
     (unless configuration-layer-exclude-all-layers
       (dolist (layer-specs (remove nil layers-specs))
         (let* ((layer-name (if (listp layer-specs)
@@ -1558,7 +1559,14 @@ If `SKIP-LAYER-DEPS' is non nil then skip loading of layer dependenciesl"
     (let ((ulayers (mapcar (lambda (x) (if (listp x) (car x) x)) layers-specs)))
       (dolist (layer-name configuration-layer--layers-dependencies)
         (unless (member layer-name ulayers)
-          (configuration-layer/declare-layer layer-name)))))
+          (configuration-layer/declare-layer layer-name))))
+    ;; distribution and bootstrap layers are always first
+    (let ((distribution (if configuration-layer-force-distribution
+                            configuration-layer-force-distribution
+                          dotspacemacs-distribution)))
+      (unless (eq 'spacemacs-bootstrap distribution)
+        (configuration-layer/declare-layer distribution)))
+    (configuration-layer/declare-layer 'spacemacs-bootstrap)))
 
 (defun configuration-layer/declare-shadow-relation (layer-name &rest onames)
   "Declare 'can-shadow' relationship between LAYER_NAME and OTHER-NAMES layers.
@@ -2018,7 +2026,7 @@ RNAME is the name symbol of another existing layer."
             (when dir
               (add-to-list 'load-path dir)
 	      (spacemacs-buffer/message (format "add load-path %S for %s" dir pkg-name))))
-	    
+
           ;; configuration
           (unless (memq (oref pkg :location) '(local site built-in))
             (configuration-layer//activate-package pkg-name))

@@ -90,9 +90,11 @@ different modes."
   "Set global switch."
   ;; https://github.com/jorgenschaefer/elpy/issues/1729
   (set-language-environment "UTF-8")
+  (setq load-suffixes '(".so" ".elc" ".el"))
+  (setq max-lisp-eval-depth 1600)
   (turn-on-auto-revert-mode)
   (line-number-mode 1)
-  (server-start)
+  (server-start 'LEAVE-DEAD)
   (setq-default frame-restore-state-alist '((fullscreen . maximized)))
   (winner-mode)
   (global-tab-line-mode t)
