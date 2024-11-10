@@ -40,7 +40,6 @@
     (nose :location (recipe :fetcher github :repo "syl20bnr/nose.el")
           :toggle (memq 'nose (flatten-list (list python-test-runner))))
     org
-    elpy
     pip-requirements
     pipenv
     poetry
@@ -52,6 +51,7 @@
     (pytest :toggle (memq 'pytest (flatten-list (list python-test-runner))))
     (python :location built-in)
     pyvenv
+    (elpy :requires pyvenv)
     semantic
     sphinx-doc
     smartparens
@@ -249,35 +249,6 @@
         "vow" 'poetry-venv-workon
         "vot" 'poetry-venv-toggle))))
 
-(defvar emx/ELPY_ENV_PATH (expand-file-name "elpy/rpc-venv" user-emacs-directory))
-(defun python/init-elpy ()
-  (use-package elpy
-    :straight t
-    :init
-    (pyvenv-activate emx/ELPY_ENV_PATH)
-    (elpy-enable)
-    :config
-    (setq elpy-modules (delq 'elpy-module-flymake elpy-modules))
-    (setq elpy-shell-echo-output nil)
-    (setq elpy-rpc-python-command "python3")
-    (setq elpy-rpc-timeout 2)
-    ;; 'before-save-hook to format code when saving the buffer
-    ;; refer to https://elpy.readthedocs.io/en/latest/customization_tips.html
-    :hook ((elpy-mode . flycheck-mode)
-           (elpy-mode . (lambda ()
-                          (add-hook 'before-save-hook
-                                    'elpy-format-code nil t)))
-           (elpy-mode . (lambda ()
-                          (set (make-local-variable 'company-backends)
-                               '((elpy-company-backend :with company-yasnippet))))))
-    :bind
-    (:map elpy-mode-map
-          ("C-M-n" . elpy-nav-forward-block)
-          ("C-M-f" . elpy-format-code)
-          ("C-M-p" . elpy-nav-backward-block)
-          ("C-M-t" . elpy-test-pytest-runner)))
-  )
-
 (defun python/init-pip-requirements ()
   (use-package pip-requirements
     :defer nil))
@@ -345,6 +316,7 @@
 
 (defun python/pre-init-pyvenv ()
   (add-to-list 'spacemacs--python-pyvenv-modes 'python-mode))
+
 (defun python/init-pyvenv ()
   (use-package pyvenv
     :defer nil
@@ -529,6 +501,37 @@ fix this issue."
     :if (eq python-lsp-server 'pyright)
     :ensure nil
     :defer nil))
+
+(defun python/init-elpy ()
+  (defvar python/ELPY_ENV_PATH (expand-file-name "elpy/rpc-venv" user-emacs-directory))
+  (use-package pyvenv)
+  (use-package elpy) ;; otherwise, it will complain "elpy-enable void function" - very weird
+  (use-package elpy
+    :defer nil
+    :init
+    (pyvenv-activate python/ELPY_ENV_PATH)
+    (elpy-enable)
+    :config
+    (setq elpy-modules (delq 'elpy-module-flymake elpy-modules))
+    (setq elpy-shell-echo-output nil)
+    (setq elpy-rpc-python-command "python3")
+    (setq elpy-rpc-timeout 2)
+    ;; 'before-save-hook to format code when saving the buffer
+    ;; refer to https://elpy.readthedocs.io/en/latest/customization_tips.html
+    :hook ((elpy-mode . flycheck-mode)
+           (elpy-mode . (lambda ()
+                          (add-hook 'before-save-hook
+                                    'elpy-format-code nil t)))
+           (elpy-mode . (lambda ()
+                          (set (make-local-variable 'company-backends)
+                               '((elpy-company-backend :with company-yasnippet))))))
+    :bind
+    (:map elpy-mode-map
+          ("C-M-n" . elpy-nav-forward-block)
+          ("C-M-f" . elpy-format-code)
+          ("C-M-p" . elpy-nav-backward-block)
+          ("C-M-t" . elpy-test-pytest-runner)))
+  )
 
 (defun python/post-init-window-purpose ()
   (purpose-set-extension-configuration
