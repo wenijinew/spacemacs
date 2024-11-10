@@ -30,9 +30,7 @@
 (defun spacemacs//java-setup-company ()
   "Conditionally setup company based on backend."
   (when (eq java-backend 'meghanada)
-    (spacemacs//java-setup-meghanada-company))
-  (when (eq java-backend 'lsp)
-    (spacemacs//java-setup-lsp-company)))
+    (spacemacs//java-setup-meghanada-company)))
 
 (defun spacemacs//java-setup-dap ()
   "Conditionally setup elixir DAP integration."
@@ -65,13 +63,7 @@
 
 (defun spacemacs//java-setup-meghanada-company ()
   "Setup Meghanada auto-completion."
-  (require 'meghanada-company)
   (meghanada-company-enable))
-
-(defun spacemacs//java-setup-lsp-company ()
-  "Setup lsp auto-completion."
-  (spacemacs|add-company-backends :modes java-mode :backends company-lsp)
-  (spacemacs|add-company-backends :modes java-mode :backends company-capf))
 
 (defun spacemacs//java-setup-meghanada-flycheck ()
   "Setup Meghanada syntax checking."

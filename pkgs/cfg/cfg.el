@@ -27,7 +27,6 @@
 
 (defun prog-env-hook()
   "Programming environment features."
-  (linum-mode t)
   (display-line-numbers-mode t)
   (setq display-line-numbers t)
   (setq display-line-numbers-type 'relative)
@@ -37,7 +36,6 @@
   (setq show-trailing-whitespace t))
 (defun non-prog-env-hook()
   "Non-programming environment features."
-  (linum-mode nil)
   (display-line-numbers-mode nil)
   (display-fill-column-indicator-mode nil)
   (setq show-trailing-whitespace nil))
@@ -180,7 +178,7 @@ different modes."
   (global-set-key (kbd "C-c .") 'xref-find-references)
   (global-set-key (kbd "C-c <up>") 'windmove-up)
   (global-set-key (kbd "C-c <down>") 'windmove-down)
-  (global-set-key (kbd "C-c l n") 'linum-mode)
+  ;; (global-set-key (kbd "C-c l n") 'linum-mode)
   (global-set-key (kbd "C-c l N") 'display-line-numbers-mode)
   ;; anzu-query-replace
   (define-prefix-command 'anzu-keys)

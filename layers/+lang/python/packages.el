@@ -36,12 +36,10 @@
     helm-cscope
     (helm-pydoc :requires helm)
     importmagic
-    epc
     live-py-mode
     (nose :location (recipe :fetcher github :repo "syl20bnr/nose.el")
           :toggle (memq 'nose (flatten-list (list python-test-runner))))
     org
-    elpy
     pip-requirements
     pipenv
     poetry
@@ -49,7 +47,7 @@
     py-isort
     pydoc
     pyenv-mode
-    (pylookup :location local)
+    (pylookup :location (recipe :fetcher local))
     (pytest :toggle (memq 'pytest (flatten-list (list python-test-runner))))
     (python :location built-in)
     pyvenv
@@ -66,10 +64,9 @@
     (lsp-pyright :requires lsp-mode)))
 
 (defun python/init-anaconda-mode ()
-  (require 'anaconda-mode)
   (use-package anaconda-mode
     :if (eq python-backend 'anaconda)
-    :defer t
+    :defer nil
     :init
     (setq anaconda-mode-installation-directory
           (concat spacemacs-cache-directory "anaconda-mode"))
@@ -96,10 +93,9 @@
                  '(anaconda-mode-find-definitions :async t))))
 
 (defun python/init-code-cells ()
-  (require 'code-cells)
   (use-package code-cells
     :if (not (configuration-layer/layer-used-p 'ipython-notebook))
-    :defer t
+    :defer nil
     :commands (code-cells-mode)
     :init (add-hook 'python-mode-hook 'code-cells-mode)
     :config (spacemacs/set-leader-keys-for-minor-mode 'code-cells-mode
@@ -123,16 +119,14 @@
       :modes pip-requirements-mode)))
 
 (defun python/init-company-anaconda ()
-  (require 'company-anaconda)
   (use-package company-anaconda
     :if (eq python-backend 'anaconda)
-    :defer t))
+    :defer nil))
 ;; see `spacemacs//python-setup-anaconda-company'
 
 (defun python/init-blacken ()
-  (require 'blacken)
   (use-package blacken
-    :defer t
+    :defer nil
     :init
     (spacemacs//bind-python-formatter-keys)
     (when (and python-format-on-save
@@ -141,9 +135,8 @@
     :config (spacemacs|hide-lighter blacken-mode)))
 
 (defun python/init-cython-mode ()
-  (require 'cython-mode)
   (use-package cython-mode
-    :defer t
+    :defer nil
     :config
     (when (eq python-backend 'anaconda)
       (spacemacs/set-leader-keys-for-major-mode 'cython-mode
@@ -175,20 +168,14 @@
   (add-hook 'python-mode-local-vars-hook #'spacemacs/ggtags-mode-enable))
 
 (defun python/init-helm-pydoc ()
-  (require 'helm-pydoc)
   (use-package helm-pydoc
-    :defer t
+    :defer nil
     :init
     (spacemacs/set-leader-keys-for-major-mode 'python-mode "hd" 'helm-pydoc)))
 
-(defun python/init-epc ()
-  (require 'epc))
-
 (defun python/init-importmagic ()
-  (require 'epc)
-  (require 'importmagic)
   (use-package importmagic
-    :defer t
+    :defer nil
     :init
     (add-hook 'python-mode-hook
               #'(lambda ()
@@ -200,16 +187,14 @@
       "rf" 'importmagic-fix-symbol-at-point)))
 
 (defun python/init-live-py-mode ()
-  (require 'live-py-mode)
   (use-package live-py-mode
-    :defer t
+    :defer nil
     :commands live-py-mode
     :init
     (spacemacs/set-leader-keys-for-major-mode 'python-mode
       "l" 'live-py-mode)))
 
 (defun python/init-nose ()
-  (require 'nose)
   (use-package nose
     :commands (nosetests-one
                nosetests-pdb-one
@@ -231,9 +216,8 @@
 (defun python/pre-init-pipenv ()
   (add-to-list 'spacemacs--python-pipenv-modes 'python-mode))
 (defun python/init-pipenv ()
-  (require 'pipenv)
   (use-package pipenv
-    :defer t
+    :defer nil
     :commands (pipenv-activate
                pipenv-deactivate
                pipenv-shell
@@ -253,9 +237,8 @@
 (defun python/pre-init-poetry ()
   (add-to-list 'spacemacs--python-poetry-modes 'python-mode))
 (defun python/init-poetry ()
-  (require 'poetry)
   (use-package poetry
-    :defer t
+    :defer nil
     :commands (poetry-venv-toggle
                poetry-tracking-mode)
     :init
@@ -265,44 +248,14 @@
         "vow" 'poetry-venv-workon
         "vot" 'poetry-venv-toggle))))
 
-(defvar emx/ELPY_ENV_PATH (expand-file-name "elpy/rpc-venv" user-emacs-directory))
-(defun python/init-elpy ()
-  (use-package elpy
-    :straight t
-    :init
-    (pyvenv-activate emx/ELPY_ENV_PATH)
-    (elpy-enable)
-    :config
-    (setq elpy-modules (delq 'elpy-module-flymake elpy-modules))
-    (setq elpy-shell-echo-output nil)
-    (setq elpy-rpc-python-command "python3")
-    (setq elpy-rpc-timeout 2)
-    ;; 'before-save-hook to format code when saving the buffer
-    ;; refer to https://elpy.readthedocs.io/en/latest/customization_tips.html
-    :hook ((elpy-mode . flycheck-mode)
-           (elpy-mode . (lambda ()
-                          (add-hook 'before-save-hook
-                                    'elpy-format-code nil t)))
-           (elpy-mode . (lambda ()
-                          (set (make-local-variable 'company-backends)
-                               '((elpy-company-backend :with company-yasnippet))))))
-    :bind
-    (:map elpy-mode-map
-          ("C-M-n" . elpy-nav-forward-block)
-          ("C-M-f" . elpy-format-code)
-          ("C-M-p" . elpy-nav-backward-block)
-          ("C-M-t" . elpy-test-pytest-runner)))
-  )
 
 (defun python/init-pip-requirements ()
-  (require 'pip-requirements)
   (use-package pip-requirements
-    :defer t))
+    :defer nil))
 
 (defun python/init-pippel ()
-  (require 'pippel)
   (use-package pippel
-    :defer t
+    :defer nil
     :init (spacemacs/set-leader-keys-for-major-mode 'python-mode
             "P" 'pippel-list-packages)
     :config
@@ -310,18 +263,16 @@
       :mode pippel-package-menu-mode)))
 
 (defun python/init-py-isort ()
-  (require 'py-isort)
   (use-package py-isort
-    :defer t
+    :defer nil
     :init
     (add-hook 'before-save-hook 'spacemacs//python-sort-imports)
     (spacemacs/set-leader-keys-for-major-mode 'python-mode
       "rI" 'py-isort-buffer)))
 
 (defun python/init-sphinx-doc ()
-  (require 'sphinx-doc)
   (use-package sphinx-doc
-    :defer t
+    :defer nil
     :init
     (add-hook 'python-mode-hook 'sphinx-doc-mode)
     (spacemacs/declare-prefix-for-mode 'python-mode "mS" "sphinx-doc")
@@ -331,9 +282,8 @@
     :config (spacemacs|hide-lighter sphinx-doc-mode)))
 
 (defun python/init-pydoc ()
-  (require 'pydoc)
   (use-package pydoc
-    :defer t
+    :defer nil
     :init
     (spacemacs/set-leader-keys-for-major-mode 'python-mode
       "hp" 'pydoc-at-point-no-jedi
@@ -342,7 +292,6 @@
 (defun python/pre-init-pyenv-mode ()
   (add-to-list 'spacemacs--python-pyenv-modes 'python-mode))
 (defun python/init-pyenv-mode ()
-  (require 'pyenv-mode)
   (use-package pyenv-mode
     :if (executable-find "pyenv")
     :commands (pyenv-mode-versions)
@@ -368,9 +317,8 @@
 (defun python/pre-init-pyvenv ()
   (add-to-list 'spacemacs--python-pyvenv-modes 'python-mode))
 (defun python/init-pyvenv ()
-  (require 'pyvenv)
   (use-package pyvenv
-    :defer t
+    :defer nil
     :init
     (add-hook 'python-mode-hook #'pyvenv-tracking-mode)
     (pcase python-auto-set-local-pyvenv-virtualenv
@@ -391,9 +339,7 @@
       (advice-add func :after 'spacemacs/python-setup-everything))))
 
 (defun python/init-pylookup ()
-  (require 'pylookup)
   (use-package pylookup
-    :straight t
     :commands (pylookup-lookup pylookup-update pylookup-update-all)
     :init
     (spacemacs/set-leader-keys-for-major-mode 'python-mode
@@ -408,7 +354,6 @@
     (setq pylookup-completing-read 'completing-read)))
 
 (defun python/init-pytest ()
-  (require 'pytest)
   (use-package pytest
     :commands (pytest-one
                pytest-pdb-one
@@ -422,9 +367,8 @@
     :config (add-to-list 'pytest-project-root-files "setup.cfg")))
 
 (defun python/init-python ()
-  (require 'python)
   (use-package python
-    :defer t
+    :defer nil
     :mode (("SConstruct\\'" . python-mode) ("SConscript\\'" . python-mode))
     :init
     (spacemacs/register-repl 'python
@@ -542,9 +486,8 @@ fix this issue."
       "gi" 'cscope/run-pycscope)))
 
 (defun python/init-yapfify ()
-  (require 'yapfify)
   (use-package yapfify
-    :defer t
+    :defer nil
     :init
     (spacemacs//bind-python-formatter-keys)
     (when (and python-format-on-save
@@ -553,11 +496,10 @@ fix this issue."
     :config (spacemacs|hide-lighter yapf-mode)))
 
 (defun python/init-lsp-pyright ()
-  (require 'lsp-pyright)
   (use-package lsp-pyright
     :if (eq python-lsp-server 'pyright)
     :ensure nil
-    :defer t))
+    :defer nil))
 
 (defun python/post-init-window-purpose ()
   (purpose-set-extension-configuration

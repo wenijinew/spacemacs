@@ -26,9 +26,9 @@
     company
     company-emoji
     emoji-cheat-sheet-plus
-    (gh-md :location local)
-    (markdown-mode :location local)
-    (markdown-toc :location local)
+    gh-md
+    markdown-mode
+    markdown-toc
     smartparens
     valign
     (vmd-mode :toggle (eq 'vmd markdown-live-preview-engine))))
@@ -50,7 +50,6 @@
 
 (defun markdown/init-gh-md ()
   (use-package gh-md
-    :straight t
     :defer t
     :init
     (dolist (mode markdown--key-bindings-modes)
@@ -65,7 +64,6 @@
 
 (defun markdown/init-markdown-mode ()
   (use-package markdown-mode
-    :straight t
     :mode
     (("\\.mkd\\'" . markdown-mode)
      ("\\.mdk\\'" . markdown-mode)
@@ -190,7 +188,6 @@
 
 (defun markdown/init-markdown-toc ()
   (use-package markdown-toc
-    :straight t
     :defer t
     :init
     (dolist (mode markdown--key-bindings-modes)

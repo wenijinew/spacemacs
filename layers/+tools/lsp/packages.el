@@ -31,11 +31,9 @@
     (lsp-treemacs :requires treemacs)
     (lsp-origami :requires lsp-mode)
     (lsp-sonarlint :toggle lsp-sonarlint)
-    popwin
-    ))
+    popwin))
 
 (defun lsp/init-lsp-sonarlint ()
-  (require 'lsp-sonarlint)
   (use-package lsp-sonarlint
     :init
     (setq
@@ -43,9 +41,6 @@
     :defer t))
 
 (defun lsp/init-lsp-mode ()
-  (require 'lsp-mode)
-  (require 'lsp-modeline)
-  (require 'lsp-headerline)
   (use-package lsp-mode
     :defer t
     :init
@@ -61,12 +56,6 @@
     (if lsp-use-upstream-bindings
         (spacemacs/lsp-bind-upstream-keys)
       (spacemacs/lsp-bind-keys))
-    (setq lsp-headerline-arrow
-          #("" 0 1
-            (face #1=(:family "Material Icons" :height 1.0 :inherit lsp-headerline-breadcrumb-separator-face)
-                  font-lock-face #1# display
-                  (raise 0.0)
-                  rear-nonsticky t)))
     ;; This sets the lsp indentation for all modes derived from web-mode.
     (add-to-list 'lsp--formatting-indent-alist '(web-mode . web-mode-markup-indent-offset))
     (add-hook 'lsp-after-open-hook (lambda ()
@@ -74,9 +63,7 @@
                                      (spacemacs//setup-lsp-jump-handler)))))
 
 (defun lsp/init-lsp-ui ()
-  (require 'lsp-ui-imenu)
   (use-package lsp-ui
-    :straight t
     :defer t
     :config
     (if lsp-remap-xref-keybindings
@@ -91,25 +78,20 @@
      "l" #'lsp-ui-peek--select-next-file)))
 
 (defun lsp/init-helm-lsp ()
-  (require 'helm-lsp)
   (use-package helm-lsp :defer t))
 
 (defun lsp/init-lsp-ivy ()
-  (require 'lsp-ivy)
   (use-package lsp-ivy :defer t))
 
 (defun lsp/init-consult-lsp ()
-  (require 'consult-lsp)
   (use-package consult-lsp
     :defer t
     :after (lsp-mode)))
 
 (defun lsp/init-lsp-treemacs ()
-  (require 'lsp-treemacs)
   (use-package lsp-treemacs :defer t))
 
 (defun lsp/init-lsp-origami ()
-  (require 'lsp-origami)
   (use-package lsp-origami
     :defer t
     :init

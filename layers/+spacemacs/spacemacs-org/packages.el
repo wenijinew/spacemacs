@@ -34,7 +34,7 @@
     ;; `org' package.
     (default-org-config :location built-in)
     org-superstar
-    (space-doc :location local)
+    (space-doc :location (recipe :fetcher local))
     toc-org
     ))
 
@@ -42,8 +42,7 @@
   (spell-checking/add-flyspell-hook 'org-mode-hook))
 
 (defun spacemacs-org/init-default-org-config ()
-  (use-package org-mode
-    :straight t
+  (use-package org
     :commands (org-clock-out org-occur-in-agenda-files org-agenda-files)
     :defer t
     :init
@@ -62,13 +61,11 @@
     (evil-define-key 'normal org-mode-map (kbd "RET") 'org-open-at-point)))
 
 (defun spacemacs-org/init-org-superstar ()
-  (require 'org-superstar)
   (use-package org-superstar
     :defer t
     :init (add-hook 'org-mode-hook 'org-superstar-mode)))
 
 (defun spacemacs-org/init-toc-org ()
-  (require 'toc-org)
   (use-package toc-org
     :defer t
     :init
