@@ -41,8 +41,11 @@
     :defer t))
 
 (defun lsp/init-lsp-mode ()
+  (use-package lsp-modeline)
+  (use-package lsp-headerline)
+  ;; (use-package lsp-origami)
   (use-package lsp-mode
-    :defer t
+    :defer nil
     :init
     (setq lsp-server-install-dir (concat spacemacs-cache-directory "lsp/")
           lsp-session-file (concat lsp-server-install-dir (file-name-nondirectory ".lsp-session-v1"))

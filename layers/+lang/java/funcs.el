@@ -30,7 +30,9 @@
 (defun spacemacs//java-setup-company ()
   "Conditionally setup company based on backend."
   (when (eq java-backend 'meghanada)
-    (spacemacs//java-setup-meghanada-company)))
+    (spacemacs//java-setup-meghanada-company))
+  (when (eq java-backend 'lsp)
+    (spacemacs//java-setup-lsp-company)))
 
 (defun spacemacs//java-setup-dap ()
   "Conditionally setup elixir DAP integration."
