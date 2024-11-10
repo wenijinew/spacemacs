@@ -69,7 +69,7 @@
 
 (defun java/init-maven-test-mode ()
   (use-package maven-test-mode
-    :defer t
+    :defer nil
     :init
     (when (configuration-layer/package-used-p 'java-mode)
       (add-hook 'java-mode-hook 'maven-test-mode)
