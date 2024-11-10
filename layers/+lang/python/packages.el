@@ -516,6 +516,7 @@ fix this issue."
     (setq elpy-shell-echo-output nil)
     (setq elpy-rpc-python-command "python3")
     (setq elpy-rpc-timeout 2)
+    (setq pip-requirements-index-url (getenv "PIP_INDEX_URL"))
     ;; 'before-save-hook to format code when saving the buffer
     ;; refer to https://elpy.readthedocs.io/en/latest/customization_tips.html
     :hook ((elpy-mode . flycheck-mode)

@@ -38,7 +38,11 @@
   (spacemacs|unless-dumping-and-eval-after-loaded-dump doom-modeline
     (use-package doom-modeline
       :defer t
-      :init (doom-modeline-mode))))
+      :init (doom-modeline-mode)
+      :config
+      (defvar spacemacs/python-executable
+        (expand-file-name "elpy/rpc-venv/bin/python3" user-emacs-directory))
+      (setq doom-modeline-env-python-executable spacemacs/python-executable))))
 
 (defun spacemacs-modeline/init-fancy-battery ()
   (use-package fancy-battery

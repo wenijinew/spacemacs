@@ -44,11 +44,11 @@ This function should only modify configuration layer settings."
      cfg
      themes-megapack
      auto-completion
-     better-defaults
-     compleseus
+     ;; better-defaults
+     ;; compleseus
      git
      ibuffer
-     ivy
+     ;; ivy
      java
      json
      lsp
@@ -57,12 +57,12 @@ This function should only modify configuration layer settings."
      neotree
      plantuml
      python
-     semantic
-     spell-checking
-     spacemacs-visual
-     org
-     spacemacs-org
-     syntax-checking
+     ;; semantic
+     ;; spell-checking
+     ;; spacemacs-visual
+     ;; org
+     ;; spacemacs-org
+     ;; syntax-checking
      tabs
      version-control
      yaml
