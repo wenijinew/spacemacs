@@ -26,6 +26,7 @@
   "LSP icons"
   :group 'lsp-mode
   :tag "LSP Icons")
+
 (defcustom lsp-headerline-breadcrumb-icons-enable t
   "If non-nil, icons support is enabled for headerline-breadcrumb."
   :type 'boolean
@@ -34,6 +35,7 @@
 (declare-function all-the-icons-material "ext:all-the-icons" t t)
 (declare-function lsp-treemacs-symbol-icon "ext:lsp-treemacs" (kind))
 (declare-function lsp-treemacs-get-icon "ext:lsp-treemacs" (icon-name))
+
 (defun lsp-icons--enabled-for-feature (feature)
   "Check if icons support is enabled for FEATURE."
   (cond
@@ -99,9 +101,7 @@ if its enabled."
                               :face face)
     (propertize fallback 'face face)))
 
-(lsp-icons-all-the-icons-faicon-icon "chevron-right" 'lsp-headerline-breadcrumb-separator-face ">")
-(all-the-icons-faicon "chevron-right" 'lsp-headerline-breadcrumb-separator-face)
-
 (lsp-consistency-check lsp-icons)
+
 (provide 'lsp-icons)
 ;;; lsp-icons.el ends here
