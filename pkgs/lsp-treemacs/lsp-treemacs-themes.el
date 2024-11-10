@@ -150,7 +150,7 @@
     (treemacs-create-icon :file "function.png" :extensions (function) :fallback "-")
     (treemacs-create-icon :file "constructor.png" :extensions (constructor) :fallback "-")
     (treemacs-create-icon :file "field.png" :extensions (field) :fallback "-")
-    (treemacs-create-icon :file "variable.gif" :extensions (variable) :fallback "-")
+    (treemacs-create-icon :file "variable.png" :extensions (variable) :fallback "-")
     (treemacs-create-icon :file "class.png" :extensions (class) :fallback "-")
     (treemacs-create-icon :file "interface.png" :extensions (interface) :fallback "-")
     (treemacs-create-icon :file "module.png" :extensions (module) :fallback "-")
