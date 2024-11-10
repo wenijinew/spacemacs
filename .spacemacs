@@ -59,6 +59,7 @@ This function should only modify configuration layer settings."
      semantic
      spell-checking
      spacemacs-visual
+     org
      spacemacs-org
      syntax-checking
      tabs

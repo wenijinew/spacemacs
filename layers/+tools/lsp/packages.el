@@ -38,12 +38,11 @@
     :init
     (setq
      lsp-sonarlint-auto-download t)
-    :defer t))
+    :defer nil))
 
 (defun lsp/init-lsp-mode ()
   (use-package lsp-modeline)
   (use-package lsp-headerline)
-  ;; (use-package lsp-origami)
   (use-package lsp-mode
     :defer nil
     :init
@@ -67,7 +66,7 @@
 
 (defun lsp/init-lsp-ui ()
   (use-package lsp-ui
-    :defer t
+    :defer nil
     :config
     (if lsp-remap-xref-keybindings
         (progn (define-key lsp-ui-mode-map [remap xref-find-definitions] #'lsp-ui-peek-find-definitions)
@@ -81,22 +80,22 @@
      "l" #'lsp-ui-peek--select-next-file)))
 
 (defun lsp/init-helm-lsp ()
-  (use-package helm-lsp :defer t))
+  (use-package helm-lsp :defer nil))
 
 (defun lsp/init-lsp-ivy ()
-  (use-package lsp-ivy :defer t))
+  (use-package lsp-ivy :defer nil))
 
 (defun lsp/init-consult-lsp ()
   (use-package consult-lsp
-    :defer t
+    :defer nil
     :after (lsp-mode)))
 
 (defun lsp/init-lsp-treemacs ()
-  (use-package lsp-treemacs :defer t))
+  (use-package lsp-treemacs :defer nil))
 
 (defun lsp/init-lsp-origami ()
   (use-package lsp-origami
-    :defer t
+    :defer nil
     :init
     (add-hook 'lsp-after-open-hook #'lsp-origami-try-enable)))
 

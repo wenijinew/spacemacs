@@ -84,7 +84,7 @@
 
 (defun org/init-evil-org ()
   (use-package evil-org
-    :defer t
+    :defer nil
     :init
     (add-hook 'org-mode-hook 'spacemacs//evil-org-mode)
     (setq evil-org-use-additional-insert t
@@ -100,22 +100,22 @@
 
 (defun org/init-gnuplot ()
   (use-package gnuplot
-    :defer t
+    :defer nil
     :init (spacemacs/set-leader-keys-for-major-mode 'org-mode
             "tp" 'org-plot/gnuplot)))
 
 (defun org/init-helm-org-rifle ()
   (use-package helm-org-rifle
-    :defer t
+    :defer nil
     :init (spacemacs/set-leader-keys "ao/" 'helm-org-rifle)))
 
 (defun org/init-htmlize ()
   (use-package htmlize
-    :defer t))
+    :defer nil))
 
 (defun org/init-ob ()
   (use-package ob
-    :defer t
+    :defer nil
     :init
     (define-advice org-babel-execute-src-block (:before (&rest _) load-lang)
       (org-babel-do-load-languages 'org-babel-load-languages
@@ -503,7 +503,7 @@ Will work on both org-mode and any mode that accepts plain html."
 
 (defun org/init-org-agenda ()
   (use-package org-agenda
-    :defer t
+    :defer nil
     :init
     (setq org-agenda-restore-windows-after-quit t)
     (with-eval-after-load 'org
@@ -639,14 +639,14 @@ Headline^^            Visit entry^^               Filter^^                    Da
 
 (defun org/init-org-wild-notifier ()
   (use-package org-wild-notifier
-    :defer t
+    :defer nil
     :init
     (when org-start-notification-daemon-on-startup
       (org-wild-notifier-mode))))
 
 (defun org/init-org-brain ()
   (use-package org-brain
-    :defer t
+    :defer nil
     :init
     (spacemacs/declare-prefix "aoB" "org-brain")
     (spacemacs/set-leader-keys
@@ -698,7 +698,7 @@ Headline^^            Visit entry^^               Filter^^                    Da
 
 (defun org/init-org-jira ()
   (use-package org-jira
-    :defer t
+    :defer nil
     :init
     (spacemacs/declare-prefix
       "aoJ"  "jira"
@@ -746,7 +746,7 @@ Headline^^            Visit entry^^               Filter^^                    Da
 
 (defun org/init-org-mime ()
   (use-package org-mime
-    :defer t
+    :defer nil
     :init
     (spacemacs/set-leader-keys-for-major-mode 'message-mode
       "em" 'org-mime-htmlize)
@@ -756,7 +756,7 @@ Headline^^            Visit entry^^               Filter^^                    Da
 
 (defun org/init-org-modern ()
   (use-package org-modern
-    :defer t
+    :defer nil
     :init
     (add-hook 'org-mode-hook 'org-modern-mode)
     (add-hook 'org-agenda-finalize-hook #'org-modern-agenda)
@@ -766,7 +766,7 @@ Headline^^            Visit entry^^               Filter^^                    Da
 
 (defun org/init-org-pomodoro ()
   (use-package org-pomodoro
-    :defer t
+    :defer nil
     :init
     (when (spacemacs/system-is-mac)
       (setq org-pomodoro-audio-player "/usr/bin/afplay"))
@@ -779,7 +779,7 @@ Headline^^            Visit entry^^               Filter^^                    Da
 
 (defun org/init-org-present ()
   (use-package org-present
-    :defer t
+    :defer nil
     :init
     (defun spacemacs//org-present-start ()
       "Initiate `org-present' mode"
@@ -807,7 +807,7 @@ Headline^^            Visit entry^^               Filter^^                    Da
 
 (defun org/init-org-cliplink ()
   (use-package org-cliplink
-    :defer t
+    :defer nil
     :init
     (spacemacs/set-leader-keys-for-major-mode 'org-mode
       "iL" 'org-cliplink)))
@@ -870,7 +870,7 @@ Headline^^            Visit entry^^               Filter^^                    Da
 
 (defun org/init-org-contacts ()
   (use-package org-contacts
-    :defer t
+    :defer nil
     :init
     (spacemacs/set-leader-keys-for-major-mode 'org-agenda-mode
       "Cf" 'org-contacts-find-file)
@@ -881,15 +881,15 @@ Headline^^            Visit entry^^               Filter^^                    Da
 
 (defun org/init-org-contrib ()
   (use-package org-contrib
-    :defer t))
+    :defer nil))
 
 (defun org/init-org-vcard ()
   (use-package org-vcard
-    :defer t))
+    :defer nil))
 
 (defun org/init-org-journal ()
   (use-package org-journal
-    :defer t
+    :defer nil
     :commands (org-journal-new-entry org-journal-search-forever)
     :init
     (spacemacs/declare-prefix "aoj" "org-journal")
@@ -927,7 +927,7 @@ Headline^^            Visit entry^^               Filter^^                    Da
 
 (defun org/init-org-trello ()
   (use-package org-trello
-    :defer t
+    :defer nil
     :init
     (spacemacs/declare-prefix-for-mode 'org-mode "mmt" "trello")
     (spacemacs/declare-prefix-for-mode 'org-mode "mmtd" "sync down")
@@ -945,7 +945,7 @@ Headline^^            Visit entry^^               Filter^^                    Da
 
 (defun org/init-org-roam ()
   (use-package org-roam
-    :defer t
+    :defer nil
     ;; Do not enable automatic db update until after user had a chance to setup
     ;; org-roam. See https://github.com/syl20bnr/spacemacs/issues/15724
     ;; :hook (after-init . org-roam-setup)
@@ -1005,13 +1005,13 @@ Headline^^            Visit entry^^               Filter^^                    Da
 
 (defun org/init-org-sticky-header ()
   (use-package org-sticky-header
-    :defer t
+    :defer nil
     :init
     (add-hook 'org-mode-hook 'org-sticky-header-mode)))
 
 (defun org/init-verb ()
   (use-package verb
-    :defer t
+    :defer nil
     :init
     (spacemacs/set-leader-keys-for-major-mode
       'org-mode
@@ -1050,7 +1050,7 @@ Headline^^            Visit entry^^               Filter^^                    Da
 
 (defun org/init-org-appear ()
   (use-package org-appear
-    :defer t
+    :defer nil
     :init
     (add-hook 'org-mode-hook 'org-appear-mode)
     (setq org-appear-autolinks t
@@ -1066,7 +1066,7 @@ Headline^^            Visit entry^^               Filter^^                    Da
 
 (defun org/init-org-transclusion ()
   (use-package org-transclusion
-    :defer t
+    :defer nil
     :init
     (spacemacs/declare-prefix-for-mode 'org-mode "mu" "org-transclusion")
     (spacemacs/set-leader-keys-for-major-mode 'org-mode

@@ -62,12 +62,12 @@
 
 (defun spacemacs-org/init-org-superstar ()
   (use-package org-superstar
-    :defer t
+    :defer nil
     :init (add-hook 'org-mode-hook 'org-superstar-mode)))
 
 (defun spacemacs-org/init-toc-org ()
   (use-package toc-org
-    :defer t
+    :defer nil
     :init
     (setq toc-org-max-depth 10)
     (add-hook 'org-mode-hook 'toc-org-enable)))

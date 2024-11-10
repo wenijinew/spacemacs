@@ -23,7 +23,12 @@
 
 (defconst java-packages
   '(
+    dap-mode
+    cfrs
+    pfuture
+    treemacs
     company
+    (company-lsp :location local)
     dap-mode
     flycheck
     ggtags
@@ -35,6 +40,24 @@
     (lsp-java :requires lsp-mode)
     org
     smartparens))
+
+
+
+(defun java/dap-mode ()
+  (require 'dap-mode))
+
+(defun java/init-cfrs ()
+  (require 'cfrs))
+
+(defun java/init-pfuture ()
+  (require 'pfuture))
+
+(defun java/init-treemacs ()
+  (require 'treemacs))
+
+(defun java/init-company-lsp ()
+  (use-package company-lsp
+    :defer t))
 
 (defun java/post-init-company ()
   (add-hook 'java-mode-local-vars-hook #'spacemacs//java-setup-company))
@@ -64,12 +87,14 @@
   (use-package java-mode
     :defer t
     :init
+    ;; (add-hook 'java-mode-hook #'lsp-java-boot-lens-mode)
     (add-hook 'java-mode-local-vars-hook #'spacemacs//java-setup-backend)
     (put 'java-backend 'safe-local-variable 'symbolp)))
 
 (defun java/init-maven-test-mode ()
+  (require 'maven-test-mode)
   (use-package maven-test-mode
-    :defer nil
+    :defer t
     :init
     (when (configuration-layer/package-used-p 'java-mode)
       (add-hook 'java-mode-hook 'maven-test-mode)
@@ -88,6 +113,7 @@
       "mtt"    'maven-test-method)))
 
 (defun java/init-meghanada ()
+  (require 'meghanada)
   (use-package meghanada
     :defer t
     :init
@@ -143,6 +169,7 @@
     :defer t
     :if (eq java-backend 'lsp)
     :config
+    (setq lsp-java-java-path (concat (getenv "JAVA_HOME") "/bin/java"))
     ;; key bindings
     (dolist (prefix '(("mc" . "compile/create")
                       ("mgk" . "type hierarchy")
@@ -189,9 +216,14 @@
       "gks" 'spacemacs/lsp-java-sub-type
 
       ;; test
-      "tb" 'lsp-jt-browser)))
+      "tb" 'lsp-jt-browser)
+    ;; hook to format code before saving
+    :hook ((java-mode . (lambda ()
+                          (add-hook 'before-save-hook
+                                    'lsp-format-buffer nil t))))))
 
 (defun java/init-mvn ()
+  (require 'mvn)
   (use-package mvn
     :defer t
     :init
