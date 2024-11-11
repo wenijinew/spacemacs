@@ -50,12 +50,15 @@
      ;; ivy
      ;; java
      ;; json
-     ;; lsp
+     lsp
      ;; lua
      ;; markdown
      ;; neotree
      ;; plantuml
-     ;; python
+     (python :variables
+             python-formatter 'yapf
+             python-format-on-save t
+             )
      ;; semantic
      ;; spell-checking
      ;; spacemacs-visual
@@ -91,7 +94,7 @@
    ;; highlight-indent-guides doesn't work in expected way, the package was not maintained in rencent 4 years
    ;; lsp-treemacs has the error "Debugger entered--Lisp error: (error "Invalid image type ‘gif’")" in version Emacs 29.4
    ;; Building org-mode: error: Bytecode stack overflow - Emacs 29.4
-   dotspacemacs-excluded-packages '(term-cursor yasnippet-snippets
+   dotspacemacs-excluded-packages '(term-cursor yasnippet-snippets elpy
                                                 helm-c-yasnippet auto-yasnippet
                                                 evil-unimpaired wgrep orderless
                                                 embark-consult embark consult-yasnippet consult compleseus-spacemacs-help
