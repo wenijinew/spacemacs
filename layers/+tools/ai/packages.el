@@ -22,17 +22,17 @@
               (lambda () (run-with-timer 0.1 nil #'codeium-init)))
 
     :config
-    (setq use-dialog-box nil) ;; do not use popup boxes
+    (setq use-dialog-box nil)
     (setq codeium/metadata/api_key "e97af9f9-2495-4097-8815-1f563f80e173")
     ;; get codeium status in the modeline
     (setq codeium-mode-line-enable
           (lambda (api) (not (memq api '(CancelRequest Heartbeat AcceptCompletion)))))
-    (add-to-list 'mode-line-format '(:eval (car-safe codeium-mode-line)) t)
+    ;; (add-to-list 'mode-line-format '(:eval (car-safe codeium-mode-line)) t)
     ;; for java-mode
-    (add-hook 'java-mode-hook
-        (lambda ()
-            (setq-local completion-at-point-functions
-                (list (cape-super-capf #'codeium-completion-at-point #'lsp-completion-at-point)))))
+    ;; (add-hook 'java-mode-hook
+    ;;     (lambda ()
+    ;;         (setq-local completion-at-point-functions
+    ;;             (list (cape-super-capf #'codeium-completion-at-point #'lsp-completion-at-point)))))
     ;; use M-x codeium-diagnose to see apis/fields that would be sent to the local language server
     (setq codeium-api-enabled
           (lambda (api)

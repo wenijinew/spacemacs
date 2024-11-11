@@ -428,6 +428,12 @@ cache folder.")
   "Load the .lock file"
   (configuration-layer/load-file configuration-layer-lock-file))
 
+(defun extract-sub-directory (dir-name)
+  (let ((base-name (file-name-base dir-name)))
+    (if (string-match "-\\([0-9]+.*\\)$" base-name)
+        (substring base-name 0 (match-beginning 0))
+      base-name)))
+
 (defun configuration-layer/initialize ()
   "Initialize `package.el'."
   (spacemacs-buffer/insert-page-break)
@@ -443,18 +449,28 @@ cache folder.")
            configuration-layer--elpa-root-directory))
     (setq package-archives (configuration-layer//resolve-package-archives
                             configuration-layer-elpa-archives))
-    (spacemacs-buffer/message "To add sub-dirs of :%s to 'load-path' ..." package-user-dir)
+    (spacemacs-buffer/message ">> adding sub-dirs of :%s to 'load-path' and generate autloads file for each package" package-user-dir)
     (dolist (sub-dir (directory-files package-user-dir))
-        (add-to-list 'load-path (concat package-user-dir sub-dir)))
-    ;; (error (format "package-user-dir: %s, %s" package-user-dir load-path))
-    ;; optimization, no need to activate all the packages so early
+      (if (file-directory-p (concat package-user-dir sub-dir))
+          (message (concat ">> " (concat package-user-dir sub-dir) " is a directory"))
+        nil)
+      (unless (or (< (length sub-dir) 3) (not (file-directory-p (concat package-user-dir sub-dir))))
+        (message (extract-sub-directory sub-dir))
+        (message (concat ">> " (concat package-user-dir sub-dir) " added to 'load-path'"))
+        (package-generate-autoloads (extract-sub-directory sub-dir) (concat package-user-dir sub-dir))
+        ;; check if autoloads file exists
+        (message (concat package-user-dir sub-dir "/" (extract-sub-directory sub-dir) "-autoloads.el"))
+        (dolist (pkg (directory-files (concat package-user-dir sub-dir)))
+          (message (concat ">> " pkg " added to 'load-path'")))
+        (if (file-exists-p (concat package-user-dir sub-dir "/" (extract-sub-directory sub-dir) "-autoloads.el"))
+            (message (concat ">> " (concat package-user-dir sub-dir) " autoloads file generated"))
+          (error (concat ">> " (concat package-user-dir sub-dir) " autoloads file NOT generated")))
+        (add-to-list 'load-path (concat package-user-dir sub-dir))))
     (setq package-enable-at-startup nil)
     (package-initialize 'noactivate)))
-
 (autoload 'quelpa "quelpa")
 (autoload 'quelpa-checkout "quelpa")
 (defvar quelpa-upgrade-p)
-
 (defun configuration-layer//configure-quelpa ()
   "Configure `quelpa' package."
   (with-eval-after-load 'quelpa

@@ -48,14 +48,14 @@
      git
      ibuffer
      ;; ivy
-     java
+     ;; java
      json
-     lsp
-     lua
-     markdown
-     neotree
-     plantuml
-     python
+     ;; lsp
+     ;; lua
+     ;; markdown
+     ;; neotree
+     ;; plantuml
+     ;; python
      ;; semantic
      ;; spell-checking
      ;; spacemacs-visual
@@ -63,7 +63,7 @@
      ;; spacemacs-org
      ;; syntax-checking
      tabs
-     version-control
+     ;; version-control
      yaml
      ai
      )
