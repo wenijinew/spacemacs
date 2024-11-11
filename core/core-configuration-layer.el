@@ -461,7 +461,7 @@ cache folder.")
               )
             ;; raise error if the autoloads file is not generated
             (unless (file-exists-p autoloads-filename)
-              (error (concat ">> " (concat package-user-dir sub-dir) " autoloads file NOT generated")))
+              (spacemacs-buffer/warning (concat ">> " autoloads-filename " autoloads file NOT generated")))
             )
           ;; add sub-dir to 'load-path
           (add-to-list 'load-path package-path))))
