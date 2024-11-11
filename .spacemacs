@@ -43,33 +43,23 @@
      cfg
      themes-megapack
      auto-completion
-     ;; better-defaults
-     ;; compleseus
+     ibuffer
      git
-     ;; ibuffer
-     ;; ivy
-     ;; java
-     ;; json
      lsp
-     ;; lua
-     ;; markdown
-     ;; neotree
-     ;; plantuml
+     java
+     json
+     lua
+     plantuml
      (python :variables
              python-formatter 'yapf
              python-format-on-save t
              python-sort-imports-on-save t
              )
-     ;; semantic
-     ;; spell-checking
-     ;; spacemacs-visual
-     ;; org
-     ;; spacemacs-org
-     ;; syntax-checking
-     ;; tabs
-     ;; version-control
-     ;; yaml
+     markdown
+     yaml
      ai
+     neotree
+     ;; ivy
      )
 
 
