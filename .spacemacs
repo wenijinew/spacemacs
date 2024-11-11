@@ -46,10 +46,10 @@
      ;; better-defaults
      ;; compleseus
      git
-     ibuffer
+     ;; ibuffer
      ;; ivy
      ;; java
-     json
+     ;; json
      ;; lsp
      ;; lua
      ;; markdown
@@ -62,9 +62,9 @@
      ;; org
      ;; spacemacs-org
      ;; syntax-checking
-     tabs
+     ;; tabs
      ;; version-control
-     yaml
+     ;; yaml
      ai
      )
 
@@ -499,14 +499,14 @@ It should only modify the values of Spacemacs settings."
 
    ;; If non-nil, start an Emacs server if one is not already running.
    ;; (default nil)
-   dotspacemacs-enable-server nil
+   dotspacemacs-enable-server t
 
    ;; Set the emacs server socket location.
    ;; If nil, uses whatever the Emacs default is, otherwise a directory path
    ;; like \"~/.emacs.d/server\". It has no effect if
    ;; `dotspacemacs-enable-server' is nil.
    ;; (default nil)
-   dotspacemacs-server-socket-dir nil
+   dotspacemacs-server-socket-dir (concat user-emacs-directory "emacs-server")
 
    ;; If non-nil, advise quit functions to keep server open when quitting.
    ;; (default nil)
