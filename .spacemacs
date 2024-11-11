@@ -58,6 +58,7 @@
      (python :variables
              python-formatter 'yapf
              python-format-on-save t
+             python-sort-imports-on-save t
              )
      ;; semantic
      ;; spell-checking
