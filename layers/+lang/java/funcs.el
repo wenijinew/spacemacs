@@ -70,7 +70,6 @@
 
 (defun spacemacs//java-setup-lsp-company ()
   "Setup lsp auto-completion."
-  (spacemacs|add-company-backends :modes java-mode :backends company-lsp)
   (spacemacs|add-company-backends :modes java-mode :backends company-capf))
 
 (defun spacemacs//java-setup-meghanada-flycheck ()

@@ -28,7 +28,6 @@
     pfuture
     treemacs
     company
-    (company-lsp :location local)
     dap-mode
     flycheck
     ggtags
@@ -54,10 +53,6 @@
 
 (defun java/init-treemacs ()
   (require 'treemacs))
-
-(defun java/init-company-lsp ()
-  (use-package company-lsp
-    :defer t))
 
 (defun java/post-init-company ()
   (add-hook 'java-mode-local-vars-hook #'spacemacs//java-setup-company))
