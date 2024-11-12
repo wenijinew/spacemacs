@@ -377,7 +377,11 @@
     (spacemacs//bind-python-repl-keys)
     (add-hook 'python-mode-local-vars-hook 'spacemacs//python-setup-backend)
     (add-hook 'python-mode-hook 'spacemacs//python-default)
-    :config
+    (add-hook 'python-mode-hook
+              (lambda ()
+                (unless (not (featurep 'codeium))
+                  (setq-local completion-at-point-functions '(codeium-completion-at-point)))))
+   :config
     ;; add support for `ahs-range-beginning-of-defun' for python-mode
     (with-eval-after-load 'auto-highlight-symbol
       (add-to-list 'ahs-plugin-bod-modes 'python-mode))

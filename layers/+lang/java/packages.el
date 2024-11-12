@@ -84,6 +84,10 @@
     :init
     ;; (add-hook 'java-mode-hook #'lsp-java-boot-lens-mode) ;; I don't work on spring-boot
     (add-hook 'java-mode-local-vars-hook #'spacemacs//java-setup-backend)
+    (add-hook 'java-mode-hook
+              (lambda ()
+                (unless (not (featurep 'codeium))
+                  (setq-local completion-at-point-functions '(codeium-completion-at-point)))))
     (put 'java-backend 'safe-local-variable 'symbolp)))
 
 (defun java/init-maven-test-mode ()

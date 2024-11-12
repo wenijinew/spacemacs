@@ -430,7 +430,7 @@ cache folder.")
 
 (defun extract-sub-directory (dir-name)
   (let ((base-name (file-name-base dir-name)))
-    (if (string-match "-\\([0-9]+.*\\)$" base-name)
+    (if (string-match "\\-\\([0-9]+.*\\)$" base-name)
         (substring base-name 0 (match-beginning 0))
       base-name)))
 

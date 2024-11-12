@@ -35,5 +35,28 @@
 
 (test-codeium)
 
+;; generate autoloads file
+(defun extract-sub-directory (dir-name)
+  (let ((base-name (file-name-base dir-name)))
+    (if (string-match "\\-\\([0-9]+.*\\)$" base-name)
+        (substring base-name 0 (match-beginning 0))
+      base-name)))
+
+(file-name-base "cape-20241105.8588")
+(file-name-base "cape-20241105.858")
+(defun ()
+    (dolist (sub (split-string "cape-20241105.858" "\\." t))
+      (message sub))
+  )
+(string-match "-\\([0-9]+.*\\)$" "cape-20241105.858")
+
+
+(substring "cape-20241105.858" 0 (match-beginning 0))
+(extract-sub-directory "nerd-icons-corfu-20241101.2309")
+(extract-sub-directory "cape-20241105.858")
+
+(package-generate-autoloads "cape" "/repo/egugwen/ws/.spacemacs.d/elpa/30.0/develop/cape-20241105.858")
+(package-generate-autoloads "nerd-icons-corfu" "/home/egugwen/.emacs.d/elpa/30.0/develop/nerd-icons-corfu-20241101.2309")
+
 (provide 'lisp)
 ;;; lisp.el ends here

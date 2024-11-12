@@ -10,3 +10,7 @@
 (insert (nerd-icons-mdicon "nf-md-advertisements"))
 (insert (nerd-icons-codicon "nf-cod-save"))
 (message (format "Show unicode char %s and %s" "\u2502" "\u9474"))
+
+
+(nerd-icons-codicon "nf-cod-add")
+(nerd-icons-insert-codicon "nf-cod-add"#("" 0 1 (face (:family "Symbols Nerd Font Mono" :height 1.0) font-lock-face (:family "Symbols Nerd Font Mono" :height 1.0) display (raise 0.0) rear-nonsticky t)))

@@ -436,35 +436,32 @@
       (define-key vertico-map (kbd "C-r") #'consult-history)
       (define-key vertico-map (kbd "M-P") #'spacemacs/consult-toggle-preview)))
 
-  ;; (use-package vertico-directory
-  ;;   :after vertico
-  ;;   :ensure nil
-  ;;   ;; More convenient directory navigation commands
-  ;;   :init (bind-key "C-h" 'vertico-directory-up vertico-map
-  ;;                   (spacemacs//support-hjkl-navigation-p))
-  ;;   ;; tidy shadowed file names
-  ;;   :hook (rfn-eshadow-update-overlay . vertico-directory-tidy))
-  ;;
-  ;;  (use-package vertico-quick
-  ;;    :straight t
-  ;;    :after vertico
-  ;;    :ensure nil
-  ;;    :init
-  ;;    (define-key vertico-map "\M-q" #'vertico-quick-insert)
-  ;;    (define-key vertico-map "\C-q" #'vertico-quick-exit))
-  ;;
-  ;;  (use-package vertico-repeat
-  ;;    :straight t
-  ;;    :after vertico
-  ;;    :ensure nil
-  ;;    :init
-  ;;    (add-hook 'minibuffer-setup-hook #'vertico-repeat-save)
-  ;;    (spacemacs/set-leader-keys
-  ;;      "rl" 'vertico-repeat-previous
-  ;;      "rL" 'vertico-repeat-select
-  ;;      "sl" 'vertico-repeat-previous
-  ;;      "sL" 'vertico-repeat-select)))
-  )
+  (use-package vertico-directory
+    :after vertico
+    :ensure nil
+    ;; More convenient directory navigation commands
+    :init (bind-key "C-h" 'vertico-directory-up vertico-map
+                    (spacemacs//support-hjkl-navigation-p))
+    ;; tidy shadowed file names
+    :hook (rfn-eshadow-update-overlay . vertico-directory-tidy))
+
+  (use-package vertico-quick
+    :after vertico
+    :ensure nil
+    :init
+    (define-key vertico-map "\M-q" #'vertico-quick-insert)
+    (define-key vertico-map "\C-q" #'vertico-quick-exit))
+
+  (use-package vertico-repeat
+    :after vertico
+    :ensure nil
+    :init
+    (add-hook 'minibuffer-setup-hook #'vertico-repeat-save)
+    (spacemacs/set-leader-keys
+      "rl" 'vertico-repeat-previous
+      "rL" 'vertico-repeat-select
+      "sl" 'vertico-repeat-previous
+      "sL" 'vertico-repeat-select)))
 
 (defun compleseus/post-init-grep ()
   (spacemacs/set-leader-keys-for-major-mode 'grep-mode
