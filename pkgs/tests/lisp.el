@@ -20,8 +20,8 @@
     (
         ;; making a new codeium-state (thus a new local language server process)
         ;; takes ~0.2 seconds; avoid when possible
-        (state (codeium-state-make :name "example"))
-        ((codeium-config 'codeium/document/text state) "def fibi(n):")
+        (state (codeium-state-make :name "chat"))
+        ((codeium-config 'codeium/document/text state) "def add(var1, var2):")
         ((codeium-config 'codeium/document/cursor_offset state) 12)
         ((codeium-config 'codeium-api-enabled state) (lambda (api) (eq api 'GetCompletions))))
     (unwind-protect
