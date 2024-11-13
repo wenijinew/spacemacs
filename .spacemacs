@@ -40,35 +40,35 @@
      ;; Uncomment some layer names and press `SPC f e R' (Vim style) or
      ;; `M-m f e R' (Emacs style) to install them.
      ;; ----------------------------------------------------------------
-     ;; prioritized layers
-     cfg
+     ;; >> prioritized layers
+     pgm
      themes-megapack
 
-     ;; spacemacs layers
-     spacemacs-completion
-     spacemacs-defaults
-     spacemacs-editing
-     spacemacs-editing-visual
-     spacemacs-evil
-     spacemacs-language
-     spacemacs-layouts
-     spacemacs-misc
-     spacemacs-modeline
-     spacemacs-navigation
-     spacemacs-org
-     spacemacs-project
-     spacemacs-purpose
-     spacemacs-visual
+     ;; >> spacemacs layers
+     ;; spacemacs-completion
+     ;; spacemacs-defaults
+     ;; spacemacs-editing
+     ;; spacemacs-editing-visual
+     ;; spacemacs-evil
+     ;; spacemacs-language
+     ;; spacemacs-layouts
+     ;; spacemacs-misc
+     ;; spacemacs-modeline
+     ;; spacemacs-navigation
+     ;; spacemacs-org
+     ;; spacemacs-project
+     ;; spacemacs-purpose
+     ;; spacemacs-visual
 
-     ;; normal priority layers
-     auto-completion
-     ibuffer
+     ;; >> normal priority layers
+     ;; auto-completion
+     ;; ibuffer
      git
      lsp
-     java
+     ;; java
      json
-     lua
-     plantuml
+     ;; lua
+     ;; plantuml
      (python :variables
              python-formatter 'yapf
              python-format-on-save t
@@ -81,6 +81,7 @@
      neotree
      ;; ivy
      ;; tabs
+     cfg
      )
 
 

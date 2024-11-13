@@ -109,6 +109,7 @@ different modes."
         tab-line-new-button-show nil
         tab-line-close-button-show nil
         tags-file-name "~/.emacs.d/TAGS"
+        projectile-tags-file-name "~/.emacs.d/TAGS"
         custom-file (concat emx/REDWOOD_REPO_ROOT "/dotod/src/.emacs.d/custom.el")
         mode-line-end-spaces nil)
   (load custom-file)
