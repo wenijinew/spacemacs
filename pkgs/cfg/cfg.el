@@ -78,6 +78,7 @@ different modes."
 
 (defun cfg/set-hooks ()
   "Set hooks for kinds of modes."
+  (spacemacs-buffer/message "  cfg/set-hooks")
   (setup-env prog-modes 'prog-env-hook)
   (setup-env non-prog-modes 'non-prog-env-hook)
   (non-common-hooks)
@@ -87,6 +88,7 @@ different modes."
 (defun cfg/global-switch()
   "Set global switch."
   ;; https://github.com/jorgenschaefer/elpy/issues/1729
+  (spacemacs-buffer/message "  cfg/global-switch")
   (set-language-environment "UTF-8")
   (setq load-suffixes '(".so" ".elc" ".el"))
   (setq max-lisp-eval-depth 1600)
@@ -123,6 +125,7 @@ different modes."
 
 (defun cfg/global-keys()
   "To set global keys. TODO: create prefix command for each group"
+  (spacemacs-buffer/message "  cfg/global-keys")
   (global-set-key (kbd "C-c a") 'lsp-execute-code-action)
 
   ;; use C-c m as prefix for magit
@@ -242,6 +245,7 @@ different modes."
   )
 
 (defun cfg/set-layout ()
+  (spacemacs-buffer/message "  cfg/set-layout")
   (add-to-list 'display-buffer-alist
                `(,(rx bos "*Flycheck errors*" eos)
                  (display-buffer-reuse-window

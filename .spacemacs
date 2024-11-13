@@ -42,7 +42,7 @@
      ;; ----------------------------------------------------------------
      ;; >> prioritized layers
      pgm
-     themes-megapack
+     ;; themes-megapack
 
      ;; >> spacemacs layers
      ;; spacemacs-completion
@@ -65,15 +65,15 @@
      ;; ibuffer
      git
      lsp
-     ;; java
+     java
      json
      ;; lua
      ;; plantuml
-     (python :variables
-             python-formatter 'yapf
-             python-format-on-save t
-             python-sort-imports-on-save t
-             )
+     ;; (python :variables
+     ;;         python-formatter 'yapf
+     ;;         python-format-on-save t
+     ;;         python-sort-imports-on-save t
+     ;;         )
      markdown
      yaml
      ai
