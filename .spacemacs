@@ -79,7 +79,8 @@
      ai
      version-control
      neotree
-     ivy
+     ;; ivy
+     ;; tabs
      )
 
 
@@ -110,7 +111,7 @@
                                                 evil-unimpaired wgrep orderless
                                                 embark-consult embark consult-yasnippet consult compleseus-spacemacs-help
                                                 smex code-cells code-review forge flyspell importmagic indent-guide
-                                                highlight-indent-guides lsp-treemacs hl-todo org-mode winum highlight-indentation
+                                                highlight-indent-guides lsp-treemacs hl-todo org-mode highlight-indentation
                                                 )
 
    ;; Defines the behaviour of Spacemacs when installing packages.

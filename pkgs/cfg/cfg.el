@@ -102,8 +102,12 @@ different modes."
   ;; how to make this work? why .bash_aliases doesn't work
   (add-to-list 'auto-mode-alist '("\\(?:.\\(?:\\(?:zsh\\|bash\\|csh\\|vim\\)\\(?:rc\\)?\\)\\|modules\\)\\(?:\\.[^/]+\\)?\\'" . shell-script-mode))
   (setq tab-bar-separator "  "
-        tab-line-separator "  "
+        tab-bar-new-button-show nil
+        tab-bar-close-button-show nil
         tab-bar-button-margin '(5 . 2)
+        tab-line-separator "  "
+        tab-line-new-button-show nil
+        tab-line-close-button-show nil
         tags-file-name "~/.emacs.d/TAGS"
         custom-file (concat emx/REDWOOD_REPO_ROOT "/dotod/src/.emacs.d/custom.el")
         mode-line-end-spaces nil)

@@ -397,7 +397,6 @@ WINDOW: if specified, the window of which we want to know the number.
         If not specified, the number of the currently selected window is
         returned."
   (let ((w (or window (selected-window))))
-    (message (format "w:%s" w))
     (gethash w (winum--get-numbers-table))))
 
 ;; Internal functions ----------------------------------------------------------
