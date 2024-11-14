@@ -65,15 +65,15 @@
      ;; ibuffer
      git
      lsp
-     java
+     ;; java
      json
      ;; lua
      ;; plantuml
-     ;; (python :variables
-     ;;         python-formatter 'yapf
-     ;;         python-format-on-save t
-     ;;         python-sort-imports-on-save t
-     ;;         )
+     (python :variables
+             python-formatter 'yapf
+             python-format-on-save t
+             python-sort-imports-on-save t
+             )
      markdown
      yaml
      ai
@@ -113,6 +113,9 @@
                                                 embark-consult embark consult-yasnippet consult compleseus-spacemacs-help
                                                 smex code-cells code-review forge flyspell importmagic indent-guide
                                                 highlight-indent-guides lsp-treemacs hl-todo org-mode highlight-indentation
+                                                counsel-gtags cython-mode eldoc dap-mode ggtags helm-cscope helm-pydoc
+                                                live-py-mode nose org semantic sphinx-doc xcscope window-purpose yapfify
+                                                anaconda-mode company-anaconda
                                                 )
 
    ;; Defines the behaviour of Spacemacs when installing packages.

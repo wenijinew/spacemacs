@@ -58,10 +58,8 @@
     xcscope
     window-purpose
     yapfify
-    ;; packages for anaconda backend
     anaconda-mode
     (company-anaconda :requires company)
-    ;; packages for Microsoft's pyright language server
     (lsp-pyright :requires lsp-mode)))
 
 (defun python/init-anaconda-mode ()

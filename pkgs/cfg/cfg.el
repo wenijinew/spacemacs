@@ -95,6 +95,7 @@ different modes."
   (turn-on-auto-revert-mode)
   (line-number-mode 1)
   (server-start 'LEAVE-DEAD)
+  (xterm-mouse-mode -1)
   (setq-default frame-restore-state-alist '((fullscreen . maximized)))
   (winner-mode)
   (global-tab-line-mode t)
@@ -113,6 +114,7 @@ different modes."
         tags-file-name "~/.emacs.d/TAGS"
         projectile-tags-file-name "~/.emacs.d/TAGS"
         custom-file (concat emx/REDWOOD_REPO_ROOT "/dotod/src/.emacs.d/custom.el")
+        epg-gpg-program 'gpg
         mode-line-end-spaces nil)
   (load custom-file)
   (setq indent-tabs-mode nil)
