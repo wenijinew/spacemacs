@@ -115,6 +115,7 @@ different modes."
         projectile-tags-file-name "~/.emacs.d/TAGS"
         custom-file (concat emx/REDWOOD_REPO_ROOT "/dotod/src/.emacs.d/custom.el")
         epg-gpg-program 'gpg
+        pytest-cmd-flags "-x -s -vv"
         mode-line-end-spaces nil)
   (load custom-file)
   (setq indent-tabs-mode nil)
