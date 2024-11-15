@@ -22,7 +22,7 @@
     ;; use globally
     (add-to-list 'completion-at-point-functions #'codeium-completion-at-point)
 
-    ;; start when emacs start
+    ;; start codeium when emacs start
     (add-hook 'emacs-startup-hook
               (lambda () (run-with-timer 0.1 nil #'codeium-init)))
 
@@ -31,7 +31,6 @@
     ;; get codeium status in the modeline
     (setq codeium-mode-line-enable
           (lambda (api) (not (memq api '(CancelRequest Heartbeat AcceptCompletion)))))
-    (add-to-list 'mode-line-format '(:eval (car-safe codeium-mode-line)) t)
 
     ;; for java-mode
     ;; (add-hook 'java-mode-hook

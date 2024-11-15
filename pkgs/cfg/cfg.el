@@ -114,7 +114,8 @@ different modes."
         tags-file-name "~/.emacs.d/TAGS"
         projectile-tags-file-name "~/.emacs.d/TAGS"
         custom-file (concat emx/REDWOOD_REPO_ROOT "/dotod/src/.emacs.d/custom.el")
-        epg-gpg-program 'gpg
+        epg-gpg-program "gpg"
+        doom-modeline-buffer-file-name-style 'buffer-file-name
         pytest-cmd-flags "-x -s -vv"
         mode-line-end-spaces nil)
   (load custom-file)
