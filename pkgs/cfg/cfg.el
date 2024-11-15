@@ -117,6 +117,7 @@ different modes."
         epg-gpg-program "gpg"
         doom-modeline-buffer-file-name-style 'buffer-file-name
         pytest-cmd-flags "-x -s -vv"
+        max_lisp_eval_depth 8808
         mode-line-end-spaces nil)
   (load custom-file)
   (setq indent-tabs-mode nil)

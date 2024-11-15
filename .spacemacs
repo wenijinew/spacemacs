@@ -62,7 +62,7 @@
 
      ;; >> normal priority layers
      ;; auto-completion
-     ;; ibuffer
+     ibuffer
      git
      lsp
      ;; java
@@ -76,7 +76,7 @@
              )
      markdown
      yaml
-     ai
+     ;; ai
      version-control
      neotree
      ;; ivy
