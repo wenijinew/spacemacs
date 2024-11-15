@@ -80,7 +80,7 @@
      version-control
      neotree
      ;; ivy
-     ;; tabs
+     tabs
      cfg
      )
 

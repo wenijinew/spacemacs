@@ -91,7 +91,6 @@ different modes."
   (spacemacs-buffer/message "  cfg/global-switch")
   (set-language-environment "UTF-8")
   (setq load-suffixes '(".so" ".elc" ".el"))
-  (setq max-lisp-eval-depth 1600)
   (turn-on-auto-revert-mode)
   (line-number-mode 1)
   (server-start 'LEAVE-DEAD)
@@ -102,6 +101,7 @@ different modes."
   ;; (set-face-attribute 'default (selected-frame) :height 200 :family "FiraCode Nerd Font Mono") ;; doesn't work
   (add-to-list 'default-frame-alist
                '(font . "FiraCode Nerd Font Mono-10"))
+  (centaur-tabs-headline-match)
   ;; how to make this work? why .bash_aliases doesn't work
   (add-to-list 'auto-mode-alist '("\\(?:.\\(?:\\(?:zsh\\|bash\\|csh\\|vim\\)\\(?:rc\\)?\\)\\|modules\\)\\(?:\\.[^/]+\\)?\\'" . shell-script-mode))
   (setq tab-bar-separator "  "
@@ -117,7 +117,10 @@ different modes."
         epg-gpg-program "gpg"
         doom-modeline-buffer-file-name-style 'buffer-file-name
         pytest-cmd-flags "-x -s -vv"
-        max_lisp_eval_depth 8808
+        centaur-tabs-set-close-button nil
+        centaur-tabs-icon-type 'nerd-icons
+        centaur-tabs-style "slant"
+        max-lisp-eval-depth 8808
         mode-line-end-spaces nil)
   (load custom-file)
   (setq indent-tabs-mode nil)
