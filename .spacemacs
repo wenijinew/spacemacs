@@ -70,7 +70,7 @@
      ;; lua
      ;; plantuml
      (python :variables
-             python-formatter 'yapf
+             python-formatter 'black
              python-format-on-save t
              python-sort-imports-on-save t
              )
@@ -114,7 +114,7 @@
                                                 smex code-cells code-review forge flyspell importmagic indent-guide
                                                 highlight-indent-guides lsp-treemacs hl-todo org-mode highlight-indentation
                                                 counsel-gtags cython-mode eldoc dap-mode ggtags helm-cscope helm-pydoc
-                                                live-py-mode nose org semantic sphinx-doc xcscope window-purpose yapfify
+                                                live-py-mode nose org semantic sphinx-doc xcscope window-purpose
                                                 anaconda-mode company-anaconda
                                                 )
 
