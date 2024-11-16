@@ -19,7 +19,7 @@
    ;; installation feature and you have to explicitly list a layer in the
    ;; variable `dotspacemacs-configuration-layers' to install it.
    ;; (default 'unused)
-   dotspacemacs-enable-lazy-installation 'nil
+   dotspacemacs-enable-lazy-installation 'unused
 
    ;; If non-nil then Spacemacs will ask for confirmation before installing
    ;; a layer lazily. (default t)
@@ -34,7 +34,7 @@
 
    ;; List of configuration layers to load.
    dotspacemacs-configuration-layers
-   '(
+   '(lua
      ;; ----------------------------------------------------------------
      ;; Example of useful layers you may want to use right away.
      ;; Uncomment some layer names and press `SPC f e R' (Vim style) or
@@ -61,11 +61,11 @@
      ;; spacemacs-visual
 
      ;; >> normal priority layers
-     ;; auto-completion
+     auto-completion
      ibuffer
      git
      lsp
-     ;; java
+     java
      json
      ;; lua
      ;; plantuml

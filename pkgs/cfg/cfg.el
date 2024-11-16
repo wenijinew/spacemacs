@@ -97,7 +97,7 @@ different modes."
   (xterm-mouse-mode -1)
   (setq-default frame-restore-state-alist '((fullscreen . maximized)))
   (winner-mode)
-  (global-tab-line-mode t)
+  (global-tab-line-mode nil)
   ;; (set-face-attribute 'default (selected-frame) :height 200 :family "FiraCode Nerd Font Mono") ;; doesn't work
   (add-to-list 'default-frame-alist
                '(font . "FiraCode Nerd Font Mono-10"))
@@ -119,7 +119,9 @@ different modes."
         pytest-cmd-flags "-x -s -vv"
         centaur-tabs-set-close-button nil
         centaur-tabs-icon-type 'nerd-icons
-        centaur-tabs-style "slant"
+        centaur-tabs-style "bar"
+        centaur-tabs-set-bar 'over
+        centaur-tabs-show-new-tab-button nil
         max-lisp-eval-depth 8808
         mode-line-end-spaces nil)
   (load custom-file)

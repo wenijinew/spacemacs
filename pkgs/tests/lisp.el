@@ -58,6 +58,25 @@
 
 (package-generate-autoloads "cape" "/repo/egugwen/ws/.spacemacs.d/elpa/30.0/develop/cape-20241105.858")
 (package-generate-autoloads "nerd-icons-corfu" "/home/egugwen/.emacs.d/elpa/30.0/develop/nerd-icons-corfu-20241101.2309")
-
+(defun internal--fill-string-single-line (str)
+  "Fill string STR to `fill-column'.
+This is intended for very simple filling while bootstrapping
+Emacs itself, and does not support all the customization options
+of fill.el (for example `fill-region')."
+  (if (< (length str) fill-column)
+      str
+    (let* ((limit (min fill-column (length str)))
+           (fst (substring str 0 limit))
+           (lst (substring str limit)))
+      (cond ((string-match "\\( \\)$" fst)
+             (setq fst (replace-match "\n" nil nil fst 1)))
+            ((string-match "^ \\(.*\\)" lst)
+             (setq fst (concat fst "\n"))
+             (setq lst (match-string 1 lst)))
+            ((string-match ".*\\( \\(.+\\)\\)$" fst)
+             (setq lst (concat (match-string 2 fst) lst))
+             (setq fst (replace-match "\n" nil nil fst 1))))
+      (concat fst (internal--fill-string-single-line lst)))))
+(internal--fill-string-single-line ".")
 (provide 'lisp)
 ;;; lisp.el ends here
