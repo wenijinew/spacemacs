@@ -216,10 +216,13 @@
 
       ;; test
       "tb" 'lsp-jt-browser)
-    ;; hook to format code before saving
+    ;; hook to format code, and organize imports before saving
     :hook ((java-mode . (lambda ()
                           (add-hook 'before-save-hook
-                                    'lsp-format-buffer nil t))))))
+                                    'lsp-format-buffer 0 t)
+                          (add-hook 'before-save-hook
+                                    'lsp-organize-imports 0 t)
+                          )))))
 
 (defun java/init-mvn ()
   (require 'mvn)

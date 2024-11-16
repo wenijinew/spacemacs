@@ -16,6 +16,7 @@
   :group 'emacs)
 
 (defvar emx/REDWOOD_REPO_ROOT (getenv "REDWOOD_REPO_ROOT"))
+(defvar emx/USER_REPO_ROOT (getenv "USER_REPO_ROOT"))
 
 ;;///////////////////////////////////////////////////////////////////////////////
 ;; Hooks for programming language modes and other modes
@@ -113,6 +114,8 @@ different modes."
         tab-line-close-button-show nil
         tags-file-name "~/.emacs.d/TAGS"
         projectile-tags-file-name "~/.emacs.d/TAGS"
+        lsp-java-format-settings-url (concat emx/USER_REPO_ROOT "/dj/jcat-common-code-formatter/src/main/resources/jcat-code-formatter.xml")
+        lsp-java-save-actions-organize-imports t
         custom-file (concat emx/REDWOOD_REPO_ROOT "/dotod/src/.emacs.d/custom.el")
         epg-gpg-program "gpg"
         doom-modeline-buffer-file-name-style 'buffer-file-name

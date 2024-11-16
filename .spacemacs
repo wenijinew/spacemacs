@@ -67,8 +67,8 @@
      lsp
      java
      json
-     ;; lua
-     ;; plantuml
+     lua
+     plantuml
      (python :variables
              python-formatter 'black
              python-format-on-save t
