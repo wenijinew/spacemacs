@@ -128,7 +128,17 @@ different modes."
         max-lisp-eval-depth 8808
         blacken-line-length 79
         fill-column 79
+        auto-save-interval 100
+        custom-safe-themes t
         mode-line-end-spaces nil)
+  ;; modify `neo-vc-state-char-alist` after ensuring neotree is loaded (under chatgpt's help)
+  (with-eval-after-load 'neotree
+    (setq neo-vc-state-char-alist
+          (mapcar (lambda (entry)
+                    (if (eq (car entry) 'edited)
+                        (cons 'edited (nerd-icons-codicon "nf-cod-edit"))
+                      entry))
+                  neo-vc-state-char-alist)))
   (load custom-file)
   (setq indent-tabs-mode nil)
   (setq-default line-spacing 0.3) ;; doesn't support terminal text mode

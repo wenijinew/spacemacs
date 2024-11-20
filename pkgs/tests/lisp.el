@@ -78,5 +78,13 @@ of fill.el (for example `fill-region')."
              (setq fst (replace-match "\n" nil nil fst 1))))
       (concat fst (internal--fill-string-single-line lst)))))
 (internal--fill-string-single-line ".")
+
+
+
+      (message (format ">>> neo-buffer--insert-file-entry vc: %s" vc))
+      ;;(if (characterp (car vc)) (insert-char (car vc)) (insert (car vc)))
+      (if (characterp (car vc)) (insert-char (car vc)) (propertize (car vc) 'face (cdr vc)))
+
+
 (provide 'lisp)
 ;;; lisp.el ends here

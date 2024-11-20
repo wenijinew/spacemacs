@@ -26,6 +26,7 @@
   "Init cfg."
   (spacemacs-buffer/message "  cfg/init-cfg")
   (require 'cfg)
+  (require 'nerd-icons)
   (cfg/global-keys)
   (cfg/global-switch)
   (cfg/set-hooks)

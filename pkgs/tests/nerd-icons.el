@@ -7,6 +7,9 @@
   (setq icon-symbol (nerd-icons-mdicon icon-name))
   (message (format "%d %s: %s" count icon-name icon-symbol)))
 
+(pp (nerd-icons-mdicon "nf-md-advertisements"))
+(substring (nerd-icons-mdicon "nf-md-advertisements") 0 1)
+(get-text-property 0 'display (nerd-icons-mdicon "nf-md-advertisements"))
 (insert (nerd-icons-mdicon "nf-md-advertisements"))
 (insert (nerd-icons-codicon "nf-cod-save"))
 (message (format "Show unicode char %s and %s" "\u2502" "\u9474"))

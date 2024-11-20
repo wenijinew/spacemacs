@@ -34,10 +34,7 @@
 
    ;; List of configuration layers to load.
    dotspacemacs-configuration-layers
-   '(html
-     toml
-     lua
-     ;; ----------------------------------------------------------------
+   '(;; ----------------------------------------------------------------
      ;; Example of useful layers you may want to use right away.
      ;; Uncomment some layer names and press `SPC f e R' (Vim style) or
      ;; `M-m f e R' (Emacs style) to install them.
@@ -67,7 +64,7 @@
      ibuffer
      git
      lsp
-     java
+     ;; java
      json
      lua
      plantuml
