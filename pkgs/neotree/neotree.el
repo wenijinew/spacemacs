@@ -1427,9 +1427,6 @@ PATH is value."
   (let ((node-short-name (neo-path--file-short-name node))
         (vc (when neo-vc-integration (neo-vc-for-node node))))
     (insert-char ?\s (* (- depth 1) 2)) ; indent
-    (when (memq 'char neo-vc-integration)
-      (insert-char (car vc))
-      (insert-char ?\s))
     (neo-buffer--insert-fold-symbol 'leaf node-short-name)
     (insert-button node-short-name
                    'follow-link t
@@ -1439,6 +1436,11 @@ PATH is value."
                    'neo-full-path node
                    'keymap neotree-file-button-keymap
                    'help-echo (neo-buffer--help-echo-message node-short-name))
+    ;; display vc state char or icon AFTER note short name
+    (when (memq 'char neo-vc-integration)
+      (insert-char ?\s)
+      (if (characterp (car vc)) (insert-char (car vc)) (insert (propertize (car vc) 'face (cdr vc))))
+      )
     (neo-buffer--node-list-set nil node)
     (neo-buffer--newline-and-begin)))
 

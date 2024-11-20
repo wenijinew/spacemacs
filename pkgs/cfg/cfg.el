@@ -8,7 +8,7 @@
 ;; Keywords: Package Manager
 ;; Package-Requires: ((emacs "28.3"))
 
-;;; Commentary:
+;; Commentary:
 
 ;;; Code:
 (defgroup cfg nil

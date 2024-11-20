@@ -81,10 +81,6 @@ of fill.el (for example `fill-region')."
 
 
 
-      (message (format ">>> neo-buffer--insert-file-entry vc: %s" vc))
-      ;;(if (characterp (car vc)) (insert-char (car vc)) (insert (car vc)))
-      (if (characterp (car vc)) (insert-char (car vc)) (propertize (car vc) 'face (cdr vc)))
-
 
 (provide 'lisp)
 ;;; lisp.el ends here
