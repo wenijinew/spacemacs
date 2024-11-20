@@ -126,6 +126,8 @@ different modes."
         centaur-tabs-set-bar 'over
         centaur-tabs-show-new-tab-button nil
         max-lisp-eval-depth 8808
+        blacken-line-length 79
+        fill-column 79
         mode-line-end-spaces nil)
   (load custom-file)
   (setq indent-tabs-mode nil)
