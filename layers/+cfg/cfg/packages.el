@@ -18,6 +18,7 @@
     compat-29
     compat-28
     compat
+    multiple-cursors
     (cfg :location local)
     doom-themes
     ))
@@ -47,6 +48,10 @@
 (defun cfg/init-compat ()
   "Init compat."
   (require 'compat))
+
+(defun cfg/init-multiple-cursors()
+  "Init multiple-cursors."
+  (require 'multiple-cursors))
 
 (defun cfg/init-doom-themes ()
   "Init doom-themes."

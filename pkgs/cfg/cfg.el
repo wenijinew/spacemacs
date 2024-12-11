@@ -117,9 +117,10 @@ different modes."
         lsp-java-format-settings-url (concat emx/USER_REPO_ROOT "/dj/jcat-common-code-formatter/src/main/resources/jcat-code-formatter.xml")
         lsp-java-save-actions-organize-imports t
         custom-file (concat emx/REDWOOD_REPO_ROOT "/dotod/src/.emacs.d/custom.el")
+        plantuml-jar-path (concat (getenv "HOME") "/.config/plantuml/plantuml-mit-1.2024.7.jar")
         epg-gpg-program "gpg"
         doom-modeline-buffer-file-name-style 'buffer-file-name
-        pytest-cmd-flags "-x -s -vv"
+        pytest-cmd-flags "--trace-config -x -s -vv"
         centaur-tabs-set-close-button nil
         centaur-tabs-icon-type 'nerd-icons
         centaur-tabs-style "bar"
@@ -130,6 +131,7 @@ different modes."
         fill-column 79
         auto-save-interval 100
         custom-safe-themes t
+        blacken-target-version "py311"
         mode-line-end-spaces nil)
   ;; modify `neo-vc-state-char-alist` after ensuring neotree is loaded (under chatgpt's help)
   (with-eval-after-load 'neotree

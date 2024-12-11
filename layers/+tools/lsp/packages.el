@@ -41,6 +41,7 @@
     :defer nil))
 
 (defun lsp/init-lsp-mode ()
+  (use-package lsp-lens)
   (use-package lsp-modeline)
   (use-package lsp-headerline)
   (use-package lsp-mode
@@ -77,7 +78,11 @@
      "h" #'lsp-ui-peek--select-prev-file
      "j" #'lsp-ui-peek--select-next
      "k" #'lsp-ui-peek--select-prev
-     "l" #'lsp-ui-peek--select-next-file)))
+     "l" #'lsp-ui-peek--select-next-file)
+    (spacemacs/lsp-define-key
+     lsp-ui-imenu-mode-map
+     "l" #'lsp-ui-imenu--view)
+    ))
 
 (defun lsp/init-helm-lsp ()
   (use-package helm-lsp :defer nil))

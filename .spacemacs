@@ -34,7 +34,8 @@
 
    ;; List of configuration layers to load.
    dotspacemacs-configuration-layers
-   '(;; ----------------------------------------------------------------
+   '(
+     ;; ----------------------------------------------------------------
      ;; Example of useful layers you may want to use right away.
      ;; Uncomment some layer names and press `SPC f e R' (Vim style) or
      ;; `M-m f e R' (Emacs style) to install them.
@@ -65,6 +66,7 @@
      git
      lsp
      ;; java
+     toml
      json
      lua
      plantuml
@@ -113,8 +115,8 @@
                                                 smex code-cells code-review forge flyspell importmagic indent-guide
                                                 highlight-indent-guides lsp-treemacs hl-todo org-mode highlight-indentation
                                                 counsel-gtags cython-mode eldoc dap-mode ggtags helm-cscope helm-pydoc
-                                                live-py-mode nose org semantic sphinx-doc xcscope window-purpose
-                                                anaconda-mode company-anaconda
+                                                live-py-mode nose semantic sphinx-doc xcscope window-purpose
+                                                anaconda-mode company-anaconda browse-at-remote drag-stuff hide-comnt lorem-ipsum multi-line paradox pip-requirements writeroom-mode
                                                 )
 
    ;; Defines the behaviour of Spacemacs when installing packages.
@@ -274,13 +276,13 @@ It should only modify the values of Spacemacs settings."
    ;; List of themes, the first of the list is loaded when spacemacs starts.
    ;; Press `SPC T n' to cycle to the next theme in the list (works great
    ;; with 2 themes variants, one dark and one light)
-   dotspacemacs-themes '(viiv-dark
+   dotspacemacs-themes '(viiv-elite-dark-blue
+                         viiv-dark
                          viiv-atom-dark
                          viiv-black
                          viiv-blue
                          viiv-cyan
                          viiv-dark-blue
-                         viiv-elite-dark-blue
                          viiv-ericsson-dark
                          viiv-github-dimmed
                          viiv-github
