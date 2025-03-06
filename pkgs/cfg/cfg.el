@@ -159,6 +159,15 @@ different modes."
                           (make-glyph-code ?│))
   (message (format "(cfg): cfg executed ^-_-^!")))
 
+(defun cfg/set-random-theme ()
+  "Randomly choose and apply an Emacs theme."
+  (interactive)
+  (let* ((themes (custom-available-themes))
+         (random-theme (nth (random (length themes)) themes)))
+    (mapc #'disable-theme custom-enabled-themes)
+    (load-theme random-theme t)
+    (message "Loaded theme: %s" random-theme)))
+
 (defun cfg/global-keys()
   "To set global keys. TODO: create prefix command for each group"
   (spacemacs-buffer/message "  cfg/global-keys")
@@ -242,6 +251,7 @@ different modes."
   (define-key cfg (kbd "f") 'python-fill-paragraph)
   (define-key cfg (kbd "d") 'scroll-other-window-down)
   (define-key cfg (kbd "r") 'revert-buffer)
+  (define-key cfg (kbd "t") 'cfg/set-random-theme)
   (define-key cfg (kbd "u") 'scroll-other-window)
   (global-set-key (kbd "C-c c") 'cfg)
 
@@ -278,6 +288,11 @@ different modes."
   (global-set-key (kbd "C-c m p") 'mc/mark-previous-like-this)
   (global-set-key (kbd "C-c m a") 'mc/mark-all-like-this)
   (global-set-key (kbd "C-c m r") 'mc/mark-all-in-region-regexp)
+
+  ;; lsp-ui-imenu
+  (with-eval-after-load 'lsp-ui-imenu
+    (define-key lsp-ui-imenu-mode-map (kbd "o") #'lsp-ui-imenu--view)
+    (define-key lsp-ui-imenu-mode-map (kbd "i") #'lsp-ui-imenu--visit))
   )
 
 (defun cfg/set-layout ()

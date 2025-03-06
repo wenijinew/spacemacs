@@ -34,8 +34,7 @@
 
    ;; List of configuration layers to load.
    dotspacemacs-configuration-layers
-   '(
-     ;; ----------------------------------------------------------------
+   '(;; ----------------------------------------------------------------
      ;; Example of useful layers you may want to use right away.
      ;; Uncomment some layer names and press `SPC f e R' (Vim style) or
      ;; `M-m f e R' (Emacs style) to install them.
@@ -66,6 +65,8 @@
      git
      lsp
      ;; java
+     go
+     html
      toml
      json
      lua
@@ -77,7 +78,7 @@
              )
      markdown
      yaml
-     ;; ai
+     ai
      version-control
      neotree
      ;; ivy
@@ -117,6 +118,7 @@
                                                 counsel-gtags cython-mode eldoc dap-mode ggtags helm-cscope helm-pydoc
                                                 live-py-mode nose semantic sphinx-doc xcscope window-purpose
                                                 anaconda-mode company-anaconda browse-at-remote drag-stuff hide-comnt lorem-ipsum multi-line paradox pip-requirements writeroom-mode
+                                                tree-sitter
                                                 )
 
    ;; Defines the behaviour of Spacemacs when installing packages.
