@@ -26,7 +26,7 @@
   (eval-when-compile
     (defvar emx/USER_REPO_ROOT (getenv "USER_REPO_ROOT"))
     ;; use-package
-    (add-to-list 'load-path (concat emx/USER_REPO_ROOT "/use-package"))
+    ;; (add-to-list 'load-path (concat emx/USER_REPO_ROOT "/use-package"))
     (require 'use-package)
     ;; straight
     (defvar bootstrap-version)

@@ -26,6 +26,13 @@
 (defvar JAVA-FILL-COLUMN 120)
 (defvar PYTHON-FILL-COLUMN 79)
 
+(defun cfg/detect-venv ()
+  "Auto-detect and set the Python virtual environment path for lsp-pyright."
+  (when (string= major-mode "python-mode")
+    (let ((venv-path (locate-dominating-file default-directory "bin/python")))
+      (when venv-path
+        (setq-local lsp-pyright-venv-path venv-path)))))
+
 (defun prog-env-hook()
   "Programming environment features."
   (display-line-numbers-mode t)
@@ -75,7 +82,8 @@ different modes."
   (add-hook 'emacs-lisp-mode-hook (lambda() (setq fill-column -1)))
   (add-hook 'plantuml-mode-hook (lambda() (setq fill-column 120)))
   (add-hook 'rust-mode-hook (lambda() (prettify-symbols-mode)))
-)
+  (add-hook 'lsp-managed-mode-hook #'cfg/detect-venv)
+  )
 
 (defun cfg/set-hooks ()
   "Set hooks for kinds of modes."
@@ -99,12 +107,14 @@ different modes."
   (setq-default frame-restore-state-alist '((fullscreen . maximized)))
   (winner-mode)
   (global-tab-line-mode nil)
+  (centaur-tabs-mode t)
   ;; (set-face-attribute 'default (selected-frame) :height 200 :family "FiraCode Nerd Font Mono") ;; doesn't work
   (add-to-list 'default-frame-alist
                '(font . "FiraCode Nerd Font Mono-10"))
   (centaur-tabs-headline-match)
   ;; how to make this work? why .bash_aliases doesn't work
   (add-to-list 'auto-mode-alist '("\\(?:.\\(?:\\(?:zsh\\|bash\\|csh\\|vim\\)\\(?:rc\\)?\\)\\|modules\\)\\(?:\\.[^/]+\\)?\\'" . shell-script-mode))
+  (add-to-list 'auto-mode-alist '("\\.\\(?:scala\\|sbt\\)\\'" . scala-mode) )
   (setq tab-bar-separator "  "
         tab-bar-new-button-show nil
         tab-bar-close-button-show nil
@@ -116,6 +126,7 @@ different modes."
         projectile-tags-file-name "~/.emacs.d/TAGS"
         lsp-java-format-settings-url (concat emx/USER_REPO_ROOT "/dj/jcat-common-code-formatter/src/main/resources/jcat-code-formatter.xml")
         lsp-java-save-actions-organize-imports t
+        lsp-ui-imenu-auto-refresh t
         custom-file (concat emx/REDWOOD_REPO_ROOT "/dotod/src/.emacs.d/custom.el")
         plantuml-jar-path (concat (getenv "HOME") "/.config/plantuml/plantuml-mit-1.2024.7.jar")
         epg-gpg-program "gpg"
@@ -131,6 +142,10 @@ different modes."
         fill-column 79
         auto-save-interval 100
         custom-safe-themes t
+        magit-section-initial-visibility-alist '((stashes . hide) (branch . show))
+        magit-blame-styles '((headings (heading-format . "%H %-20a %C %s\n"))
+                             (highlight (highlight-face . magit-blame-highlight))
+                             (lines (show-lines . t) (show-message . t)))
         blacken-target-version "py311"
         mode-line-end-spaces nil)
   ;; modify `neo-vc-state-char-alist` after ensuring neotree is loaded (under chatgpt's help)
@@ -163,10 +178,28 @@ different modes."
   "Randomly choose and apply an Emacs theme."
   (interactive)
   (let* ((themes (custom-available-themes))
-         (random-theme (nth (random (length themes)) themes)))
-    (mapc #'disable-theme custom-enabled-themes)
-    (load-theme random-theme t)
-    (message "Loaded theme: %s" random-theme)))
+         (random-theme (nth (random (length themes)) themes))
+         (current-hour (string-to-number (format-time-string "%H")))
+         (theme-prefix (if (and
+                            (>= current-hour 8)
+                            (<= current-hour 18))
+                           "emacs-viiv-random-daylight"
+                         "emacs-viiv"
+                           )))
+    (if (string-prefix-p theme-prefix (symbol-name random-theme))
+        (progn
+          (mapc #'disable-theme custom-enabled-themes)
+          (load-theme random-theme t)
+          (shell-command (format (concat emx/REDWOOD_REPO_ROOT "/absorb/scripts/generate_eutmux_theme.sh %s") random-theme))
+          (message nil)
+         )
+      )))
+
+(defun cfg/toggle-tab-mode ()
+  "Toggle tabs"
+  (interactive)
+  (global-tab-line-mode 'toggle)
+  (centaur-tabs-mode 'toggle))
 
 (defun cfg/global-keys()
   "To set global keys. TODO: create prefix command for each group"
@@ -200,17 +233,6 @@ different modes."
   (global-set-key (kbd "C-c m d") 'kmacro-end-or-call-macro)
   (global-set-key (kbd "C-c m c") 'kmacro-call-macro)
   (global-set-key (kbd "C-c m l") 'kmacro-name-last-macro)
-
-  ;; use C-c l as prefix for lsp commands
-  (global-set-key (kbd "C-c l r") 'lsp-rename)
-  (global-set-key (kbd "C-c l u") 'upcase)
-  (global-set-key (kbd "C-c l d") 'downcase-dwim)
-  (global-set-key (kbd "C-c l s") 'lsp-describe-session)
-  (global-set-key (kbd "C-c l e") 'lsp-treemacs-errors-list)
-  (global-set-key (kbd "C-c l E") 'flycheck-list-errors)
-  (global-set-key (kbd "C-c l f") 'lsp-format-buffer)
-  (global-set-key (kbd "C-c l F") 'lsp-java-organize-imports)
-  (global-set-key (kbd "C-c l R") 'lsp-find-references)
 
   ;; use C-c s as prefix for smerge commands
   (global-set-key (kbd "C-c s p") 'smerge-prev)
@@ -252,8 +274,10 @@ different modes."
   (define-key cfg (kbd "d") 'scroll-other-window-down)
   (define-key cfg (kbd "r") 'revert-buffer)
   (define-key cfg (kbd "t") 'cfg/set-random-theme)
+  (define-key cfg (kbd "T") 'cfg/toggle-tab-mode)
   (define-key cfg (kbd "u") 'scroll-other-window)
   (global-set-key (kbd "C-c c") 'cfg)
+  (global-set-key (kbd "M-r") 'cfg/set-random-theme)
 
   ;; xref
   (add-hook 'xref--xref-buffer-mode-hook
@@ -263,15 +287,23 @@ different modes."
 
 
   ;; references - xref, lsp ref, definitions, implementation etc
+  ;; use C-c l as prefix for lsp commands
   (define-prefix-command 'ref)
   (define-key ref (kbd "d") 'lsp-find-definition)
   (define-key ref (kbd "D") 'lsp-find-declaration)
+  (define-key ref (kbd "e") 'lsp-treemacs-errors-list)
+  (define-key ref (kbd "E") 'flycheck-list-errors)
+  (define-key ref (kbd "f") 'lsp-format-buffer)
+  (define-key ref (kbd "F") 'xref-find-references)
   (define-key ref (kbd "i") 'lsp-find-implementation)
-  (define-key ref (kbd "r") 'xref-find-references)
+  (define-key ref (kbd "o") 'lsp-java-organize-imports)
+  (define-key ref (kbd "r") 'lsp-rename)
   (define-key ref (kbd "R") 'lsp-find-references)
   (define-key ref (kbd "s") 'lsp-describe-session)
   (define-key ref (kbd "t") 'lsp-find-type-definition)
-  (global-set-key (kbd "M-r") 'ref)
+  (define-key ref (kbd "u") 'upcase)
+  (define-key ref (kbd "w") 'downcase-dwim)
+  (global-set-key (kbd "C-c l") 'ref)
 
   (global-set-key (kbd "M-n") 'tab-bar-new-tab)
   (global-set-key (kbd "M-o") 'lsp-ui-imenu)

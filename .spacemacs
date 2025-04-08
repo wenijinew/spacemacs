@@ -39,32 +39,15 @@
      ;; Uncomment some layer names and press `SPC f e R' (Vim style) or
      ;; `M-m f e R' (Emacs style) to install them.
      ;; ----------------------------------------------------------------
-     ;; >> prioritized layers
+     ;; >> P1
      pgm
-     ;; themes-megapack
-
-     ;; >> spacemacs layers
-     ;; spacemacs-completion
-     ;; spacemacs-defaults
-     ;; spacemacs-editing
-     ;; spacemacs-editing-visual
-     ;; spacemacs-evil
-     ;; spacemacs-language
-     ;; spacemacs-layouts
-     ;; spacemacs-misc
-     ;; spacemacs-modeline
-     ;; spacemacs-navigation
-     ;; spacemacs-org
-     ;; spacemacs-project
-     ;; spacemacs-purpose
-     ;; spacemacs-visual
-
-     ;; >> normal priority layers
+     ;; >> P2
      auto-completion
      ibuffer
      git
      lsp
-     ;; java
+     java
+     scala
      go
      html
      toml
@@ -81,8 +64,8 @@
      ai
      version-control
      neotree
-     ;; ivy
      tabs
+     ;; >> P3
      cfg
      )
 
