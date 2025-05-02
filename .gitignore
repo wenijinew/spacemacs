@@ -1,6 +1,8 @@
 *.db
 *.elc
+*.el~
 *.pyc
+*autoloads
 *.stackdump
 *.flycheck_packages.el
 /*.zip
@@ -20,6 +22,7 @@
 .recentf~
 .smex-items
 .trello
+**/libs/
 /.cask/
 /.my-keybindings.el.swp
 /devdocs

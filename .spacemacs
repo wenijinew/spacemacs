@@ -34,7 +34,8 @@
 
    ;; List of configuration layers to load.
    dotspacemacs-configuration-layers
-   '(;; ----------------------------------------------------------------
+   '(
+     ;; ----------------------------------------------------------------
      ;; Example of useful layers you may want to use right away.
      ;; Uncomment some layer names and press `SPC f e R' (Vim style) or
      ;; `M-m f e R' (Emacs style) to install them.
@@ -261,28 +262,28 @@ It should only modify the values of Spacemacs settings."
    ;; List of themes, the first of the list is loaded when spacemacs starts.
    ;; Press `SPC T n' to cycle to the next theme in the list (works great
    ;; with 2 themes variants, one dark and one light)
-   dotspacemacs-themes '(viiv-elite-dark-blue
-                         viiv-dark
-                         viiv-atom-dark
-                         viiv-black
-                         viiv-blue
-                         viiv-cyan
-                         viiv-dark-blue
-                         viiv-ericsson-dark
-                         viiv-github-dimmed
-                         viiv-github
-                         viiv-green
-                         viiv-ms-office-dark
-                         viiv-night-owl
-                         viiv-nord-dark
-                         viiv-random
-                         viiv-red
-                         viiv-tokyo-dark-night
-                         viiv-tokyo-night
-                         viiv-twitter-dimmed
-                         viiv-violet
-                         viiv-xcode-dark
-                         viiv-yellow)
+   dotspacemacs-themes '(emacs-viiv-elite-dark-blue
+                         emacs-viiv-dark
+                         emacs-viiv-atom-dark
+                         emacs-viiv-black
+                         emacs-viiv-blue
+                         emacs-viiv-cyan
+                         emacs-viiv-dark-blue
+                         emacs-viiv-ericsson-dark
+                         emacs-viiv-github-dimmed
+                         emacs-viiv-github
+                         emacs-viiv-green
+                         emacs-viiv-ms-office-dark
+                         emacs-viiv-night-owl
+                         emacs-viiv-nord-dark
+                         emacs-viiv-random
+                         emacs-viiv-red
+                         emacs-viiv-tokyo-dark-night
+                         emacs-viiv-tokyo-night
+                         emacs-viiv-twitter-dimmed
+                         emacs-viiv-violet
+                         emacs-viiv-xcode-dark
+                         emacs-viiv-yellow)
 
    ;; Set the theme for the Spaceline. Supported themes are `spacemacs',
    ;; `all-the-icons', `custom', `doom', `vim-powerline' and `vanilla'. The
@@ -639,6 +640,7 @@ before packages are loaded."
   (setq doom-modeline-unicode-fallback t)
   (setq lsp-java-boot-enabled 'nil)
   (setq lsp-remap-xref-keybindings t)
+  (setq yaml-enable-lsp t)
   )
 ;; Do not write anything past this comment. This is where Emacs will
 ;; auto-generate custom variable definitions.
