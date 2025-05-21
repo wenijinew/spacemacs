@@ -24,13 +24,11 @@
 (setq elfeed-packages
       '(elfeed
         (elfeed-goodies :toggle elfeed-enable-goodies)
-        elfeed-org
-        (elfeed-web :toggle elfeed-enable-web-interface)
         ))
 
 (defun elfeed/init-elfeed ()
   (use-package elfeed
-    :defer t
+    :straight t
     :init (spacemacs/set-leader-keys "are" 'elfeed)
     :config
     (evilified-state-evilify-map elfeed-search-mode-map

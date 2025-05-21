@@ -22,9 +22,9 @@
 ;; Hooks for programming language modes and other modes
 ;;///////////////////////////////////////////////////////////////////////////////
 (defvar prog-modes "shell-script yaml json java python markdown plantuml elisp/l")
-(defvar non-prog-modes "org term eshell treemacs neotree vertico-mod fundamental text")
+(defvar non-prog-modes "org term eshell treemacs neotree vertico-mod fundamental text elfeed-show")
 (defvar JAVA-FILL-COLUMN 120)
-(defvar PYTHON-FILL-COLUMN 79)
+(defvar PYTHON-FILL-COLUMN 88)
 
 (defun cfg/detect-venv ()
   "Auto-detect and set the Python virtual environment path for lsp-pyright."
@@ -138,9 +138,12 @@ different modes."
         centaur-tabs-set-bar 'over
         centaur-tabs-show-new-tab-button nil
         max-lisp-eval-depth 8808
-        blacken-line-length 79
-        fill-column 79
+        blacken-line-length 88
+        fill-column 88
         auto-save-interval 100
+        elfeed-curl-timeout 60
+        elfeed-feeds '("https://kubernetes.io/feed.xml" "https://aws.amazon.com/blogs/aws/feed/" "https://blogs.oracle.com/java/rss" "https://news.ycombinator.com/rss" "https://devblogs.microsoft.com/powershell/feed/")
+        elfeed-curl-extra-arguments '("--noproxy" "*")
         custom-safe-themes t
         magit-section-initial-visibility-alist '((stashes . hide) (branch . show))
         magit-blame-styles '((headings (heading-format . "%H %-20a %C %s\n"))
@@ -183,7 +186,7 @@ different modes."
          (theme-prefix (if (and
                             (>= current-hour 8)
                             (<= current-hour 18))
-                           "emacs-viiv-random-daylight"
+                           "emacs-viiv-random-dark"
                          "emacs-viiv"
                            )))
     (if (string-prefix-p theme-prefix (symbol-name random-theme))

@@ -66,6 +66,7 @@
      version-control
      neotree
      tabs
+     elfeed
      ;; >> P3
      cfg
      )
