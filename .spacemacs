@@ -50,15 +50,17 @@
      java
      scala
      go
-     html
+     ;; html
      toml
      json
      lua
      plantuml
      (python :variables
+             python-lsp-server 'pyright
              python-formatter 'black
              python-format-on-save t
              python-sort-imports-on-save t
+             python-fill-column 88
              )
      markdown
      yaml

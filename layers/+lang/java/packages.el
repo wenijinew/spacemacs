@@ -79,6 +79,7 @@
     :post-config (add-to-list 'org-babel-load-languages '(java . t))))
 
 (defun java/init-java-mode ()
+  (require 'cape)
   (use-package java-mode
     :defer t
     :init

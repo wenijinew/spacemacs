@@ -131,7 +131,7 @@ different modes."
         plantuml-jar-path (concat (getenv "HOME") "/.config/plantuml/plantuml-mit-1.2024.7.jar")
         epg-gpg-program "gpg"
         doom-modeline-buffer-file-name-style 'buffer-file-name
-        pytest-cmd-flags "--trace-config -x -s -vv"
+        pytest-cmd-flags "--trace-config -x -s --full-trace --tb=long --log-level=DEBUG -vv"
         centaur-tabs-set-close-button nil
         centaur-tabs-icon-type 'nerd-icons
         centaur-tabs-style "bar"
@@ -139,7 +139,6 @@ different modes."
         centaur-tabs-show-new-tab-button nil
         max-lisp-eval-depth 8808
         blacken-line-length 88
-        fill-column 88
         auto-save-interval 100
         elfeed-curl-timeout 60
         elfeed-feeds '("https://kubernetes.io/feed.xml" "https://aws.amazon.com/blogs/aws/feed/" "https://blogs.oracle.com/java/rss" "https://news.ycombinator.com/rss" "https://devblogs.microsoft.com/powershell/feed/")
@@ -151,6 +150,7 @@ different modes."
                              (lines (show-lines . t) (show-message . t)))
         blacken-target-version "py311"
         mode-line-end-spaces nil)
+  (setq-default fill-column 88)
   ;; modify `neo-vc-state-char-alist` after ensuring neotree is loaded (under chatgpt's help)
   (with-eval-after-load 'neotree
     (setq neo-vc-state-char-alist
@@ -196,8 +196,8 @@ different modes."
           (shell-command (format (concat emx/REDWOOD_REPO_ROOT "/absorb/scripts/generate_eutmux_theme.sh %s") random-theme))
           (message nil)
          )
-      )))
-
+      ))
+  )
 (defun cfg/toggle-tab-mode ()
   "Toggle tabs"
   (interactive)
@@ -258,6 +258,7 @@ different modes."
   (global-set-key (kbd "C-c <down>") 'windmove-down)
   ;; (global-set-key (kbd "C-c l n") 'linum-mode)
   (global-set-key (kbd "C-c l N") 'display-line-numbers-mode)
+
   ;; anzu-query-replace
   (define-prefix-command 'anzu-keys)
   (define-key anzu-keys (kbd "a") 'anzu-query-replace)
@@ -272,9 +273,9 @@ different modes."
   (define-prefix-command 'cfg)
   (define-key cfg (kbd "c") 'customize)
   (define-key cfg (kbd "b") 'beginning-of-buffer)
+  (define-key cfg (kbd "d") 'codeium-diagnose)
   (define-key cfg (kbd "e") 'end-of-buffer)
   (define-key cfg (kbd "f") 'python-fill-paragraph)
-  (define-key cfg (kbd "d") 'scroll-other-window-down)
   (define-key cfg (kbd "r") 'revert-buffer)
   (define-key cfg (kbd "t") 'cfg/set-random-theme)
   (define-key cfg (kbd "T") 'cfg/toggle-tab-mode)

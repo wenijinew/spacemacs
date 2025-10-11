@@ -205,6 +205,8 @@ ROOT-DIR should be the path for the environemnt, `nil' for clean up"
                      ((spacemacs/pyenv-executable-find "python3.9") "breakpoint()")
                      ((spacemacs/pyenv-executable-find "python3.10") "breakpoint()")
                      ((spacemacs/pyenv-executable-find "python3.11") "breakpoint()")
+                     ((spacemacs/pyenv-executable-find "python3.12") "breakpoint()")
+                     ((spacemacs/pyenv-executable-find "python3.13") "breakpoint()")
                      (t "import pdb; pdb.set_trace()")))
         (line (thing-at-point 'line)))
     (if (and line (string-match trace line))

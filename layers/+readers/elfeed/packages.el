@@ -23,7 +23,6 @@
 
 (setq elfeed-packages
       '(elfeed
-        (elfeed-goodies :toggle elfeed-enable-goodies)
         ))
 
 (defun elfeed/init-elfeed ()
