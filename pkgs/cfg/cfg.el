@@ -178,7 +178,16 @@ different modes."
   (message (format "(cfg): cfg executed ^-_-^!")))
 
 (defun cfg/set-random-theme ()
-  "Randomly choose and apply an Emacs theme."
+  "Randomly choose and apply an Emacs theme.
+  The theme is chosen based on the current hour of the day. If it is between 8 and 18,
+  the theme is dark. Otherwise, the theme is light.
+  The theme is applied by loading the theme and running the script to generate the EUTmux theme.
+  Tested environment and versions:
+  - Python version v3.11.0
+  - Peelee 0.2.29
+  - Eu.tmux commit: 73c00b5
+  - Venv: venv_v3.11.0_ide (Peelee 0.2.29 works with Python v3.11.0+)
+  "
   (interactive)
   (let* ((themes (custom-available-themes))
          (random-theme (nth (random (length themes)) themes))
