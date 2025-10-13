@@ -207,6 +207,11 @@
     :config
     ;; seems to be necessary at the time of release
     (require 'git-rebase)
+    (require 'magit-ediff)
+    (require 'magit-gitignore)
+    (require 'magit-extras)
+    (require 'magit-subtree)
+    (require 'magit-patch)
     ;; bind function keys
     ;; (define-key magit-mode-map (kbd "<tab>") 'magit-section-toggle)
     (evilified-state-evilify-map magit-repolist-mode-map
