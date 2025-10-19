@@ -43,14 +43,15 @@
      ;; >> P1
      pgm
      ;; >> P2
-     auto-completion
+     (auto-completion :variables
+                      company-tooltip-align-annotations t)
      ibuffer
      git
      lsp
      java
      scala
      go
-     ;; html
+     csv
      toml
      json
      lua

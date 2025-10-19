@@ -137,7 +137,7 @@ different modes."
         centaur-tabs-style "bar"
         centaur-tabs-set-bar 'over
         centaur-tabs-show-new-tab-button nil
-        max-lisp-eval-depth 8808
+        max-lisp-eval-depth 88080
         blacken-line-length 88
         auto-save-interval 100
         elfeed-curl-timeout 60
@@ -338,6 +338,9 @@ different modes."
   (with-eval-after-load 'lsp-ui-imenu
     (define-key lsp-ui-imenu-mode-map (kbd "o") #'lsp-ui-imenu--view)
     (define-key lsp-ui-imenu-mode-map (kbd "i") #'lsp-ui-imenu--visit))
+
+  ;; python
+  (spacemacs/set-leader-keys "pw" 'pyvenv-workon)
   )
 
 (defun cfg/set-layout ()
