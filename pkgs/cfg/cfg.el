@@ -341,6 +341,11 @@ different modes."
 
   ;; python
   (spacemacs/set-leader-keys "pw" 'pyvenv-workon)
+
+  ;; files
+  (spacemacs/set-leader-keys "fw" 'save-buffer)
+  (spacemacs/set-leader-keys "fa" 'list-buffers)
+  (spacemacs/set-leader-keys "vo" 'delete-other-windows)
   )
 
 (defun cfg/set-layout ()
