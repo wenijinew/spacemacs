@@ -280,6 +280,7 @@ different modes."
 
   ;; cfg
   (define-prefix-command 'cfg)
+  (define-key cfg (kbd "a") 'magit-commit-amend)
   (define-key cfg (kbd "c") 'customize)
   (define-key cfg (kbd "b") 'beginning-of-buffer)
   (define-key cfg (kbd "d") 'codeium-diagnose)
@@ -346,6 +347,9 @@ different modes."
   (spacemacs/set-leader-keys "fw" 'save-buffer)
   (spacemacs/set-leader-keys "fa" 'list-buffers)
   (spacemacs/set-leader-keys "vo" 'delete-other-windows)
+
+  ;; tools
+  (spacemacs/set-leader-keys "ca" 'calculator)
   )
 
 (defun cfg/set-layout ()
