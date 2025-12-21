@@ -35,16 +35,17 @@
     (setq neo-window-width 32
           neo-create-file-auto-open t
           neo-banner-message "Press ? for neotree help"
-          neo-show-updir-line nil
+          neo-show-updir-line t
           neo-mode-line-type 'neotree
           neo-smart-open t
           neo-dont-be-alone t
-          neo-persist-show nil
+          neo-persist-show t
           neo-show-hidden-files t
           neo-auto-indent-point t
           neo-modern-sidebar t
-          neo-vc-integration nil)
-
+          neo-vc-integration '(face char)
+          neo-theme 'nerd-icons)
+    (winum-mode t)
     (when (eq 'darwin system-type)
       (setq neo-default-system-application "open"))
 
