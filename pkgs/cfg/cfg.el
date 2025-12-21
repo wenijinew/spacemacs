@@ -346,7 +346,7 @@ different modes."
   ;; files
   (spacemacs/set-leader-keys "fw" 'save-buffer)
   (spacemacs/set-leader-keys "fa" 'list-buffers)
-  (spacemacs/set-leader-keys "vo" 'delete-other-windows)
+  (spacemacs/set-leader-keys "oc" 'delete-other-windows)
 
   ;; tools
   (spacemacs/set-leader-keys "ca" 'calculator)
