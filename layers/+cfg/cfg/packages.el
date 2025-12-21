@@ -14,7 +14,6 @@
 
 (defconst cfg-packages
   '(
-    neotree
     compat-30
     compat-29
     compat-28
@@ -24,11 +23,6 @@
     doom-themes
     (cfg :location local)
     ))
-
-(defun cfg/init-neotree ()
-  (use-package neotree
-    :defer t)
-  )
 
 (defun cfg/init-nerd-icons ()
   (use-package nerd-icons
