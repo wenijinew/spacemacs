@@ -18,16 +18,31 @@
     compat-29
     compat-28
     compat
-    multiple-cursors
-    (cfg :location local)
+    nerd-icons
+    centaur-tabs
     doom-themes
+    (cfg :location local)
     ))
+
+(defun cfg/init-nerd-icons ()
+  (use-package nerd-icons
+	       :defer t)
+  )
+
+(defun cfg/init-centaur-tabs ()
+  (use-package centaur-tabs
+    :defer t
+    :init
+    (setq centaur-tabs-set-icons t)
+    :config
+    (centaur-tabs-mode 1)))
 
 (defun cfg/init-cfg ()
   "Init cfg."
   (spacemacs-buffer/message "  cfg/init-cfg")
   (require 'cfg)
-  (require 'nerd-icons)
+  (use-package nerd-icons
+	       :defer t)
   (cfg/global-keys)
   (cfg/global-switch)
   (cfg/set-hooks)
@@ -35,23 +50,33 @@
 
 (defun cfg/init-compat-30 ()
   "Init compat-30."
-  (require 'compat-30))
+  (use-package compat-30
+	       :defer t)
+  )
 
 (defun cfg/init-compat-29 ()
   "Init compat-29."
-  (require 'compat-29))
+  (use-package compat-29
+	       :defer t)
+  )
 
 (defun cfg/init-compat-28 ()
   "Init compat-28."
-  (require 'compat-28))
+  (use-package compat-28
+	       :defer t)
+  )
 
 (defun cfg/init-compat ()
   "Init compat."
-  (require 'compat))
+  (use-package compat
+	       :defer t)
+  )
 
 (defun cfg/init-multiple-cursors()
   "Init multiple-cursors."
-  (require 'multiple-cursors))
+  (use-package multiple-cursors
+	       :defer t)
+  )
 
 (defun cfg/init-doom-themes ()
   "Init doom-themes."

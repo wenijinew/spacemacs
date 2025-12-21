@@ -15,8 +15,7 @@
   "Configuration"
   :group 'emacs)
 
-(defvar emx/REDWOOD_REPO_ROOT (getenv "REDWOOD_REPO_ROOT"))
-(defvar emx/USER_REPO_ROOT (getenv "USER_REPO_ROOT"))
+(defvar emx/B_ENV_HOME (getenv "B_ENV_HOME"))
 
 ;;///////////////////////////////////////////////////////////////////////////////
 ;; Hooks for programming language modes and other modes
@@ -124,10 +123,9 @@ different modes."
         tab-line-close-button-show nil
         tags-file-name "~/.emacs.d/TAGS"
         projectile-tags-file-name "~/.emacs.d/TAGS"
-        lsp-java-format-settings-url (concat emx/USER_REPO_ROOT "/dj/jcat-common-code-formatter/src/main/resources/jcat-code-formatter.xml")
         lsp-java-save-actions-organize-imports t
         lsp-ui-imenu-auto-refresh t
-        custom-file (concat emx/REDWOOD_REPO_ROOT "/dotod/src/.emacs.d/custom.el")
+        custom-file (concat emx/B_ENV_HOME "/resources/custom.el")
         plantuml-jar-path (concat (getenv "HOME") "/.config/plantuml/plantuml-mit-1.2024.7.jar")
         epg-gpg-program "gpg"
         doom-modeline-buffer-file-name-style 'buffer-file-name
