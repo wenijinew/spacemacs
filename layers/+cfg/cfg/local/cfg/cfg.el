@@ -195,14 +195,15 @@ different modes."
                             (<= current-hour 18))
                            "emacs-viiv-random-dark"
                          "emacs-viiv"
-                           )))
+                         )))
     (if (string-prefix-p theme-prefix (symbol-name random-theme))
         (progn
           (mapc #'disable-theme custom-enabled-themes)
           (load-theme random-theme t)
-          (shell-command (format (concat emx/REDWOOD_REPO_ROOT "/absorb/scripts/generate_eutmux_theme.sh %s") random-theme))
+          ;; TODO: init eu.tmux in b.env
+          (shell-command (format (concat (getenv "HOME") ".tmux/plugins/eu.tmux/generate_eutmux_theme.sh %s") random-theme))
           (message nil)
-         )
+          )
       ))
   )
 (defun cfg/toggle-tab-mode ()
