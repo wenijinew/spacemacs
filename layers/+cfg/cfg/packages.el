@@ -14,6 +14,7 @@
 
 (defconst cfg-packages
   '(
+    neotree
     compat-30
     compat-29
     compat-28
@@ -24,9 +25,14 @@
     (cfg :location local)
     ))
 
+(defun cfg/init-neotree ()
+  (use-package neotree
+    :defer t)
+  )
+
 (defun cfg/init-nerd-icons ()
   (use-package nerd-icons
-	       :defer t)
+    :defer t)
   )
 
 (defun cfg/init-centaur-tabs ()
@@ -42,7 +48,7 @@
   (spacemacs-buffer/message "  cfg/init-cfg")
   (require 'cfg)
   (use-package nerd-icons
-	       :defer t)
+    :defer t)
   (cfg/global-keys)
   (cfg/global-switch)
   (cfg/set-hooks)
@@ -51,31 +57,31 @@
 (defun cfg/init-compat-30 ()
   "Init compat-30."
   (use-package compat-30
-	       :defer t)
+    :defer t)
   )
 
 (defun cfg/init-compat-29 ()
   "Init compat-29."
   (use-package compat-29
-	       :defer t)
+    :defer t)
   )
 
 (defun cfg/init-compat-28 ()
   "Init compat-28."
   (use-package compat-28
-	       :defer t)
+    :defer t)
   )
 
 (defun cfg/init-compat ()
   "Init compat."
   (use-package compat
-	       :defer t)
+    :defer t)
   )
 
 (defun cfg/init-multiple-cursors()
   "Init multiple-cursors."
   (use-package multiple-cursors
-	       :defer t)
+    :defer t)
   )
 
 (defun cfg/init-doom-themes ()

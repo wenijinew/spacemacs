@@ -113,6 +113,8 @@ different modes."
   (centaur-tabs-headline-match)
   ;; how to make this work? why .bash_aliases doesn't work
   (add-to-list 'auto-mode-alist '("\\(?:.\\(?:\\(?:zsh\\|bash\\|csh\\|vim\\)\\(?:rc\\)?\\)\\|modules\\)\\(?:\\.[^/]+\\)?\\'" . shell-script-mode))
+  ;; Associate .b.env* files with shell-script-mode
+  (add-to-list 'auto-mode-alist '("\\.b\\.env.*\\'" . shell-script-mode))
   (add-to-list 'auto-mode-alist '("\\.\\(?:scala\\|sbt\\)\\'" . scala-mode) )
   (setq tab-bar-separator "  "
         tab-bar-new-button-show nil
@@ -180,7 +182,7 @@ different modes."
   The theme is chosen based on the current hour of the day. If it is between 8 and 18,
   the theme is dark. Otherwise, the theme is light.
   The theme is applied by loading the theme and running the script to generate the EUTmux theme.
-  Tested environment and versions:
+  Tnilested environment and versions:
   - Python version v3.11.0
   - Peelee 0.2.29
   - Eu.tmux commit: 73c00b5
@@ -201,7 +203,7 @@ different modes."
           (mapc #'disable-theme custom-enabled-themes)
           (load-theme random-theme t)
           ;; TODO: init eu.tmux in b.env
-          (shell-command (format (concat (getenv "HOME") ".tmux/plugins/eu.tmux/generate_eutmux_theme.sh %s") random-theme))
+          (shell-command (format (concat (getenv "HOME") "/.tmux/plugins/eu.tmux/generate_eutmux_theme.sh %s") random-theme))
           (message nil)
           )
       ))
