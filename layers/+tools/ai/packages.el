@@ -16,10 +16,10 @@
     	;; enterprise authentication
     	(setq-default codeium-enterprise t)
     	(setq-default codeium-portal-url
-    	              "https://codingbuddy.onprem.gic.ericsson.se")
+    	              (getenv "CODEIUM_PORTAL_URL"))
     	(setq-default codeium-api-url
-    	              "https://codingbuddy.onprem.gic.ericsson.se/_route/api_server")
-    	(setq codeium/metadata/api_key "e97af9f9-2495-4097-8815-1f563f80e173")
+    	              (getenv "CODEIUM_API_URL"))
+    	(setq codeium/metadata/api_key (shell-command-to-string 'env pass show CODEIUM_API_KEY'))
 
     	;; use globally
     	(add-to-list 'completion-at-point-functions #'codeium-completion-at-point)
