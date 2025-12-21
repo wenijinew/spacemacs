@@ -16,13 +16,21 @@
 ;; but WITHOUT ANY WARRANTY; without even the implied warranty of
 ;; MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 ;; GNU General Public License for more details.
-;;
+                                        ;
 ;; You should have received a copy of the GNU General Public License
 ;; along with this program.  If not, see <http://www.gnu.org/licenses/>.
 ;;
 ;; ---------------------------------------------------------------------------
 ;; * Startup Optimization
 ;; ---------------------------------------------------------------------------
+;; Avoid Buffer iedit-20251017.61025.tar modified; kill anyway? (yes/no/save and then kill)
+(setq tar-mode-show-header nil)
+(setq package-native-compile t)
+(setq package-native-compile-async t)
+(add-hook 'tar-mode-hook
+          (lambda ()
+            (set-buffer-modified-p nil)))
+
 ;; Increase garbage collection threshold to speed up startup.
 (defconst emacs-start-time (current-time))
 (setq gc-cons-threshold 402653184 gc-cons-percentage 0.6)
