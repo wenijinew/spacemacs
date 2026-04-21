@@ -204,7 +204,7 @@ different modes."
           (load-theme random-theme t)
           (shell-command (format (concat emx/REDWOOD_REPO_ROOT "/absorb/scripts/generate_eutmux_theme.sh %s") random-theme))
           (message nil)
-         )
+          )
       ))
   )
 (defun cfg/toggle-tab-mode ()

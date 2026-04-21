@@ -79,7 +79,6 @@
   "Return non-nil if Centaur-Tabs mode is on."
   (eq (default-value centaur-tabs-display-line-format)
       centaur-tabs-header-line-format))
-(message (format "centaur-tabs-display-line-format: %s" (default-value centaur-tabs-display-line-format)))
 ;;
 ;;; Centaur-Tabs-Local mode
 
@@ -143,6 +142,10 @@ Returns non-nil if the new state is enabled.
         ;; Save current default value of `centaur-tabs-display-line-format'.
         (setq centaur-tabs--global-hlf (default-value centaur-tabs-display-line-format))
         (centaur-tabs-init-tabsets-store)
+        ;; Enable tab-line-mode first so Emacs 31+ doesn't warn about
+        ;; setting tab-line-format outside of tab-line-mode.
+        (when (eq centaur-tabs-display-line 'tab-line)
+          (global-tab-line-mode 1))
         (set-default centaur-tabs-display-line-format centaur-tabs-header-line-format))
 ;;; OFF
     (when (centaur-tabs-mode-on-p)
@@ -156,6 +159,8 @@ Returns non-nil if the new state is enabled.
             (buffer-list))
       ;; Restore previous `centaur-tabs-display-line-format'.
       (set-default centaur-tabs-display-line-format centaur-tabs--global-hlf)
+      (when (eq centaur-tabs-display-line 'tab-line)
+        (global-tab-line-mode -1))
       (centaur-tabs-free-tabsets-store)))
   ;; Make sure it refresh every windows!
   (force-window-update))
