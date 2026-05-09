@@ -26,6 +26,10 @@
 (defun cfg/init-cfg ()
   "Init cfg."
   (spacemacs-buffer/message "  cfg/init-cfg")
+  ;;; must create symlink for cfg, otherwise, it won't work (the same for other customized layers
+  ;;; cd .spacemacs.d/layers/+cfg/cfg; mkdir local; cd local; ln -s .spacemacs.d/pkgs/cfg/ cfg
+  ;;; if you don't want to create symlink, then you have to copy the package
+  ;;; folder under local since we configured :location as local - see defconst cfg-packages above
   (require 'cfg)
   (require 'nerd-icons)
   (cfg/global-keys)
