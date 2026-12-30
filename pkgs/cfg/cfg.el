@@ -198,7 +198,7 @@ different modes."
                             (<= current-hour 18))
                            "emacs-viiv-random-dark"
                          "emacs-viiv"
-                           )))
+                         )))
     (if (string-prefix-p theme-prefix (symbol-name random-theme))
         (progn
           (mapc #'disable-theme custom-enabled-themes)
