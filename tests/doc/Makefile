@@ -1,4 +1,5 @@
 ## Makefile --- Spacemacs org tests
+## --------------------------------------------------------------------
 ##
 ## Copyright (c) 2012-2024 Sylvain Benner & Contributors
 ##
