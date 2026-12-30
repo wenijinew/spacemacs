@@ -1,0 +1,13 @@
+[project]
+name = "emacs-ide"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "python-lsp-server>=1.10",
+    "pylsp-mypy>=0.6",
+    "python-lsp-black>=2.0",
+    "pyright>=1.1",
+    "debugpy>=1.8",
+    "loguru>=0.7",
+    "rich>=14.0",
+]

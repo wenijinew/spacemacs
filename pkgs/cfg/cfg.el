@@ -115,6 +115,7 @@ different modes."
   ;; how to make this work? why .bash_aliases doesn't work
   (add-to-list 'auto-mode-alist '("\\(?:.\\(?:\\(?:zsh\\|bash\\|csh\\|vim\\)\\(?:rc\\)?\\)\\|modules\\)\\(?:\\.[^/]+\\)?\\'" . shell-script-mode))
   (add-to-list 'auto-mode-alist '("\\.\\(?:scala\\|sbt\\)\\'" . scala-mode) )
+  (add-to-list 'auto-mode-alist '("\\.\\(?:ts\\|tsx\\)\\'" . typescript-ts-mode) )
   (setq tab-bar-separator "  "
         tab-bar-new-button-show nil
         tab-bar-close-button-show nil
@@ -197,14 +198,14 @@ different modes."
                             (<= current-hour 18))
                            "emacs-viiv-random-dark"
                          "emacs-viiv"
-                           )))
+                         )))
     (if (string-prefix-p theme-prefix (symbol-name random-theme))
         (progn
           (mapc #'disable-theme custom-enabled-themes)
           (load-theme random-theme t)
           (shell-command (format (concat emx/REDWOOD_REPO_ROOT "/absorb/scripts/generate_eutmux_theme.sh %s") random-theme))
           (message nil)
-         )
+          )
       ))
   )
 (defun cfg/toggle-tab-mode ()
