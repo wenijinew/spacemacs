@@ -33,6 +33,11 @@
       (when venv-path
         (setq-local lsp-pyright-venv-path venv-path)))))
 
+(defun cfg/recompile-all-packages ()
+  "Recompile all packages to avoid 'Bytecode stack overflow'"
+  (interactive)
+  (byte-recompile-directory package-user-dir 0 t))
+
 (defun prog-env-hook()
   "Programming environment features."
   (display-line-numbers-mode t)
@@ -111,7 +116,8 @@ different modes."
   (xterm-mouse-mode -1)
   (setq-default frame-restore-state-alist '((fullscreen . maximized)))
   (winner-mode)
-  (global-tab-line-mode nil)
+  ;; we use centaur-tabs, so disable default tab-line-mode.
+  (global-tab-line-mode -1)
   (centaur-tabs-mode t)
   ;; (set-face-attribute 'default (selected-frame) :height 200 :family "FiraCode Nerd Font Mono") ;; doesn't work
   (add-to-list 'default-frame-alist
@@ -216,7 +222,6 @@ different modes."
 (defun cfg/toggle-tab-mode ()
   "Toggle tabs"
   (interactive)
-  (global-tab-line-mode 'toggle)
   (centaur-tabs-mode 'toggle))
 
 (defun cfg/global-keys()
@@ -288,6 +293,7 @@ different modes."
   (define-prefix-command 'cfg)
   (define-key cfg (kbd "a") 'magit-commit-amend)
   (define-key cfg (kbd "c") 'customize)
+  (define-key cfg (kbd "C") #'cfg/recompile-all-packages)
   (define-key cfg (kbd "b") 'beginning-of-buffer)
   (define-key cfg (kbd "d") 'codeium-diagnose)
   (define-key cfg (kbd "e") 'end-of-buffer)

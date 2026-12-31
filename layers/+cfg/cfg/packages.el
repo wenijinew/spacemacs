@@ -35,6 +35,10 @@
   ;;; folder under local since we configured :location as local - see defconst cfg-packages above
   (require 'cfg)
   (require 'nerd-icons)
+  (require 'undo-fu)
+  (require 'diff-hl-margin)
+  (require 'diff-hl)
+  (require 'lsp-pyright)
   (cfg/global-keys)
   (cfg/global-switch)
   (cfg/set-hooks)
