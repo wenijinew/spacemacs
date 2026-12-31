@@ -98,6 +98,8 @@ different modes."
   "Set global switch."
   ;; https://github.com/jorgenschaefer/elpy/issues/1729
   (spacemacs-buffer/message "  cfg/global-switch")
+  ;; https://github.com/magit/magit/issues/5568
+  (setq package-install-upgrade-built-in t)
   (set-language-environment "UTF-8")
   (setq load-suffixes '(".so" ".elc" ".el"))
   (turn-on-auto-revert-mode)
