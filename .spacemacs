@@ -85,7 +85,7 @@
    ;; `dotspacemacs/user-config'. To use a local version of a package, use the
    ;; `:location' property: '(your-package :location "~/path/to/your-package/")
    ;; Also include the dependencies as they will not be resolved automatically.
-   dotspacemacs-additional-packages '(helm-swoop)
+   dotspacemacs-additional-packages '(helm-swoop nushell-mode)
 
    ;; A list of packages that cannot be updated.
    dotspacemacs-frozen-packages '()
@@ -637,6 +637,7 @@ before packages are loaded."
   (setq lsp-java-boot-enabled 'nil)
   (setq lsp-remap-xref-keybindings t)
   (setq yaml-enable-lsp t)
+  (add-to-list 'auto-mode-alist '("\\.nu\\'" . nushell-mode))
   (defun spacemacs/helm-file-do-rg ()
     "Search the current file."
     (interactive)
