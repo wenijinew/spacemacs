@@ -108,7 +108,7 @@
                                                 counsel-gtags cython-mode eldoc dap-mode ggtags helm-cscope helm-pydoc
                                                 live-py-mode nose semantic sphinx-doc xcscope window-purpose
                                                 anaconda-mode company-anaconda browse-at-remote drag-stuff hide-comnt lorem-ipsum multi-line paradox pip-requirements writeroom-mode
-                                                tree-sitter
+                                                helm-ls-git
                                                 )
 
    ;; Defines the behaviour of Spacemacs when installing packages.
@@ -268,28 +268,14 @@ It should only modify the values of Spacemacs settings."
    ;; List of themes, the first of the list is loaded when spacemacs starts.
    ;; Press `SPC T n' to cycle to the next theme in the list (works great
    ;; with 2 themes variants, one dark and one light)
-   dotspacemacs-themes '(emacs-viiv-elite-dark-blue
+   dotspacemacs-themes '(
                          emacs-viiv-dark
                          emacs-viiv-atom-dark
-                         emacs-viiv-black
-                         emacs-viiv-blue
-                         emacs-viiv-cyan
-                         emacs-viiv-dark-blue
                          emacs-viiv-ericsson-dark
                          emacs-viiv-github-dimmed
                          emacs-viiv-github
-                         emacs-viiv-green
-                         emacs-viiv-ms-office-dark
-                         emacs-viiv-night-owl
-                         emacs-viiv-nord-dark
-                         emacs-viiv-random
-                         emacs-viiv-red
-                         emacs-viiv-tokyo-dark-night
-                         emacs-viiv-tokyo-night
-                         emacs-viiv-twitter-dimmed
-                         emacs-viiv-violet
                          emacs-viiv-xcode-dark
-                         emacs-viiv-yellow)
+                         )
 
    ;; Set the theme for the Spaceline. Supported themes are `spacemacs',
    ;; `all-the-icons', `custom', `doom', `vim-powerline' and `vanilla'. The
