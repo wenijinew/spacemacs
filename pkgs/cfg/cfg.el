@@ -100,6 +100,9 @@ different modes."
   (spacemacs-buffer/message "  cfg/global-switch")
   ;; https://github.com/magit/magit/issues/5568
   (setq package-install-upgrade-built-in t)
+  ;; to avoid the error: Error running timer 'auto-revert-buffers': (invalid-function incf)
+  (advice-remove 'auto-revert-buffers 'auto-revert-buffers@buffer-list-filter)
+
   (set-language-environment "UTF-8")
   (setq load-suffixes '(".so" ".elc" ".el"))
   (turn-on-auto-revert-mode)

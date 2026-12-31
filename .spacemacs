@@ -108,7 +108,7 @@
                                                 counsel-gtags cython-mode eldoc dap-mode ggtags helm-cscope helm-pydoc
                                                 live-py-mode nose semantic sphinx-doc xcscope window-purpose
                                                 anaconda-mode company-anaconda browse-at-remote drag-stuff hide-comnt lorem-ipsum multi-line paradox pip-requirements writeroom-mode
-                                                helm-ls-git
+                                                helm-ls-git tsc tree-sitter tree-sitter-langs
                                                 )
 
    ;; Defines the behaviour of Spacemacs when installing packages.
