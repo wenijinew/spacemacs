@@ -85,7 +85,7 @@
    ;; `dotspacemacs/user-config'. To use a local version of a package, use the
    ;; `:location' property: '(your-package :location "~/path/to/your-package/")
    ;; Also include the dependencies as they will not be resolved automatically.
-   dotspacemacs-additional-packages '(helm-swoop)
+   dotspacemacs-additional-packages '(helm-swoop nushell-mode)
 
    ;; A list of packages that cannot be updated.
    dotspacemacs-frozen-packages '()
@@ -619,7 +619,6 @@ If you are unsure, try setting them in `dotspacemacs/user-config' first."
                    (expand-file-name ".themes/emacs" root))))
   )
 
-
 (defun dotspacemacs/user-load ()
   "Library to load while dumping.
 This function is called only while dumping Spacemacs configuration. You can
@@ -637,6 +636,8 @@ before packages are loaded."
   (setq lsp-java-boot-enabled 'nil)
   (setq lsp-remap-xref-keybindings t)
   (setq yaml-enable-lsp t)
+  (setq doom-modeline-buffer-file-name-style 'truncate-nil)
+  (add-to-list 'auto-mode-alist '("\\.nu\\'" . nushell-mode))
   (defun spacemacs/helm-file-do-rg ()
     "Search the current file."
     (interactive)
