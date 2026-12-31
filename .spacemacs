@@ -85,7 +85,7 @@
    ;; `dotspacemacs/user-config'. To use a local version of a package, use the
    ;; `:location' property: '(your-package :location "~/path/to/your-package/")
    ;; Also include the dependencies as they will not be resolved automatically.
-   dotspacemacs-additional-packages '()
+   dotspacemacs-additional-packages '(helm-swoop)
 
    ;; A list of packages that cannot be updated.
    dotspacemacs-frozen-packages '()
@@ -613,6 +613,10 @@ It is mostly for variables that should be set before packages are loaded.
 If you are unsure, try setting them in `dotspacemacs/user-config' first."
   (global-display-fill-column-indicator-mode 1)
   (xterm-mouse-mode 'nil)
+  (let ((root (getenv "WS_ROOT")))
+    (when root
+      (add-to-list 'custom-theme-load-path
+                   (expand-file-name ".themes/emacs" root))))
   )
 
 
@@ -633,6 +637,16 @@ before packages are loaded."
   (setq lsp-java-boot-enabled 'nil)
   (setq lsp-remap-xref-keybindings t)
   (setq yaml-enable-lsp t)
+  (defun spacemacs/helm-file-do-rg ()
+    "Search the current file."
+    (interactive)
+    (require 'helm-swoop)
+    (call-interactively #'helm-swoop))
+  (with-eval-after-load 'helm-swoop
+    (setq helm-swoop-split-window-function
+          (lambda (buf &rest _)
+            (pop-to-buffer buf '((display-buffer-at-bottom)
+                                 (window-height . 0.4))))))
   )
 ;; Do not write anything past this comment. This is where Emacs will
 ;; auto-generate custom variable definitions.

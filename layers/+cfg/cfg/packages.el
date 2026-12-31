@@ -14,13 +14,13 @@
 
 (defconst cfg-packages
   '(
-    compat-31
+    ;; compat-31
     ;; comment below ones to avoid the error: invalid-function static-when
     ;; https://github.com/magit/magit/issues/5568
     ;; compat-30
     ;; compat-29
     ;; compat-28
-    ;; compat
+    compat
     multiple-cursors
     (cfg :location local)
     doom-themes
