@@ -86,7 +86,7 @@
    ;; `dotspacemacs/user-config'. To use a local version of a package, use the
    ;; `:location' property: '(your-package :location "~/path/to/your-package/")
    ;; Also include the dependencies as they will not be resolved automatically.
-   dotspacemacs-additional-packages '(helm-swoop nushell-mode python-pytest)
+   dotspacemacs-additional-packages '(helm-swoop nushell-mode python-pytest neotree)
 
    ;; A list of packages that cannot be updated.
    dotspacemacs-frozen-packages '()
@@ -619,6 +619,9 @@ If you are unsure, try setting them in `dotspacemacs/user-config' first."
     (when root
       (add-to-list 'custom-theme-load-path
                    (expand-file-name ".themes/emacs" root))))
+  ;; make sure nerd-icons package can be loaded
+  (dolist (d (file-expand-wildcards "~/.emacs.d/elpa/31.1/develop/nerd-icons-[0-9]*"))
+    (add-to-list 'load-path (expand-file-name d)))
   )
 
 (defun dotspacemacs/user-load ()
