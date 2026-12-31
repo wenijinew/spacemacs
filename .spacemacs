@@ -62,6 +62,7 @@
              python-format-on-save t
              python-sort-imports-on-save t
              python-fill-column 88
+             python-auto-set-local-pyvenv-virtualenv 'on-visit
              )
      markdown
      yaml
@@ -85,7 +86,7 @@
    ;; `dotspacemacs/user-config'. To use a local version of a package, use the
    ;; `:location' property: '(your-package :location "~/path/to/your-package/")
    ;; Also include the dependencies as they will not be resolved automatically.
-   dotspacemacs-additional-packages '(helm-swoop nushell-mode)
+   dotspacemacs-additional-packages '(helm-swoop nushell-mode python-pytest)
 
    ;; A list of packages that cannot be updated.
    dotspacemacs-frozen-packages '()
@@ -269,6 +270,7 @@ It should only modify the values of Spacemacs settings."
    ;; Press `SPC T n' to cycle to the next theme in the list (works great
    ;; with 2 themes variants, one dark and one light)
    dotspacemacs-themes '(
+                         emacs-viiv-twitter-dimmed
                          emacs-viiv-dark
                          emacs-viiv-atom-dark
                          emacs-viiv-ericsson-dark
@@ -637,17 +639,28 @@ before packages are loaded."
   (setq lsp-remap-xref-keybindings t)
   (setq yaml-enable-lsp t)
   (setq doom-modeline-buffer-file-name-style 'truncate-nil)
+  (setq centaur-tabs-display-line 'header-line)
+  ;; Auto enable nushell-mode for *.nu files
   (add-to-list 'auto-mode-alist '("\\.nu\\'" . nushell-mode))
+  ;; Define the function for rg - this function was not defined in spacemacs commit (2bde188)
   (defun spacemacs/helm-file-do-rg ()
     "Search the current file."
     (interactive)
     (require 'helm-swoop)
     (call-interactively #'helm-swoop))
+  ;; Put helm-swoop filter pane at the bottom rather than side
   (with-eval-after-load 'helm-swoop
     (setq helm-swoop-split-window-function
           (lambda (buf &rest _)
             (pop-to-buffer buf '((display-buffer-at-bottom)
                                  (window-height . 0.4))))))
+  ;; Workaround for nf-cod-worktree which is not available: replace it with nf-cod-list_tree
+  (defun emx/replace-worktree-icon (args)
+    (if (equal (car args) "nf-cod-worktree")
+        (cons "nf-cod-list_tree" (cdr args))
+      args))
+  (with-eval-after-load 'nerd-icons
+    (advice-add 'nerd-icons-codicon :filter-args #'emx/replace-worktree-icon))
   )
 ;; Do not write anything past this comment. This is where Emacs will
 ;; auto-generate custom variable definitions.
