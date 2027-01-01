@@ -517,7 +517,7 @@ It should only modify the values of Spacemacs settings."
    ;; List of search tool executable names. Spacemacs uses the first installed
    ;; tool of the list. Supported tools are `rg', `ag', `pt', `ack' and `grep'.
    ;; (default '("rg" "ag" "pt" "ack" "grep"))
-   dotspacemacs-search-tools '("rg" "ag" "pt" "ack" "grep")
+   dotspacemacs-search-tools '("rg" "ag" "grep")
 
    ;; The backend used for undo/redo functionality. Possible values are
    ;; `undo-fu', `undo-redo' and `undo-tree' see also `evil-undo-system'.
@@ -640,6 +640,7 @@ configuration.
 Put your configuration code here, except for variables that should be set
 before packages are loaded."
   (setq doom-modeline-unicode-fallback t)
+  (setq zone-all-windows-in-frame t)
   (setq lsp-java-boot-enabled 'nil)
   (setq lsp-remap-xref-keybindings t)
   (setq yaml-enable-lsp t)
