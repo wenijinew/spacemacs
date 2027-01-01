@@ -1,3 +1,4 @@
+;;; packages.el --- -*- lexical-binding: nil; -*-
 ;;; packages.el --- pgm - Configuration
 ;;
 ;; Copyright (c) 2024 Bruce Wen

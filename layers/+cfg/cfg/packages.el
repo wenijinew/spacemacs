@@ -1,3 +1,4 @@
+;;; packages.el --- -*- lexical-binding: nil; -*-
 ;;; packages.el --- cfg - Configuration
 ;;
 ;; Copyright (c) 2024 Bruce Wen
