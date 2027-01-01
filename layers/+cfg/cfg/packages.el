@@ -40,6 +40,8 @@
   (require 'diff-hl-margin)
   (require 'diff-hl)
   (require 'lsp-pyright)
+  (require 'helm-buffers)
+  (require 'magit-status)
   (cfg/global-keys)
   (cfg/global-switch)
   (cfg/set-hooks)
