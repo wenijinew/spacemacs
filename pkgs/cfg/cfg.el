@@ -17,6 +17,7 @@
 
 (defvar emx/REDWOOD_REPO_ROOT (getenv "REDWOOD_REPO_ROOT"))
 (defvar emx/USER_REPO_ROOT (getenv "USER_REPO_ROOT"))
+(defvar emx/WS_ROOT (getenv "WS_ROOT"))
 
 ;;///////////////////////////////////////////////////////////////////////////////
 ;; Hooks for programming language modes and other modes
@@ -47,6 +48,7 @@
   (display-fill-column-indicator-mode t)
   ;; (highlight-indentation-mode t)
   (setq show-trailing-whitespace t))
+
 (defun non-prog-env-hook()
   "Non-programming environment features."
   (display-line-numbers-mode nil)
@@ -134,6 +136,7 @@ different modes."
         tab-line-separator "  "
         tab-line-new-button-show nil
         tab-line-close-button-show nil
+        rustic-cargo-bin (concat emx/WS_ROOT "/.cargo/bin/cargo")
         tags-file-name "~/.emacs.d/TAGS"
         projectile-tags-file-name "~/.emacs.d/TAGS"
         lsp-java-format-settings-url (concat emx/USER_REPO_ROOT "/dj/jcat-common-code-formatter/src/main/resources/jcat-code-formatter.xml")
@@ -187,6 +190,11 @@ different modes."
   (set-display-table-slot standard-display-table
                           'vertical-border
                           (make-glyph-code ?│))
+  ;; trigger color initialization
+  (when (eq system-type 'darwin)
+    (setq x-colors (ns-list-colors)))
+
+  (setq helm-mini-default-sources '(helm-source-buffers-list))
   (message (format "(cfg): cfg executed ^-_-^!")))
 
 (defun cfg/set-random-theme ()
@@ -379,6 +387,13 @@ different modes."
   ;; test nerd-icon
   (nerd-icons-mdicon "nf-md-information_outline")
   (nerd-icons-octicon "nf-oct-alert")
+  )
+
+(defun debug-package()
+  ;; debugging the package rustic
+  (locate-library "rustic")
+  (file-exists-p (expand-file-name "rustic" package-user-dir))
+  (flycheck-executable-find)
   )
 
 (provide 'cfg)

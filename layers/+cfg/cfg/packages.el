@@ -42,6 +42,7 @@
   (require 'lsp-pyright)
   (require 'helm-buffers)
   (require 'magit-status)
+  (require 'helm-files)
   (cfg/global-keys)
   (cfg/global-switch)
   (cfg/set-hooks)
