@@ -34,7 +34,7 @@
 
    ;; List of configuration layers to load.
    dotspacemacs-configuration-layers
-   '(
+   '(rust
      ;; ----------------------------------------------------------------
      ;; Example of useful layers you may want to use right away.
      ;; Uncomment some layer names and press `SPC f e R' (Vim style) or
@@ -48,10 +48,10 @@
      ibuffer
      git
      lsp
-     java
-     scala
-     go
-     csv
+     ;;java
+     ;;scala
+     ;;go
+     ;; csv
      toml
      json
      lua
@@ -67,7 +67,7 @@
      markdown
      yaml
      typescript
-     windows-scripts
+     ;; windows-scripts
      ;; ai
      version-control
      neotree
@@ -646,6 +646,8 @@ before packages are loaded."
   (setq yaml-enable-lsp t)
   (setq doom-modeline-buffer-file-name-style 'truncate-nil)
   (setq centaur-tabs-display-line 'header-line)
+  ;; Auto enable rust-mode for *.rs files
+  (add-to-list 'auto-mode-alist '("\\.rs\\'" . rust-mode))
   ;; Auto enable nushell-mode for *.nu files
   (add-to-list 'auto-mode-alist '("\\.nu\\'" . nushell-mode))
   ;; Define the function for rg - this function was not defined in spacemacs commit (2bde188)
